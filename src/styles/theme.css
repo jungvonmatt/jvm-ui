@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/* Scan the component source so Tailwind generates the utilities they use. */
+@source "../ui";
+
+/* ============================================================
+   JvM UI — design tokens + component classes
+   ============================================================ */
+
+@theme {
+  --color-ink: #0a342d;
+  --color-accent: #00eb73;
+  --color-accent-strong: #00cf65;
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f1f4f3;
+  --color-surface-mute: #e6ebea;
+  --color-soft: #f1f4f3;
+  --color-hairline: rgba(10, 52, 45, 0.08);
+  --color-hairline-dark: rgba(10, 52, 45, 0.4);
+
+  --font-family-sans: "Carloschi", system-ui, sans-serif;
+}
+
+:root {
+  --font-body: "Carloschi", system-ui, -apple-system, sans-serif;
+}
+
+/* ---- Typography utilities ---- */
+@layer components {
+  .text-display {
+    font-weight: 700;
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: 0;
+    color: var(--color-ink);
+  }
+
+  /* ---- Buttons: no borders, no uppercase, sharp corners ---- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+    text-transform: none;
+    padding: 0.625rem 1.125rem;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    background: transparent;
+    color: var(--color-ink);
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+  .btn:focus:not(:focus-visible) {
+    outline: none;
+  }
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 2px;
+  }
+  .btn-primary:hover {
+    background: var(--color-accent-strong);
+  }
+  .btn-secondary {
+    background: var(--color-surface-soft);
+    color: var(--color-ink);
+  }
+  .btn-secondary:hover {
+    background: var(--color-surface-mute);
+  }
+  .btn-secondary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Icon-only buttons: square hit-area, equal padding on all sides. */
+  .btn-icon {
+    padding: 0.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background: var(--color-surface-soft);
+  }
+  .btn-ghost:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .btn-danger {
+    background: transparent;
+    color: #b91c1c;
+  }
+  .btn-danger:hover {
+    background: rgba(185, 28, 28, 0.08);
+  }
+  .btn-danger:focus-visible {
+    outline: 2px solid #b91c1c;
+    outline-offset: 2px;
+  }
+
+  /* ---- Inputs: surface-tinted, no border, accent focus ring ---- */
+  .input,
+  .select,
+  .textarea {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-surface-soft);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    transition:
+      outline-color 120ms ease,
+      background-color 120ms ease;
+  }
+  .input::placeholder,
+  .textarea::placeholder {
+    color: rgba(10, 52, 45, 0.45);
+  }
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    outline-color: var(--color-accent);
+    background: var(--color-canvas);
+  }
+
+  /* ---- Cards: surface-soft, no border, no shadow ---- */
+  .card {
+    background: var(--color-surface-soft);
+    border: 0;
+    border-radius: 0;
+    padding: 1.25rem;
+  }
+  .card-canvas {
+    background: var(--color-canvas);
+    border: 0;
+    border-radius: 0;
+    padding: 1.25rem;
+  }
+  .card-hairline {
+    background: transparent;
+    border: 1px solid var(--color-hairline);
+    border-radius: 0;
+    padding: 1.25rem;
+  }
+
+  /* ---- Native color input: square swatch, sharp corners, accent focus ring ---- */
+  .color-swatch {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-surface-soft);
+    cursor: pointer;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color 120ms ease;
+  }
+  .color-swatch:focus,
+  .color-swatch:focus-visible {
+    outline-color: var(--color-accent);
+  }
+  .color-swatch::-webkit-color-swatch-wrapper {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .color-swatch::-webkit-color-swatch {
+    border: 0;
+    border-radius: 0;
+  }
+  .color-swatch::-moz-color-swatch {
+    border: 0;
+    border-radius: 0;
+  }
+}

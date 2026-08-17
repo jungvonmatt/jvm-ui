@@ -1,0 +1,28 @@
+// @vitest-environment happy-dom
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { Select, SelectItem } from "./Select";
+
+describe("Select", () => {
+  it("renders the trigger with the placeholder when uncontrolled and empty", () => {
+    render(
+      <Select placeholder="Pick a color">
+        <SelectItem value="red">Red</SelectItem>
+        <SelectItem value="green">Green</SelectItem>
+      </Select>,
+    );
+    expect(screen.getByText("Pick a color")).toBeInTheDocument();
+  });
+
+  it("renders the selected label when value is set", () => {
+    render(
+      <Select value="green" onValueChange={() => {}} ariaLabel="Color">
+        <SelectItem value="red">Red</SelectItem>
+        <SelectItem value="green">Green</SelectItem>
+      </Select>,
+    );
+    // Radix renders the selected item's text inside the closed trigger via RSelect.Value
+    const trigger = screen.getByRole("combobox", { name: "Color" });
+    expect(trigger).toHaveTextContent("Green");
+  });
+});
