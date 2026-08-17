@@ -6,7 +6,10 @@ const meta = {
   component: Card,
   tags: ["autodocs"],
   argTypes: {
-    surface: { control: "inline-radio", options: ["soft", "canvas", "hairline"] },
+    surface: {
+      control: "inline-radio",
+      options: ["soft", "canvas", "hairline"],
+    },
   },
   args: {
     surface: "soft",

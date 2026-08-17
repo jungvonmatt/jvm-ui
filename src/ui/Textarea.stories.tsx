@@ -25,4 +25,6 @@ export const Default: Story = {};
 export const WithValue: Story = {
   args: { defaultValue: "The quick brown fox jumps over the lazy dog." },
 };
-export const Disabled: Story = { args: { disabled: true, defaultValue: "Disabled" } };
+export const Disabled: Story = {
+  args: { disabled: true, defaultValue: "Disabled" },
+};

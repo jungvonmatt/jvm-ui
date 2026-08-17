@@ -45,7 +45,11 @@ export const Icons: Story = {
         onValueChange={setValue}
         items={[
           { value: "list", label: "List", icon: <List className="h-4 w-4" /> },
-          { value: "grid", label: "Grid", icon: <LayoutGrid className="h-4 w-4" /> },
+          {
+            value: "grid",
+            label: "Grid",
+            icon: <LayoutGrid className="h-4 w-4" />,
+          },
         ]}
       />
     );

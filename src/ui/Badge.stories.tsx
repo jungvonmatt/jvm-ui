@@ -6,7 +6,10 @@ const meta = {
   component: Badge,
   tags: ["autodocs"],
   argTypes: {
-    tone: { control: "inline-radio", options: ["soft", "ink", "accent", "canvas"] },
+    tone: {
+      control: "inline-radio",
+      options: ["soft", "ink", "accent", "canvas"],
+    },
   },
   args: {
     tone: "soft",

@@ -28,5 +28,7 @@ export const On: Story = {
 };
 
 export const Disabled: Story = {
-  render: (args) => <Toggle {...args} checked disabled onCheckedChange={() => {}} />,
+  render: (args) => (
+    <Toggle {...args} checked disabled onCheckedChange={() => {}} />
+  ),
 };
