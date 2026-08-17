@@ -18,6 +18,9 @@
   --color-hairline: rgba(10, 52, 45, 0.08);
   --color-hairline-dark: rgba(10, 52, 45, 0.4);
 
+  /* Brand font is consumer-provided (see README "Fonts"). The package ships no
+     @font-face for "Carloschi"; consumers declare it or override this token.
+     Falls back to system-ui so components render without setup. */
   --font-family-sans: "Carloschi", system-ui, sans-serif;
 }
 

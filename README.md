@@ -38,6 +38,37 @@ Two CSS entry points are shipped:
   consumers who run Tailwind v4. `@import` it into your Tailwind entry and add the
   package to your content sources.
 
+### Fonts
+
+The package does **not** bundle font files. The brand font (`Carloschi`) is a
+licensed asset, so it is treated as consumer-provided. Out of the box components
+fall back to `system-ui`, so they render correctly with no setup.
+
+To use the brand font, do **one** of the following in your app:
+
+1. **Declare the font** yourself (recommended). Provide the licensed files and an
+   `@font-face`, using the family name the tokens expect:
+
+   ```css
+   @font-face {
+     font-family: "Carloschi";
+     src: url("/fonts/Carloschi.woff2") format("woff2");
+     font-weight: 400 700;
+     font-display: swap;
+   }
+   ```
+
+2. **Override the token** to point at a font you already load:
+
+   ```css
+   :root {
+     --font-family-sans: "YourFont", system-ui, sans-serif;
+     --font-body: "YourFont", system-ui, sans-serif;
+   }
+   ```
+
+Do not commit licensed font files into this repository or a public consumer.
+
 ## Development
 
 ```bash
