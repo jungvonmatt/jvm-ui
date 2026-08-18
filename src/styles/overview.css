@@ -1,0 +1,294 @@
+.overview-page {
+  min-height: 100vh;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+.overview-shell {
+  width: min(100% - 3rem, 61rem);
+  margin: 0 auto;
+  padding: 3.5rem 0 7rem;
+}
+
+.overview-header {
+  max-width: 42rem;
+  margin-bottom: 3.5rem;
+}
+
+.overview-kicker {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.overview-header h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.overview-header p,
+.overview-section__heading p {
+  margin: 0.75rem 0 0;
+  color: rgb(10 52 45 / 65%);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.overview-header code,
+.palette-item code,
+.type-specimen code,
+.package-import code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.package-import {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+  padding: 0.875rem 1rem;
+  background: var(--color-surface-soft);
+  font-size: 0.75rem;
+}
+
+.package-import span {
+  color: rgb(10 52 45 / 58%);
+}
+
+.package-import code {
+  overflow-wrap: anywhere;
+  color: var(--color-ink);
+}
+
+.overview-section {
+  margin-top: 3.25rem;
+}
+
+.overview-section__heading {
+  max-width: 48rem;
+  margin-bottom: 1rem;
+}
+
+.overview-section h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.palette-item {
+  min-width: 0;
+}
+
+.palette-swatch {
+  height: 4.5rem;
+  margin-bottom: 0.625rem;
+  outline: 1px solid var(--color-hairline);
+  outline-offset: -1px;
+}
+
+.palette-item strong,
+.palette-item code,
+.palette-item span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.palette-item strong {
+  font-size: 0.75rem;
+}
+
+.palette-item code,
+.palette-item span {
+  color: rgb(10 52 45 / 58%);
+  font-size: 0.625rem;
+  line-height: 1.35;
+}
+
+.type-specimen {
+  display: grid;
+  gap: 1rem;
+}
+
+.type-specimen__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.type-specimen__row p {
+  min-width: 0;
+  margin: 0;
+}
+
+.type-specimen__row code {
+  color: rgb(10 52 45 / 58%);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+.type-specimen .type-note {
+  margin: 0;
+  color: rgb(10 52 45 / 55%);
+  font-size: 0.75rem;
+}
+
+.component-row,
+.badge-rows > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.component-row svg,
+.overview-page [role="menu"] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.form-grid,
+.selection-grid,
+.color-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  max-width: 38rem;
+}
+
+.form-grid__wide {
+  grid-column: 1 / -1;
+}
+
+.selection-grid {
+  align-items: end;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.5rem;
+  font-size: 0.875rem;
+}
+
+.toggle-list {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 25rem;
+}
+
+.toggle-list label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  font-size: 0.875rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.cards-grid > *,
+.card-stage .card-canvas {
+  min-height: 8.5rem;
+}
+
+.card-stage {
+  padding: 0.75rem;
+  background: var(--color-surface-soft);
+}
+
+.cards-grid h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.cards-grid p {
+  margin: 0.5rem 0 0;
+  color: rgb(10 52 45 / 62%);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.selectable-list {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 31rem;
+}
+
+.selectable-list svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.badge-rows {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.badge-rows svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+@media (max-width: 760px) {
+  .overview-shell {
+    width: min(100% - 2rem, 38rem);
+    padding-top: 2.5rem;
+  }
+
+  .palette {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .overview-header {
+    margin-bottom: 2.75rem;
+  }
+
+  .overview-section {
+    margin-top: 2.75rem;
+  }
+
+  .palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid,
+  .selection-grid,
+  .color-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid__wide {
+    grid-column: auto;
+  }
+
+  .type-specimen__row {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}

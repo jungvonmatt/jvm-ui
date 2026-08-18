@@ -38,6 +38,46 @@ Two CSS entry points are shipped:
   consumers who run Tailwind v4. `@import` it into your Tailwind entry and add the
   package to your content sources.
 
+Both entry points include the JvM design tokens. Colors are available as CSS
+custom properties and, when using Tailwind v4, matching color utilities:
+
+| Token                   | Value     |
+| ----------------------- | --------- |
+| `--color-ink`           | `#0a342d` |
+| `--color-accent`        | `#00eb73` |
+| `--color-accent-strong` | `#00cf65` |
+| `--color-canvas`        | `#ffffff` |
+| `--color-surface-soft`  | `#f1f4f3` |
+| `--color-surface-mute`  | `#e6ebea` |
+
+```css
+.notice {
+  color: var(--color-ink);
+  background: var(--color-surface-soft);
+}
+```
+
+### Typography
+
+The package includes the semantic type scale as CSS utilities:
+
+| Class            | Size | Weight |
+| ---------------- | ---- | ------ |
+| `.text-display`  | 56px | 700    |
+| `.text-headline` | 32px | 700    |
+| `.text-title`    | 20px | 600    |
+| `.text-body`     | 16px | 400    |
+| `.text-small`    | 14px | 400    |
+
+```tsx
+<h1 className="text-display">Project overview</h1>
+<h2 className="text-headline">Recent work</h2>
+<p className="text-body">The semantic classes use the packaged type tokens.</p>
+```
+
+The underlying `--font-size-*`, `--font-body`, and color variables can be
+overridden at `:root` when a product needs to adapt the theme.
+
 ### Fonts
 
 The package does **not** bundle font files. The brand font (`Carloschi`) is a
@@ -86,3 +126,6 @@ Add a `*.stories.tsx` next to each component to develop it in isolation.
 `Button`, `IconButton`, `Input`, `Textarea`, `Card`, `Badge`, `SelectableCard`,
 `Field`, `Select`, `ColorField`, `Checkbox`, `Toggle`, `ToggleGroup`,
 `DropdownMenu`.
+
+- [Component API and usage](src/ui/README.md)
+- [Styles, tokens, and typography](src/styles/README.md)
