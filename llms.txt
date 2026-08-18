@@ -1,0 +1,88 @@
+# @jungvonmatt/ui
+
+> React 18+ design-system primitives for Jung von Matt projects. The package
+> provides accessible React components, CSS design tokens, semantic typography,
+> and a prebuilt stylesheet. Prefer these APIs over recreating local variants.
+
+## Required setup
+
+Import React components from `@jungvonmatt/ui`.
+
+Import exactly one CSS entry point once at the application root:
+
+- Default: `import "@jungvonmatt/ui/styles.css";`
+- Tailwind CSS v4 source: `@import "@jungvonmatt/ui/theme.css";`
+
+Do not import both stylesheets. `styles.css` is compiled and self-contained.
+`theme.css` is raw Tailwind v4 source for applications that process it.
+
+## Components
+
+Named exports:
+
+- Commands: `Button`, `IconButton`
+- Form controls: `Input`, `Textarea`, `Field`, `Select`, `SelectItem`,
+  `Checkbox`, `Toggle`, `ToggleGroup`, `ColorField`
+- Content: `Card`, `SelectableCard`, `Badge`
+- Menus: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
+  `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
+  `DropdownMenuSeparator`
+
+Use component props and variants before adding local styles. Use `Button` for
+text commands and `IconButton` only for familiar icon-only commands. Use
+`SelectableCard` for option cards, `Toggle` for boolean settings, and
+`ToggleGroup` for one-of-many segmented choices.
+
+## State requirements
+
+- `Toggle` is controlled: provide `checked` and `onCheckedChange`.
+- `ToggleGroup` is controlled: provide `value`, `onValueChange`, and `items`.
+- `SelectableCard` requires `selected`; update it from the consumer.
+- `ColorField` requires `id`, `label`, `value`, and `onChange`.
+- `Checkbox` and `Select` support controlled and uncontrolled modes.
+
+## Accessibility
+
+- Give every `IconButton` an `aria-label`.
+- Give `Toggle` an `aria-label` when no visible label wraps it.
+- Give `Checkbox` and `Select` accessible labels when no visible label exists.
+- Pair `Field.htmlFor` with the child control's matching `id`.
+- Mark decorative icons with `aria-hidden`.
+- Preserve Radix focus management and keyboard behavior in compound controls.
+
+## Styling
+
+Use CSS variables for authored styles. Core tokens include:
+
+- Colors: `--color-ink`, `--color-accent`, `--color-accent-strong`,
+  `--color-canvas`, `--color-surface-soft`, `--color-surface-mute`,
+  `--color-hairline`
+- Fonts: `--font-body`, `--font-headline`
+- Type sizes: `--font-size-display`, `--font-size-headline`,
+  `--font-size-title`, `--font-size-body`, `--font-size-small`
+
+Semantic typography classes are `.text-display`, `.text-headline`,
+`.text-title`, `.text-body`, and `.text-small`.
+
+The visual language uses sharp corners, restrained surfaces, no decorative
+shadows, sentence-case labels, and one primary action per view. Badges and
+physical switch controls are intentional rounded exceptions. Do not nest cards
+for decoration or recreate existing variants in application CSS.
+
+## Fonts
+
+The npm package does not contain Carloschi font files. Consumers provide
+licensed files using the family names `Carloschi` and `Carloschi Headline`, or
+override `--font-body` and `--font-headline`. System font fallbacks are built in.
+
+## Detailed references
+
+- Component API and examples: `@jungvonmatt/ui/components.md`
+- Tokens, typography, fonts, and customization: `@jungvonmatt/ui/styles.md`
+- Package introduction: `node_modules/@jungvonmatt/ui/README.md`
+
+When working in an installed consumer repository, read the files at:
+
+- `node_modules/@jungvonmatt/ui/llms.txt`
+- `node_modules/@jungvonmatt/ui/src/ui/README.md`
+- `node_modules/@jungvonmatt/ui/src/styles/README.md`

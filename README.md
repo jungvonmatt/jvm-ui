@@ -133,3 +133,16 @@ Add a `*.stories.tsx` next to each component to develop it in isolation.
 
 - [Component API and usage](src/ui/README.md)
 - [Styles, tokens, and typography](src/styles/README.md)
+
+## AI-assisted development
+
+The published package includes [`llms.txt`](llms.txt), a concise integration
+guide for coding agents and language models. Consumer repositories can direct
+their agents to:
+
+```text
+node_modules/@jungvonmatt/ui/llms.txt
+```
+
+The package also exposes the detailed references as
+`@jungvonmatt/ui/components.md` and `@jungvonmatt/ui/styles.md`.

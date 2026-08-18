@@ -27,7 +27,10 @@
     "**/*.css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "llms.txt",
+    "src/ui/README.md",
+    "src/styles/README.md"
   ],
   "exports": {
     ".": {
@@ -42,6 +45,9 @@
     },
     "./theme.css": "./dist/theme.css",
     "./styles.css": "./dist/styles.css",
+    "./llms.txt": "./llms.txt",
+    "./components.md": "./src/ui/README.md",
+    "./styles.md": "./src/styles/README.md",
     "./package.json": "./package.json"
   },
   "main": "./dist/index.cjs",
@@ -61,7 +67,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "publint && attw --pack --exclude-entrypoints theme.css styles.css",
+    "check": "publint && attw --pack --exclude-entrypoints theme.css styles.css llms.txt components.md styles.md",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
