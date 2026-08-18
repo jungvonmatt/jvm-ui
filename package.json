@@ -3,6 +3,25 @@
   "version": "0.1.0",
   "description": "Jung von Matt Technology — React UI component library",
   "license": "MIT",
+  "author": "Jung von Matt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jungvonmatt/jvmt-ui.git"
+  },
+  "homepage": "https://github.com/jungvonmatt/jvmt-ui#readme",
+  "bugs": {
+    "url": "https://github.com/jungvonmatt/jvmt-ui/issues"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "design-system",
+    "tailwind",
+    "tailwindcss",
+    "radix",
+    "jung-von-matt"
+  ],
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -12,12 +31,18 @@
   ],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./theme.css": "./dist/theme.css",
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -26,7 +51,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=18"
   },
   "scripts": {
     "build": "tsup && pnpm run build:css",
@@ -36,6 +61,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "check": "publint && attw --pack --exclude-entrypoints theme.css styles.css",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
@@ -54,6 +80,7 @@
     "tailwind-merge": "^2.6.1"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@eslint/js": "^9.39.4",
     "@storybook/react-vite": "^10.5.8",
     "@tailwindcss/cli": "^4.3.0",
@@ -66,6 +93,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "eslint": "^9.39.4",
     "happy-dom": "^20.9.0",
+    "publint": "^0.3.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "storybook": "^10.5.8",
