@@ -26,8 +26,9 @@
 
 .overview-header h1 {
   margin: 0;
+  font-family: var(--font-headline);
   font-size: clamp(2.25rem, 6vw, 3.5rem);
-  font-weight: 700;
+  font-weight: 900;
   line-height: 0.95;
   letter-spacing: 0;
 }

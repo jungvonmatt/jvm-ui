@@ -87,11 +87,13 @@ size, weight, line height, letter spacing, and ink color.
 <p className="text-small">Supporting metadata and captions.</p>
 ```
 
-Typography uses `--font-body`:
+Body typography uses `--font-body`; display and headline styles use
+`--font-headline`:
 
 ```css
 :root {
   --font-body: "Carloschi", system-ui, -apple-system, sans-serif;
+  --font-headline: "Carloschi Headline", "Carloschi", system-ui, sans-serif;
 }
 ```
 
@@ -99,6 +101,9 @@ Typography uses `--font-body`:
 
 The package does not include font files. Carloschi is licensed and must be
 provided by the consuming application.
+
+This repository loads its preview-only copies from `.storybook/public/fonts`.
+That directory is outside the published `dist` package.
 
 ```css
 @font-face {
@@ -116,6 +121,7 @@ To use another loaded font, override both font tokens after the package import:
 :root {
   --font-family-sans: "Your Font", system-ui, sans-serif;
   --font-body: "Your Font", system-ui, sans-serif;
+  --font-headline: "Your Display Font", "Your Font", system-ui, sans-serif;
 }
 ```
 

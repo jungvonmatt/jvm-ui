@@ -104,10 +104,14 @@ To use the brand font, do **one** of the following in your app:
    :root {
      --font-family-sans: "YourFont", system-ui, sans-serif;
      --font-body: "YourFont", system-ui, sans-serif;
+     --font-headline: "YourDisplayFont", "YourFont", system-ui, sans-serif;
    }
    ```
 
-Do not commit licensed font files into this repository or a public consumer.
+The repository keeps its licensed Storybook preview files under
+`.storybook/public/fonts`. Package publication is restricted to `dist`, so
+those preview assets are not included in the npm package. Consumers must still
+provide font files covered by their own license.
 
 ## Development
 

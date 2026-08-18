@@ -26,6 +26,7 @@
 
 :root {
   --font-body: "Carloschi", system-ui, -apple-system, sans-serif;
+  --font-headline: "Carloschi Headline", "Carloschi", system-ui, sans-serif;
   --font-size-display: 3.5rem;
   --font-size-headline: 2rem;
   --font-size-title: 1.25rem;
@@ -46,6 +47,7 @@
   }
 
   .text-display {
+    font-family: var(--font-headline);
     font-weight: 700;
     font-size: var(--font-size-display);
     line-height: 0.95;
@@ -53,6 +55,7 @@
   }
 
   .text-headline {
+    font-family: var(--font-headline);
     font-weight: 700;
     font-size: var(--font-size-headline);
     line-height: 1;
