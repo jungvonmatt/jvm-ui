@@ -8,7 +8,6 @@ const meta = {
   tags: ["autodocs"],
   args: {
     label: "Full name",
-    htmlFor: "name",
   },
   decorators: [
     (Story) => (
@@ -23,19 +22,19 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  args: { children: <Input id="name" placeholder="Ada Lovelace" /> },
+  args: { children: <Input placeholder="Ada Lovelace" /> },
 };
 
 export const WithHint: Story = {
   args: {
     hint: "As it should appear on the diagram.",
-    children: <Input id="name" placeholder="Ada Lovelace" />,
+    children: <Input placeholder="Ada Lovelace" />,
   },
 };
 
 export const WithError: Story = {
   args: {
     error: "This field is required.",
-    children: <Input id="name" placeholder="Ada Lovelace" />,
+    children: <Input placeholder="Ada Lovelace" />,
   },
 };

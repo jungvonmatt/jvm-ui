@@ -234,24 +234,23 @@ function DesignSystemOverview() {
           <div className="form-grid">
             <Field
               label="Display name"
-              htmlFor="display-name"
               hint="Shown on cards and exports."
             >
-              <Input id="display-name" defaultValue="Ada Lovelace" />
+              <Input defaultValue="Ada Lovelace" />
             </Field>
-            <Field label="Email" htmlFor="email" error="Required">
-              <Input id="email" type="email" placeholder="you@example.com" />
+            <Field label="Email" error="Required">
+              <Input type="email" placeholder="you@example.com" />
             </Field>
-            <Field label="Notes" htmlFor="notes" className="form-grid__wide">
-              <Textarea id="notes" placeholder="Anything to add..." rows={4} />
+            <Field label="Notes" className="form-grid__wide">
+              <Textarea placeholder="Anything to add..." rows={4} />
             </Field>
           </div>
         </Section>
 
         <Section title="Selection">
           <div className="selection-grid">
-            <Field label="Favorite color" htmlFor="favorite-color">
-              <Select defaultValue="green" ariaLabel="Favorite color">
+            <Field label="Favorite color">
+              <Select defaultValue="green">
                 <SelectItem value="green">Green</SelectItem>
                 <SelectItem value="ink">Ink</SelectItem>
                 <SelectItem value="white">White</SelectItem>

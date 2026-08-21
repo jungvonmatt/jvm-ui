@@ -8,7 +8,7 @@ const meta = {
   tags: ["autodocs"],
   args: {
     placeholder: "Pick a role…",
-    ariaLabel: "Role",
+    "aria-label": "Role",
     children: <SelectItem value="captain">Captain</SelectItem>,
   },
   decorators: [

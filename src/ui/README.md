@@ -65,23 +65,30 @@ import { Input, Textarea } from "@jungvonmatt/ui";
 ### Field
 
 Associates a visible label and optional supporting text with a form control.
-When both `hint` and `error` are provided, the error is shown.
+`Input`, `Textarea`, and `Select` automatically receive a stable ID, the
+supporting-text IDs through `aria-describedby`, and `aria-invalid` when an
+error is present. When both `hint` and `error` are provided, both are announced.
 
 ```tsx
 import { Field, Input } from "@jungvonmatt/ui";
 
-<Field label="Email" htmlFor="email" hint="Used for account notifications.">
-  <Input id="email" type="email" />
+<Field label="Email" hint="Used for account notifications.">
+  <Input type="email" />
 </Field>;
 ```
 
 | Prop       | Type        | Required |
 | ---------- | ----------- | -------- |
 | `label`    | `string`    | yes      |
-| `htmlFor`  | `string`    | yes      |
+| `htmlFor`  | `string`    | no       |
 | `children` | `ReactNode` | yes      |
 | `hint`     | `string`    | no       |
 | `error`    | `string`    | no       |
+
+`Field` generates its associations by default. Set `htmlFor` when a control
+needs a specific ID, and pass the same value as the control's `id`. Explicit
+`aria-describedby` values on a control are appended to Field's supporting-text
+IDs, while an explicit `aria-invalid` value takes precedence.
 
 ### Select and SelectItem
 
@@ -90,8 +97,12 @@ A Radix-based select with controlled and uncontrolled modes.
 ```tsx
 import { Field, Select, SelectItem } from "@jungvonmatt/ui";
 
-<Field label="Favorite color" htmlFor="favorite-color">
-  <Select defaultValue="green" ariaLabel="Favorite color">
+<Field
+  label="Favorite color"
+  hint="Used to personalize your workspace."
+  error={colorError}
+>
+  <Select defaultValue="green">
     <SelectItem value="green">Green</SelectItem>
     <SelectItem value="ink">Ink</SelectItem>
   </Select>
@@ -99,8 +110,10 @@ import { Field, Select, SelectItem } from "@jungvonmatt/ui";
 ```
 
 `Select` accepts `value`, `defaultValue`, `onValueChange`, `placeholder`,
-`disabled`, `ariaLabel`, `className`, and `contentClassName`. Each `SelectItem`
-requires a `value`. Supply `ariaLabel` when no visible label names the trigger.
+`disabled`, `id`, standard `aria-*` attributes, `className`, and
+`contentClassName`. Each `SelectItem` requires a `value`. Supply `aria-label`
+when no visible label names the trigger. The legacy `ariaLabel` prop remains
+available but is deprecated.
 
 ### Checkbox
 

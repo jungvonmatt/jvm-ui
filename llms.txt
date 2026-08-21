@@ -46,7 +46,11 @@ text commands and `IconButton` only for familiar icon-only commands. Use
 - Give every `IconButton` an `aria-label`.
 - Give `Toggle` an `aria-label` when no visible label wraps it.
 - Give `Checkbox` and `Select` accessible labels when no visible label exists.
-- Pair `Field.htmlFor` with the child control's matching `id`.
+- Wrap `Input`, `Textarea`, or `Select` in `Field` to connect its label, hint,
+    error, and invalid state automatically.
+- When setting `Field.htmlFor` explicitly, give the child control the same `id`.
+- Use standard `aria-*` props on `Select`; use `aria-label` when no `Field` or
+    other visible label names it.
 - Mark decorative icons with `aria-hidden`.
 - Preserve Radix focus management and keyboard behavior in compound controls.
 
