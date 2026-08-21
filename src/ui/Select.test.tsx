@@ -29,7 +29,11 @@ describe("Select", () => {
 
   it("receives label, supporting text, and invalid state from Field", () => {
     render(
-      <Field label="Color" hint="Choose a brand color" error="Color is required">
+      <Field
+        label="Color"
+        hint="Choose a brand color"
+        error="Color is required"
+      >
         <Select placeholder="Pick a color">
           <SelectItem value="red">Red</SelectItem>
         </Select>
@@ -38,7 +42,9 @@ describe("Select", () => {
 
     const trigger = screen.getByRole("combobox", { name: "Color" });
     expect(trigger.id).not.toBe("");
-    expect(trigger).toHaveAccessibleDescription("Choose a brand color Color is required");
+    expect(trigger).toHaveAccessibleDescription(
+      "Choose a brand color Color is required",
+    );
     expect(trigger).toHaveAttribute("aria-invalid", "true");
   });
 

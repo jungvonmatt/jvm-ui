@@ -232,10 +232,7 @@ function DesignSystemOverview() {
 
         <Section title="Form fields">
           <div className="form-grid">
-            <Field
-              label="Display name"
-              hint="Shown on cards and exports."
-            >
+            <Field label="Display name" hint="Shown on cards and exports.">
               <Input defaultValue="Ada Lovelace" />
             </Field>
             <Field label="Email" error="Required">

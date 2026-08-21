@@ -41,12 +41,21 @@ export function useFieldControlProps({
 
   return {
     id: id ?? field?.controlId,
-    "aria-describedby": [field?.describedBy, ariaDescribedBy].filter(Boolean).join(" ") || undefined,
+    "aria-describedby":
+      [field?.describedBy, ariaDescribedBy].filter(Boolean).join(" ") ||
+      undefined,
     "aria-invalid": ariaInvalid ?? (field?.invalid || undefined),
   };
 }
 
-export function Field({ label, htmlFor, hint, error, children, className }: FieldProps) {
+export function Field({
+  label,
+  htmlFor,
+  hint,
+  error,
+  children,
+  className,
+}: FieldProps) {
   const generatedId = useId();
   const controlId = htmlFor ?? `${generatedId}-control`;
   const hintId = hint ? `${generatedId}-hint` : undefined;
@@ -54,7 +63,9 @@ export function Field({ label, htmlFor, hint, error, children, className }: Fiel
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
 
   return (
-    <FieldContext.Provider value={{ controlId, describedBy, invalid: Boolean(error) }}>
+    <FieldContext.Provider
+      value={{ controlId, describedBy, invalid: Boolean(error) }}
+    >
       <div className={cn("flex flex-col gap-1.5", className)}>
         <label htmlFor={controlId} className="text-sm font-medium text-ink">
           {label}

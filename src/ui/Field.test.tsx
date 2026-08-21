@@ -20,7 +20,12 @@ describe("Field", () => {
 
   it("associates hint and error text and marks the control invalid", () => {
     render(
-      <Field label="Email" htmlFor="email" hint="We never share it." error="Required">
+      <Field
+        label="Email"
+        htmlFor="email"
+        hint="We never share it."
+        error="Required"
+      >
         <Input id="email" />
       </Field>,
     );
@@ -43,7 +48,9 @@ describe("Field", () => {
 
     const input = screen.getByLabelText("Display name");
     expect(input.id).not.toBe("");
-    expect(input).toHaveAccessibleDescription("Shown publicly Maximum 40 characters");
+    expect(input).toHaveAccessibleDescription(
+      "Shown publicly Maximum 40 characters",
+    );
   });
 
   it("associates a generated label and hint with a textarea", () => {

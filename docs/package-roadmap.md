@@ -46,7 +46,7 @@ At the time of this assessment:
 - [x] Tailwind CSS compilation succeeds.
 - [x] `publint` and package type validation pass.
 - [x] The npm dry-run contains the expected JavaScript, types, CSS, docs, and
-  package metadata.
+      package metadata.
 
 Passing these checks confirms that the package mechanics are sound. It does not
 yet provide enough behavioral coverage for a stable shared component library.
@@ -87,7 +87,7 @@ Error red and some switch or neutral colors are currently hardcoded. The token
 system has no semantic status vocabulary.
 
 - [ ] Add foreground and surface tokens for `error`, `warning`, `success`, and
-  `info` states.
+      `info` states.
 - [ ] Add semantic disabled, focus, border, and muted-foreground tokens.
 - [ ] Replace hardcoded error styling in `Field`.
 - [ ] Replace other hardcoded component colors where a semantic token applies.
@@ -109,12 +109,12 @@ stable.
 - [ ] Test `Button` and `IconButton` type, disabled state, variants, and labels.
 - [ ] Test `Input` and `Textarea` ref and native attribute forwarding.
 - [ ] Test `Checkbox` controlled, uncontrolled, disabled, and indeterminate
-  behavior where supported.
+      behavior where supported.
 - [ ] Test `Toggle` state changes, keyboard activation, and disabled behavior.
 - [ ] Test `ToggleGroup` selection, keyboard behavior, and the always-selected
-  rule.
+      rule.
 - [ ] Test `DropdownMenu` keyboard navigation, disabled items, selection, focus
-  restoration, and Escape behavior.
+      restoration, and Escape behavior.
 - [ ] Test `SelectableCard` selection semantics and disabled state.
 - [ ] Test `Badge` and `Card` variants and ref forwarding.
 - [ ] Add automated accessibility checks to Storybook or Vitest.
@@ -150,7 +150,7 @@ changes global margins, padding, borders, and box sizing in the host app.
 - [ ] Evaluate separate `reset.css`, `tokens.css`, and `components.css` exports.
 - [ ] Add a consumer fixture that detects unexpected global style changes.
 - [ ] Verify the raw Tailwind and precompiled CSS paths produce equivalent
-  component rendering.
+      component rendering.
 
 Acceptance criteria:
 
@@ -165,7 +165,7 @@ components such as `Badge` and `Card` client components in RSC applications.
 
 - [ ] Decide which components genuinely require a client boundary.
 - [ ] Evaluate preserve-modules output or separate interactive and static entry
-  points.
+      points.
 - [ ] Keep client directives on interactive modules only, where practical.
 - [ ] Add a minimal Next.js consumer fixture or equivalent package test.
 - [ ] Document the supported React and Next.js usage model.
@@ -186,7 +186,7 @@ the component count.
 - [ ] Add `Dialog` for focused workflows and forms.
 - [ ] Add `AlertDialog` for destructive or consequential confirmation.
 - [ ] Cover focus trapping, initial focus, Escape, outside interaction, and
-  focus restoration.
+      focus restoration.
 - [ ] Document responsive behavior and long-content scrolling.
 
 ### Tooltip
@@ -200,14 +200,14 @@ the component count.
 - [ ] Add native or Radix-backed single-choice controls.
 - [ ] Integrate labels, descriptions, errors, disabled items, and field state.
 - [ ] Document when to use `RadioGroup`, `Select`, `ToggleGroup`, or
-  `SelectableCard`.
+      `SelectableCard`.
 
 ### Combobox and autocomplete
 
 - [ ] Support searchable options and keyboard navigation.
 - [ ] Define loading, empty, disabled, and no-result states.
 - [ ] Decide whether multi-select and free-form creation belong in the first
-  version or a later extension.
+      version or a later extension.
 - [ ] Test large and asynchronously loaded option sets.
 
 ### Feedback and asynchronous states
@@ -223,7 +223,7 @@ the component count.
 - [ ] Add `Popover` as a base for filters, pickers, and compact editors.
 - [ ] Add `Tabs` with keyboard navigation and responsive overflow behavior.
 - [ ] Add `Accordion` or collapsible sections where product requirements justify
-  them.
+      them.
 
 ## P2: Product expansion
 
@@ -245,38 +245,38 @@ A table primitive should not be added as a styled HTML wrapper alone. First
 identify required behavior across consuming products.
 
 - [ ] Gather requirements for sorting, selection, filtering, pagination,
-  responsive layouts, sticky regions, and virtualization.
+      responsive layouts, sticky regions, and virtualization.
 - [ ] Decide whether the package owns table behavior or only visual primitives.
 - [ ] Evaluate an established table engine rather than implementing complex
-  state management locally.
+      state management locally.
 - [ ] Define keyboard and screen-reader behavior before implementation.
 
 ## Existing component improvements
 
 - [ ] Add indeterminate-state support to `Checkbox` if the chosen primitive and
-  API do not expose it cleanly enough today.
+      API do not expose it cleanly enough today.
 - [ ] Consider uncontrolled state for `Toggle` for simple settings.
 - [ ] Add grouped options, labels, and separators to `Select`.
 - [ ] Export dropdown checkbox items, radio items, groups, and submenus when
-  required by real menus.
+      required by real menus.
 - [ ] Add loading state and icon placement conventions to `Button`.
 - [ ] Define size variants consistently across buttons and form controls.
 - [ ] Define truncation and wrapping behavior for long labels.
 - [ ] Ensure decorative icons are hidden consistently, including the selected
-  check in `SelectableCard`.
+      check in `SelectableCard`.
 - [ ] Define validation behavior for partial or invalid values in `ColorField`.
 - [ ] Review controlled and uncontrolled APIs for consistency.
 
 ## Theme and design-system improvements
 
 - [ ] Support theme scoping below `:root` so multiple branded surfaces can
-  coexist.
+      coexist.
 - [ ] Add spacing and control-size tokens where they remove repeated constants.
 - [ ] Add motion duration and easing tokens.
 - [ ] Respect `prefers-reduced-motion` in animated controls and feedback.
 - [ ] Define density options if operational products require compact layouts.
 - [ ] Add dark or high-contrast themes only when product requirements support
-  and test them.
+      and test them.
 - [ ] Document which tokens are public and covered by compatibility guarantees.
 - [ ] Add automated contrast checks for component states.
 
@@ -284,15 +284,15 @@ identify required behavior across consuming products.
 
 - [ ] Add complete prop tables for every exported component.
 - [ ] Include default, disabled, error, loading, overflow, and long-content
-  examples where relevant.
+      examples where relevant.
 - [ ] Add a guide for choosing between similar selection components.
 - [ ] Add React Hook Form integration guidance; add other form-library examples
-  only when consumers need them.
+      only when consumers need them.
 - [ ] Add an accessibility section for each interactive component.
 - [ ] Publish Storybook at a stable URL.
 - [ ] Add a browser and framework support policy.
 - [ ] Keep `README.md`, component docs, style docs, Storybook, and `llms.txt` in
-  sync as APIs change.
+      sync as APIs change.
 
 ## Release readiness
 
@@ -303,7 +303,7 @@ identify required behavior across consuming products.
 - [ ] Add package validation to CI, including `publint` and package type checks.
 - [ ] Test the packed artifact in at least one clean consumer fixture.
 - [ ] Define supported Node.js, React, TypeScript, browser, and framework
-  versions.
+      versions.
 - [ ] Create release notes for the first stable package release.
 
 ## Recommended sequence
@@ -330,5 +330,5 @@ The package is ready to be considered stable when:
 - [ ] The RSC/client boundary strategy is deliberate and tested.
 - [ ] npm metadata and documentation point to maintained resources.
 - [ ] A clean consumer can install, typecheck, build, and render the packed
-  artifact.
+      artifact.
 - [ ] Versioning, changelog, migration, and support policies are documented.

@@ -7,14 +7,30 @@ import { useFieldControlProps } from "./Field";
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, id, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }, ref) => {
+  (
+    {
+      className,
+      id,
+      "aria-describedby": describedBy,
+      "aria-invalid": invalid,
+      ...props
+    },
+    ref,
+  ) => {
     const fieldProps = useFieldControlProps({
       id,
       "aria-describedby": describedBy,
       "aria-invalid": invalid,
     });
 
-    return <textarea ref={ref} className={cn("textarea", className)} {...fieldProps} {...props} />;
+    return (
+      <textarea
+        ref={ref}
+        className={cn("textarea", className)}
+        {...fieldProps}
+        {...props}
+      />
+    );
   },
 );
 Textarea.displayName = "Textarea";
