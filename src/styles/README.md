@@ -5,33 +5,17 @@ Design tokens, typography, and component styles shipped by
 
 ## Setup
 
-Choose one CSS entry point and import it once at the application root.
-
-### Prebuilt CSS
-
-Use the compiled stylesheet when the application does not process this
-package with Tailwind CSS:
-
-```tsx
-import "@jungvonmatt/ui/styles.css";
-```
-
-This is the default and simplest setup. It contains the design tokens,
-typography classes, component classes, and Tailwind utilities required by the
-packaged components.
-
-### Tailwind CSS v4 source
-
-Applications that process dependencies with Tailwind CSS v4 can import the raw
-theme source:
+This package requires Tailwind CSS v4. Import the theme source from the
+application's Tailwind stylesheet:
 
 ```css
+@import "tailwindcss";
 @import "@jungvonmatt/ui/theme.css";
 ```
 
-This entry contains the `@theme` definitions and component layer. Ensure the
-application's Tailwind configuration scans any application code that uses JvM
-utility classes. Do not import both package stylesheets.
+The theme contains the `@theme` definitions, component layer, and a source scan
+for the packaged components. Add application source paths with `@source` when
+the application uses JvM utilities in its own code.
 
 ## Color tokens
 
@@ -154,7 +138,8 @@ Override tokens after importing the package stylesheet. This keeps component
 states and authored application styles aligned.
 
 ```css
-@import "@jungvonmatt/ui/styles.css";
+@import "tailwindcss";
+@import "@jungvonmatt/ui/theme.css";
 
 :root {
   --color-accent: #25f47f;
@@ -168,9 +153,8 @@ props and variants are documented in [`../ui/README.md`](../ui/README.md).
 
 ## Internal component classes
 
-The React components compose these classes. They are shipped in both CSS entry
-points, but consumers should normally use component props rather than applying
-these classes directly.
+The React components compose these classes. Consumers should normally use
+component props rather than applying these classes directly.
 
 | Area          | Classes                                                                            |
 | ------------- | ---------------------------------------------------------------------------------- |
@@ -184,10 +168,6 @@ application code.
 
 ## Build output
 
-The package build performs two style operations:
-
-- Tailwind compiles and minifies `src/styles/theme.css` into `dist/styles.css`.
-- The raw source is copied to `dist/theme.css` for Tailwind v4 consumers.
-
-Both files are exported from `package.json` and included in the published npm
-package.
+`src/styles/theme.css` is published and exported as
+`@jungvonmatt/ui/theme.css`. The package also publishes `src/ui` so Tailwind
+can scan the utility classes used by the components.

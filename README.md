@@ -13,10 +13,15 @@ Peer dependencies: `react` and `react-dom` (>=18).
 
 ## Usage
 
+Import the package's Tailwind theme from your application stylesheet:
+
+```css
+@import "tailwindcss";
+@import "@jungvonmatt/ui/theme.css";
+```
+
 ```tsx
 import { Button, Input, Card } from "@jungvonmatt/ui";
-// Bring in the design tokens + component styles once, at your app root:
-import "@jungvonmatt/ui/styles.css";
 
 export function Example() {
   return (
@@ -30,16 +35,10 @@ export function Example() {
 
 ### Styling
 
-Two CSS entry points are shipped:
-
-- **`@jungvonmatt/ui/styles.css`** — prebuilt, self-contained. Import once if you
-  do not run Tailwind yourself.
-- **`@jungvonmatt/ui/theme.css`** — the raw `@theme` tokens + component layer for
-  consumers who run Tailwind v4. `@import` it into your Tailwind entry and add the
-  package to your content sources.
-
-Both entry points include the JvM design tokens. Colors are available as CSS
-custom properties and, when using Tailwind v4, matching color utilities:
+The package supports Tailwind CSS v4. Import `@jungvonmatt/ui/theme.css` from
+your Tailwind entry stylesheet. It includes the JvM design tokens, component
+layer, and source scan for the packaged component utilities. Colors are
+available as CSS custom properties and matching Tailwind color utilities:
 
 | Token                   | Value     |
 | ----------------------- | --------- |
@@ -125,7 +124,7 @@ provide font files covered by their own license.
 pnpm install
 pnpm storybook     # component workshop at http://localhost:6006
 pnpm test          # unit tests (Vitest + Testing Library)
-pnpm build         # tsup → dist (ESM + CJS + d.ts) + compiled CSS
+pnpm build         # tsup → dist (ESM + CJS + d.ts)
 pnpm typecheck
 ```
 

@@ -29,6 +29,8 @@
   "files": [
     "dist",
     "llms.txt",
+    "src/styles/theme.css",
+    "src/ui",
     "src/ui/README.md",
     "src/styles/README.md"
   ],
@@ -43,8 +45,7 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./theme.css": "./dist/theme.css",
-    "./styles.css": "./dist/styles.css",
+    "./theme.css": "./src/styles/theme.css",
     "./llms.txt": "./llms.txt",
     "./components.md": "./src/ui/README.md",
     "./styles.md": "./src/styles/README.md",
@@ -60,14 +61,13 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "tsup && pnpm run build:css",
-    "build:css": "tailwindcss -i ./src/styles/theme.css -o ./dist/styles.css --minify && cp ./src/styles/theme.css ./dist/theme.css",
+    "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "publint && attw --pack --exclude-entrypoints theme.css styles.css llms.txt components.md styles.md",
+    "check": "publint && attw --pack --exclude-entrypoints theme.css llms.txt components.md styles.md",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },

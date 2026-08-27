@@ -1,10 +1,12 @@
 # UI components
 
 React primitives exported by `@jungvonmatt/ui`. Components use the tokens and
-classes from the package stylesheet, so import it once at the application root:
+classes from the package Tailwind theme. Import it from the application's
+Tailwind stylesheet:
 
-```tsx
-import "@jungvonmatt/ui/styles.css";
+```css
+@import "tailwindcss";
+@import "@jungvonmatt/ui/theme.css";
 ```
 
 All components accept `className` where the underlying API supports it. Native

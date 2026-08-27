@@ -21,8 +21,7 @@ It provides:
   uncontrolled state where supported.
 - JvM color tokens, semantic typography utilities, sharp surfaces, focus
   states, and optional Carloschi integration.
-- Precompiled CSS for regular consumers and raw Tailwind CSS v4 source for
-  applications that process Tailwind themselves.
+- Tailwind CSS v4 source for applications that process Tailwind themselves.
 - ESM and CommonJS bundles, source maps, declarations, and a small npm artifact.
 - Human-readable documentation plus `llms.txt` for coding agents.
 
@@ -43,7 +42,7 @@ At the time of this assessment:
 - [x] Unit tests pass: 3 test files and 6 tests.
 - [x] ESM and CommonJS builds succeed.
 - [x] TypeScript declarations build successfully.
-- [x] Tailwind CSS compilation succeeds.
+- [x] Tailwind CSS source is published with component source scanning.
 - [x] `publint` and package type validation pass.
 - [x] The npm dry-run contains the expected JavaScript, types, CSS, docs, and
       package metadata.
@@ -141,21 +140,19 @@ Acceptance criteria:
 
 ### CSS isolation and entry points
 
-The precompiled `styles.css` contains Tailwind Preflight. Importing it therefore
-changes global margins, padding, borders, and box sizing in the host app.
+The package provides a single Tailwind CSS v4 entry point. Importing it includes
+Tailwind Preflight, which changes global margins, padding, borders, and box
+sizing in the host app.
 
-- [ ] Decide whether the global reset is part of the supported package contract.
-- [ ] Document its effects if it remains included.
-- [ ] Evaluate separate `reset.css`, `tokens.css`, and `components.css` exports.
+- [x] Support Tailwind CSS v4 as the only style integration.
+- [ ] Document the global reset as part of the supported package contract.
 - [ ] Add a consumer fixture that detects unexpected global style changes.
-- [ ] Verify the raw Tailwind and precompiled CSS paths produce equivalent
-      component rendering.
 
 Acceptance criteria:
 
-- Consumers can tell from the setup documentation whether global styles will
-  change.
-- Applications that already own a reset have a supported integration path.
+- Consumers can tell from the setup documentation that global styles will
+      change.
+- Applications use Tailwind CSS v4 to integrate the package.
 
 ### React Server Component boundaries
 
