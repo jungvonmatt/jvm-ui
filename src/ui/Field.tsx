@@ -72,12 +72,12 @@ export function Field({
         </label>
         {children}
         {hint ? (
-          <p id={hintId} className="text-xs text-ink/60">
+          <p id={hintId} className="text-xs text-muted-foreground">
             {hint}
           </p>
         ) : null}
         {error ? (
-          <p id={errorId} className="text-xs text-[#b91c1c]">
+          <p id={errorId} className="text-xs text-error-foreground">
             {error}
           </p>
         ) : null}

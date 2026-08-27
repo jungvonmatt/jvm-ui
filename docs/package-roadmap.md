@@ -83,16 +83,15 @@ Acceptance criteria:
 
 ### Semantic state tokens
 
-Error red and some switch or neutral colors are currently hardcoded. The token
-system has no semantic status vocabulary.
+Product-state and shared interaction colors use documented semantic tokens.
 
-- [ ] Add foreground and surface tokens for `error`, `warning`, `success`, and
+- [x] Add foreground and surface tokens for `error`, `warning`, `success`, and
       `info` states.
-- [ ] Add semantic disabled, focus, border, and muted-foreground tokens.
-- [ ] Replace hardcoded error styling in `Field`.
-- [ ] Replace other hardcoded component colors where a semantic token applies.
-- [ ] Document token intent and contrast requirements.
-- [ ] Add Storybook examples for every semantic state.
+- [x] Add semantic disabled, focus, border, and muted-foreground tokens.
+- [x] Replace hardcoded error styling in `Field`.
+- [x] Replace other hardcoded component colors where a semantic token applies.
+- [x] Document token intent and contrast requirements.
+- [x] Add Storybook examples for every semantic state.
 
 Acceptance criteria:
 
@@ -128,13 +127,13 @@ Acceptance criteria:
 
 ### Package metadata
 
-The repository, homepage, and issue URLs in `package.json` currently reference
-`jungvonmatt/jvmt-ui`; the repository is `jungvonmatt/jvm-ui`.
+The repository, homepage, and issue URLs in `package.json` reference the current
+`jungvonmatt/jvm-ui` repository.
 
-- [ ] Correct the repository URL.
-- [ ] Correct the homepage URL.
-- [ ] Correct the issue tracker URL.
-- [ ] Verify the links in the packed `package.json`.
+- [x] Correct the repository URL.
+- [x] Correct the homepage URL.
+- [x] Correct the issue tracker URL.
+- [x] Verify the links in the packed `package.json`.
 
 Acceptance criteria:
 

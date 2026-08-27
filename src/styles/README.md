@@ -50,6 +50,29 @@ utilities from the `@theme` block.
 | `--color-hairline-dark` | `rgba(10, 52, 45, 0.4)`  | `border-hairline-dark`           | Higher-contrast structural edges          |
 | `--color-soft`          | `#f1f4f3`                | `bg-soft`                        | Alias for `surface-soft`                  |
 
+Status tokens use foreground and surface pairs. The default foreground colors
+meet WCAG AA contrast for normal text on their paired surface and on canvas.
+
+| State     | Foreground token              | Surface token              | Intended use                         |
+| --------- | ----------------------------- | -------------------------- | ------------------------------------ |
+| Error     | `--color-error-foreground`    | `--color-error-surface`    | Validation and destructive feedback  |
+| Warning   | `--color-warning-foreground`  | `--color-warning-surface`  | Caution and attention-required states |
+| Success   | `--color-success-foreground`  | `--color-success-surface`  | Successful and completed states      |
+| Info      | `--color-info-foreground`     | `--color-info-surface`     | Neutral informational feedback       |
+
+Shared interaction tokens keep component states themeable:
+
+| Token                         | Intended use                              |
+| ----------------------------- | ----------------------------------------- |
+| `--color-disabled-foreground` | Disabled labels, values, and icons        |
+| `--color-muted-foreground`    | Hints, placeholders, and secondary text  |
+| `--color-border`              | Standard control and structural edges    |
+| `--color-focus`               | Keyboard focus indicators                |
+
+Keep status foreground and surface tokens paired when overriding them. Normal
+text must retain at least a 4.5:1 contrast ratio; focus indicators and large
+text must retain at least 3:1 against adjacent colors.
+
 Use variables in authored CSS:
 
 ```css

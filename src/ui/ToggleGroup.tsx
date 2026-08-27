@@ -50,11 +50,11 @@ export function ToggleGroup({ items, value, onValueChange, className, "aria-labe
             "text-sm font-semibold leading-none transition-colors cursor-pointer select-none",
             // Icon items are square (equal padding); text items get horizontal room.
             item.icon ? "flex items-center justify-center p-1.5" : "px-3.5 py-1.5",
-            "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent",
+            "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
             // Selected: ink fill + canvas text — the system's strongest contrast,
             // matching SelectableCard. Off: transparent (shows track), mute on hover.
             "data-[state=on]:bg-ink data-[state=on]:text-canvas",
-            "data-[state=off]:text-gray-600 data-[state=off]:font-normal data-[state=off]:hover:bg-surface-mute",
+            "data-[state=off]:text-muted-foreground data-[state=off]:font-normal data-[state=off]:hover:bg-surface-mute",
           )}
         >
           {item.icon ?? item.label}

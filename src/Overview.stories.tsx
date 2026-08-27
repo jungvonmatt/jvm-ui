@@ -85,6 +85,13 @@ const palette = [
   },
 ] as const;
 
+const statuses = [
+  { name: "Error", token: "error" },
+  { name: "Warning", token: "warning" },
+  { name: "Success", token: "success" },
+  { name: "Info", token: "info" },
+] as const;
+
 function Section({
   title,
   description,
@@ -147,6 +154,29 @@ function DesignSystemOverview() {
                 <code>{color.token}</code>
                 <code>{color.utility}</code>
                 <span>{color.value}</span>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section
+          title="Semantic states"
+          description="Pair each status foreground with its surface. Both tokens can be overridden without changing component internals."
+        >
+          <div className="status-grid" role="list" aria-label="Semantic states">
+            {statuses.map((status) => (
+              <div
+                className="status-swatch"
+                role="listitem"
+                key={status.name}
+                style={{
+                  color: `var(--color-${status.token}-foreground)`,
+                  background: `var(--color-${status.token}-surface)`,
+                }}
+              >
+                <strong>{status.name}</strong>
+                <code>{`--color-${status.token}-foreground`}</code>
+                <code>{`--color-${status.token}-surface`}</code>
               </div>
             ))}
           </div>

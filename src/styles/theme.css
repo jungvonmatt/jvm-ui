@@ -17,6 +17,18 @@
   --color-soft: #f1f4f3;
   --color-hairline: rgba(10, 52, 45, 0.08);
   --color-hairline-dark: rgba(10, 52, 45, 0.4);
+  --color-error-foreground: #991b1b;
+  --color-error-surface: #fef2f2;
+  --color-warning-foreground: #713f12;
+  --color-warning-surface: #fefce8;
+  --color-success-foreground: #166534;
+  --color-success-surface: #f0fdf4;
+  --color-info-foreground: #1e40af;
+  --color-info-surface: #eff6ff;
+  --color-disabled-foreground: rgba(10, 52, 45, 0.38);
+  --color-muted-foreground: rgba(10, 52, 45, 0.62);
+  --color-border: rgba(10, 52, 45, 0.18);
+  --color-focus: #00cf65;
 
   /* Brand font is consumer-provided (see README "Fonts"). The package ships no
      @font-face for "Carloschi"; consumers declare it or override this token.
@@ -106,6 +118,7 @@
   .btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+    color: var(--color-disabled-foreground);
   }
   .btn-primary {
     background: var(--color-accent);
@@ -115,7 +128,7 @@
     outline: none;
   }
   .btn-primary:focus-visible {
-    outline: 2px solid var(--color-accent-strong);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
   .btn-primary:hover {
@@ -129,7 +142,7 @@
     background: var(--color-surface-mute);
   }
   .btn-secondary:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
@@ -148,18 +161,18 @@
     background: var(--color-surface-soft);
   }
   .btn-ghost:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
   .btn-danger {
     background: transparent;
-    color: #b91c1c;
+    color: var(--color-error-foreground);
   }
   .btn-danger:hover {
-    background: rgba(185, 28, 28, 0.08);
+    background: var(--color-error-surface);
   }
   .btn-danger:focus-visible {
-    outline: 2px solid #b91c1c;
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
@@ -183,12 +196,18 @@
   }
   .input::placeholder,
   .textarea::placeholder {
-    color: rgba(10, 52, 45, 0.45);
+    color: var(--color-muted-foreground);
+  }
+  .input:disabled,
+  .select:disabled,
+  .textarea:disabled {
+    color: var(--color-disabled-foreground);
+    cursor: not-allowed;
   }
   .input:focus,
   .select:focus,
   .textarea:focus {
-    outline-color: var(--color-accent);
+    outline-color: var(--color-focus);
     background: var(--color-canvas);
   }
 
@@ -230,7 +249,7 @@
   }
   .color-swatch:focus,
   .color-swatch:focus-visible {
-    outline-color: var(--color-accent);
+    outline-color: var(--color-focus);
   }
   .color-swatch::-webkit-color-swatch-wrapper {
     padding: 0;

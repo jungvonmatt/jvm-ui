@@ -112,9 +112,33 @@
 
 .palette-item code,
 .palette-item span {
-  color: rgb(10 52 45 / 58%);
+  color: var(--color-muted-foreground);
   font-size: 0.625rem;
   line-height: 1.35;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.status-swatch {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 1rem;
+  outline: 1px solid var(--color-border);
+  outline-offset: -1px;
+}
+
+.status-swatch strong {
+  font-size: 0.875rem;
+}
+
+.status-swatch code {
+  overflow-wrap: anywhere;
+  font-size: 0.625rem;
 }
 
 .type-specimen {
@@ -258,6 +282,10 @@
 
   .palette {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cards-grid {

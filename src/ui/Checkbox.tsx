@@ -22,7 +22,7 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
       aria-label={ariaLabel}
       onCheckedChange={(v) => onCheckedChange?.(v === true)}
       className={cn(
-        "inline-flex h-5 w-5 items-center justify-center bg-surface-soft data-[state=checked]:bg-accent focus:outline-2 focus:outline-accent-strong outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed",
+        "inline-flex h-5 w-5 items-center justify-center bg-surface-soft data-[state=checked]:bg-accent focus:outline-2 focus:outline-focus outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed",
         className,
       )}
       {...props}

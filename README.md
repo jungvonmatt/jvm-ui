@@ -50,6 +50,12 @@ custom properties and, when using Tailwind v4, matching color utilities:
 | `--color-surface-soft`  | `#f1f4f3` |
 | `--color-surface-mute`  | `#e6ebea` |
 
+Semantic `error`, `warning`, `success`, and `info` states are available as
+paired `--color-*-foreground` and `--color-*-surface` tokens. Shared
+`--color-focus`, `--color-border`, `--color-disabled-foreground`, and
+`--color-muted-foreground` tokens cover interaction states. See the packaged
+styles documentation for values, intent, and contrast requirements.
+
 ```css
 .notice {
   color: var(--color-ink);
