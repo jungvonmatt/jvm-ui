@@ -151,7 +151,7 @@ sizing in the host app.
 Acceptance criteria:
 
 - Consumers can tell from the setup documentation that global styles will
-      change.
+  change.
 - Applications use Tailwind CSS v4 to integrate the package.
 
 ### React Server Component boundaries
