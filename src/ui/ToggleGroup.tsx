@@ -23,7 +23,13 @@ export interface ToggleGroupProps {
   "aria-label"?: string;
 }
 
-export function ToggleGroup({ items, value, onValueChange, className, "aria-label": ariaLabel }: ToggleGroupProps) {
+export function ToggleGroup({
+  items,
+  value,
+  onValueChange,
+  className,
+  "aria-label": ariaLabel,
+}: ToggleGroupProps) {
   return (
     <RToggleGroup.Root
       type="single"
@@ -49,7 +55,9 @@ export function ToggleGroup({ items, value, onValueChange, className, "aria-labe
           className={cn(
             "text-sm font-semibold leading-none transition-colors cursor-pointer select-none",
             // Icon items are square (equal padding); text items get horizontal room.
-            item.icon ? "flex items-center justify-center p-1.5" : "px-3.5 py-1.5",
+            item.icon
+              ? "flex items-center justify-center p-1.5"
+              : "px-3.5 py-1.5",
             "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
             // Selected: ink fill + canvas text — the system's strongest contrast,
             // matching SelectableCard. Off: transparent (shows track), mute on hover.
