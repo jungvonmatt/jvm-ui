@@ -209,11 +209,18 @@ describe("DropdownMenu", () => {
 });
 
 describe("SelectableCard", () => {
-  it("exposes selection semantics and forwards disabled state", () => {
+  it("exposes selection semantics, forwards disabled state, and supports compact density", () => {
     render(
       <>
         <SelectableCard selected label="Selected option" />
         <SelectableCard selected={false} label="Disabled option" disabled />
+        <SelectableCard
+          selected
+          label="Compact option"
+          description="A smaller option"
+          icon={<span aria-hidden>Icon</span>}
+          density="compact"
+        />
       </>,
     );
 
@@ -223,6 +230,15 @@ describe("SelectableCard", () => {
     expect(
       screen.getByRole("button", { name: "Disabled option" }),
     ).toBeDisabled();
+    expect(
+      screen.getByRole("button", {
+        name: "Compact option A smaller option",
+      }),
+    ).toHaveClass("h-18", "items-center", "gap-2", "p-2");
+    expect(screen.getByText("A smaller option")).toHaveClass(
+      "text-xs",
+      "leading-4",
+    );
   });
 });
 

@@ -225,13 +225,17 @@ import { SelectableCard } from "@jungvonmatt/ui";
 />;
 ```
 
-| Prop          | Type        | Required |
-| ------------- | ----------- | -------- |
-| `selected`    | `boolean`   | yes      |
-| `label`       | `string`    | yes      |
-| `description` | `string`    | no       |
-| `icon`        | `ReactNode` | no       |
-| `hideCheck`   | `boolean`   | no       |
+| Prop          | Type                     | Required |
+| ------------- | ------------------------ | -------- |
+| `selected`    | `boolean`                | yes      |
+| `label`       | `string`                 | yes      |
+| `description` | `string`                 | no       |
+| `icon`        | `ReactNode`              | no       |
+| `density`     | `"default" \| "compact"` | no       |
+| `hideCheck`   | `boolean`                | no       |
+
+`density` defaults to `"default"`. Use `"compact"` for tighter option lists;
+it reduces the card height, padding, icon size, and description type size.
 
 ### Badge
 
