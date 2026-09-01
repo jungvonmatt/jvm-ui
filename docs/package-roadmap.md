@@ -288,19 +288,19 @@ identify required behavior across consuming products.
       only when consumers need them.
 - [ ] Add an accessibility section for each interactive component.
 - [ ] Publish Storybook at a stable URL.
-- [ ] Add a browser and framework support policy.
+- [x] Add a browser and framework support policy.
 - [ ] Keep `README.md`, component docs, style docs, Storybook, and `llms.txt` in
       sync as APIs change.
 
 ## Release readiness
 
-- [ ] Add a changelog.
-- [ ] Adopt a release-note and versioning workflow such as Changesets.
-- [ ] Define the stability policy for versions below `1.0.0`.
-- [ ] Define the deprecation and migration policy for stable releases.
-- [ ] Add package validation to CI, including `publint` and package type checks.
-- [ ] Test the packed artifact in at least one clean consumer fixture.
-- [ ] Define supported Node.js, React, TypeScript, browser, and framework
+- [x] Add a changelog.
+- [x] Adopt a release-note and versioning workflow such as Changesets.
+- [x] Define the stability policy for versions below `1.0.0`.
+- [x] Define the deprecation and migration policy for stable releases.
+- [x] Add package validation to CI, including `publint` and package type checks.
+- [x] Test the packed artifact in at least one clean consumer fixture.
+- [x] Define supported Node.js, React, TypeScript, browser, and framework
       versions.
 - [ ] Create release notes for the first stable package release.
 

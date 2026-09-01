@@ -148,6 +148,14 @@ pnpm typecheck
 
 Add a `*.stories.tsx` next to each component to develop it in isolation.
 
+## Releases and support
+
+User-facing changes use [Changesets](https://github.com/changesets/changesets):
+run `pnpm changeset` with the change, then `pnpm version` when preparing a
+release. Supported Node.js, React, TypeScript, Tailwind, browser, and framework
+versions, plus the pre-1.0 stability and migration policies, are documented in
+[docs/release-policy.md](docs/release-policy.md).
+
 ## Components (v1)
 
 `Button`, `IconButton`, `Input`, `Textarea`, `Card`, `Badge`, `SelectableCard`,
