@@ -30,6 +30,14 @@ export const WithIcon: Story = {
   args: { selected: false, icon: <Anchor className="h-5 w-5" aria-hidden /> },
 };
 
+export const Compact: Story = {
+  args: {
+    density: "compact",
+    selected: true,
+    icon: <Anchor className="h-4 w-4" aria-hidden />,
+  },
+};
+
 export const Interactive: Story = {
   render: () => {
     const options = ["Captain", "Navigator", "Engineer"];

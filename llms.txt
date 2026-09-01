@@ -1,0 +1,98 @@
+# @jungvonmatt/ui
+
+> React 18+ design-system primitives for Jung von Matt projects. The package
+> provides accessible React components, CSS design tokens, semantic typography,
+> and a Tailwind CSS v4 theme source. Prefer these APIs over recreating local
+> variants.
+
+## Required setup
+
+Import React components from `@jungvonmatt/ui`.
+
+Use this single import path in React 18 and Next.js App Router applications.
+The root package is intentionally a React Server Component client boundary.
+Keep server-side data fetching above component usage and pass serializable data
+as props. Do not create or use separate server-only imports.
+
+Import `@jungvonmatt/ui/theme.css` once from the application root stylesheet:
+
+```css
+@import "@jungvonmatt/ui/theme.css";
+```
+
+`theme.css` is Tailwind CSS v4 source and includes the Tailwind import.
+
+## Components
+
+Named exports:
+
+- Commands: `Button`, `IconButton`
+- Form controls: `Input`, `Textarea`, `Field`, `Select`, `SelectItem`,
+  `Checkbox`, `Toggle`, `ToggleGroup`, `ColorField`
+- Content: `Card`, `SelectableCard`, `Badge`
+- Menus: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
+  `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
+  `DropdownMenuSeparator`
+
+Use component props and variants before adding local styles. Use `Button` for
+text commands and `IconButton` only for familiar icon-only commands. Use
+`SelectableCard` for option cards, `Toggle` for boolean settings, and
+`ToggleGroup` for one-of-many segmented choices.
+
+## State requirements
+
+- `Toggle` is controlled: provide `checked` and `onCheckedChange`.
+- `ToggleGroup` is controlled: provide `value`, `onValueChange`, and `items`.
+- `SelectableCard` requires `selected`; update it from the consumer.
+- `ColorField` requires `id`, `label`, `value`, and `onChange`.
+- `Checkbox` and `Select` support controlled and uncontrolled modes.
+
+## Accessibility
+
+- Give every `IconButton` an `aria-label`.
+- Give `Toggle` an `aria-label` when no visible label wraps it.
+- Give `Checkbox` and `Select` accessible labels when no visible label exists.
+- Wrap `Input`, `Textarea`, or `Select` in `Field` to connect its label, hint,
+    error, and invalid state automatically.
+- When setting `Field.htmlFor` explicitly, give the child control the same `id`.
+- Use standard `aria-*` props on `Select`; use `aria-label` when no `Field` or
+    other visible label names it.
+- Mark decorative icons with `aria-hidden`.
+- Preserve Radix focus management and keyboard behavior in compound controls.
+
+## Styling
+
+Use CSS variables for authored styles. Core tokens include:
+
+- Colors: `--color-ink`, `--color-accent`, `--color-accent-strong`,
+  `--color-canvas`, `--color-surface-soft`, `--color-surface-mute`,
+  `--color-hairline`
+- Fonts: `--font-body`, `--font-headline`
+- Type sizes: `--font-size-display`, `--font-size-headline`,
+  `--font-size-title`, `--font-size-body`, `--font-size-small`
+
+Semantic typography classes are `.text-display`, `.text-headline`,
+`.text-title`, `.text-body`, and `.text-small`.
+
+The visual language uses sharp corners, restrained surfaces, no decorative
+shadows, sentence-case labels, and one primary action per view. Badges and
+physical switch controls are intentional rounded exceptions. Do not nest cards
+for decoration or recreate existing variants in application CSS.
+
+## Fonts
+
+The package bundles Carloschi body and headline WOFF2 files. Importing
+`@jungvonmatt/ui/theme.css` loads them automatically. Override `--font-body`
+and `--font-headline` only when an application requires different fonts.
+
+## Detailed references
+
+- Component API and examples: `@jungvonmatt/ui/components.md`
+- Tokens, typography, fonts, and customization: `@jungvonmatt/ui/styles.md`
+- Package introduction: `node_modules/@jungvonmatt/ui/README.md`
+
+When working in an installed consumer repository, read the files at:
+
+- `node_modules/@jungvonmatt/ui/llms.txt`
+- `node_modules/@jungvonmatt/ui/src/ui/README.md`
+- `node_modules/@jungvonmatt/ui/src/styles/README.md`

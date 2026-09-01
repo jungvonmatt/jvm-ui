@@ -35,3 +35,9 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Validate package
+        run: pnpm check
+
+      - name: Verify Next.js RSC consumer
+        run: pnpm test:rsc

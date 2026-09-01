@@ -3,6 +3,54 @@
 /* Scan the component source so Tailwind generates the utilities they use. */
 @source "../ui";
 
+@font-face {
+  font-family: "Carloschi";
+  src: url("../fonts/Carloschi-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Carloschi";
+  src: url("../fonts/Carloschi-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Carloschi";
+  src: url("../fonts/Carloschi-Book.woff2") format("woff2");
+  font-weight: 450;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Carloschi";
+  src: url("../fonts/Carloschi-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Carloschi";
+  src: url("../fonts/Carloschi-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Carloschi Headline";
+  src: url("../fonts/CarloschiHeadline-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ============================================================
    JvM UI — design tokens + component classes
    ============================================================ */
@@ -17,25 +65,78 @@
   --color-soft: #f1f4f3;
   --color-hairline: rgba(10, 52, 45, 0.08);
   --color-hairline-dark: rgba(10, 52, 45, 0.4);
+  --color-error-foreground: #991b1b;
+  --color-error-surface: #fef2f2;
+  --color-warning-foreground: #713f12;
+  --color-warning-surface: #fefce8;
+  --color-success-foreground: #166534;
+  --color-success-surface: #f0fdf4;
+  --color-info-foreground: #1e40af;
+  --color-info-surface: #eff6ff;
+  --color-disabled-foreground: rgba(10, 52, 45, 0.38);
+  --color-muted-foreground: rgba(10, 52, 45, 0.62);
+  --color-border: rgba(10, 52, 45, 0.18);
+  --color-focus: #00cf65;
 
-  /* Brand font is consumer-provided (see README "Fonts"). The package ships no
-     @font-face for "Carloschi"; consumers declare it or override this token.
-     Falls back to system-ui so components render without setup. */
+  /* Carloschi is bundled with the theme. System fallbacks remain available
+      while the font files load and for consumer token overrides. */
   --font-family-sans: "Carloschi", system-ui, sans-serif;
 }
 
 :root {
   --font-body: "Carloschi", system-ui, -apple-system, sans-serif;
+  --font-headline: "Carloschi Headline", "Carloschi", system-ui, sans-serif;
+  --font-size-display: 3.5rem;
+  --font-size-headline: 2rem;
+  --font-size-title: 1.25rem;
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
 }
 
 /* ---- Typography utilities ---- */
 @layer components {
-  .text-display {
-    font-weight: 700;
-    font-size: clamp(2.25rem, 4vw, 3.5rem);
-    line-height: 1.05;
+  .text-display,
+  .text-headline,
+  .text-title,
+  .text-body,
+  .text-small {
+    font-family: var(--font-body);
     letter-spacing: 0;
     color: var(--color-ink);
+  }
+
+  .text-display {
+    font-family: var(--font-headline);
+    font-weight: 900;
+    font-size: var(--font-size-display);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .text-headline {
+    font-family: var(--font-headline);
+    font-weight: 900;
+    font-size: var(--font-size-headline);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .text-title {
+    font-weight: 600;
+    font-size: var(--font-size-title);
+    line-height: 1.2;
+  }
+
+  .text-body {
+    font-weight: 400;
+    font-size: var(--font-size-body);
+    line-height: 1.5;
+  }
+
+  .text-small {
+    font-weight: 400;
+    font-size: var(--font-size-small);
+    line-height: 1.5;
   }
 
   /* ---- Buttons: no borders, no uppercase, sharp corners ---- */
@@ -64,6 +165,7 @@
   .btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+    color: var(--color-disabled-foreground);
   }
   .btn-primary {
     background: var(--color-accent);
@@ -73,7 +175,7 @@
     outline: none;
   }
   .btn-primary:focus-visible {
-    outline: 2px solid var(--color-accent-strong);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
   .btn-primary:hover {
@@ -87,7 +189,7 @@
     background: var(--color-surface-mute);
   }
   .btn-secondary:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
@@ -106,18 +208,18 @@
     background: var(--color-surface-soft);
   }
   .btn-ghost:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
   .btn-danger {
     background: transparent;
-    color: #b91c1c;
+    color: var(--color-error-foreground);
   }
   .btn-danger:hover {
-    background: rgba(185, 28, 28, 0.08);
+    background: var(--color-error-surface);
   }
   .btn-danger:focus-visible {
-    outline: 2px solid #b91c1c;
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
@@ -141,12 +243,18 @@
   }
   .input::placeholder,
   .textarea::placeholder {
-    color: rgba(10, 52, 45, 0.45);
+    color: var(--color-muted-foreground);
+  }
+  .input:disabled,
+  .select:disabled,
+  .textarea:disabled {
+    color: var(--color-disabled-foreground);
+    cursor: not-allowed;
   }
   .input:focus,
   .select:focus,
   .textarea:focus {
-    outline-color: var(--color-accent);
+    outline-color: var(--color-focus);
     background: var(--color-canvas);
   }
 
@@ -188,7 +296,7 @@
   }
   .color-swatch:focus,
   .color-swatch:focus-visible {
-    outline-color: var(--color-accent);
+    outline-color: var(--color-focus);
   }
   .color-swatch::-webkit-color-swatch-wrapper {
     padding: 0;

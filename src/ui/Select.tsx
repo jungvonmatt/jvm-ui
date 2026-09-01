@@ -2,10 +2,12 @@
 
 import * as RSelect from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
-import { forwardRef, type ReactNode } from "react";
+import { forwardRef, type AriaAttributes, type ReactNode } from "react";
 import { cn } from "../lib/utils";
+import { useFieldControlProps } from "./Field";
 
-export interface SelectProps {
+export interface SelectProps extends AriaAttributes {
+  id?: string;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -14,6 +16,7 @@ export interface SelectProps {
   contentClassName?: string;
   children: ReactNode;
   disabled?: boolean;
+  /** @deprecated Use the standard `aria-label` prop instead. */
   ariaLabel?: string;
 }
 
@@ -27,7 +30,17 @@ export function Select({
   children,
   disabled,
   ariaLabel,
+  id,
+  "aria-describedby": describedBy,
+  "aria-invalid": invalid,
+  ...triggerProps
 }: SelectProps) {
+  const fieldProps = useFieldControlProps({
+    id,
+    "aria-describedby": describedBy,
+    "aria-invalid": invalid,
+  });
+
   return (
     <RSelect.Root
       value={value}
@@ -36,11 +49,13 @@ export function Select({
       disabled={disabled}
     >
       <RSelect.Trigger
-        aria-label={ariaLabel}
+        aria-label={triggerProps["aria-label"] ?? ariaLabel}
         className={cn(
           "select flex items-center justify-between gap-2 text-left",
           className,
         )}
+        {...fieldProps}
+        {...triggerProps}
       >
         <RSelect.Value placeholder={placeholder} />
         <RSelect.Icon>

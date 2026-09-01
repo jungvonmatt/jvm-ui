@@ -5,7 +5,7 @@ addons.setConfig({
   theme: create({
     base: "light",
     brandTitle: "JVMT UI",
-    brandImage: "/jvmt.png",
+    brandImage: "/logo.svg",
     brandTarget: "_self",
   }),
 });

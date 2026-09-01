@@ -6,11 +6,11 @@
   "author": "Jung von Matt",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jungvonmatt/jvmt-ui.git"
+    "url": "git+https://github.com/jungvonmatt/jvm-ui.git"
   },
-  "homepage": "https://github.com/jungvonmatt/jvmt-ui#readme",
+  "homepage": "https://github.com/jungvonmatt/jvm-ui#readme",
   "bugs": {
-    "url": "https://github.com/jungvonmatt/jvmt-ui/issues"
+    "url": "https://github.com/jungvonmatt/jvm-ui/issues"
   },
   "keywords": [
     "react",
@@ -27,7 +27,13 @@
     "**/*.css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "llms.txt",
+    "src/fonts",
+    "src/styles/theme.css",
+    "src/ui",
+    "src/ui/README.md",
+    "src/styles/README.md"
   ],
   "exports": {
     ".": {
@@ -40,8 +46,10 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./theme.css": "./dist/theme.css",
-    "./styles.css": "./dist/styles.css",
+    "./theme.css": "./src/styles/theme.css",
+    "./llms.txt": "./llms.txt",
+    "./components.md": "./src/ui/README.md",
+    "./styles.md": "./src/styles/README.md",
     "./package.json": "./package.json"
   },
   "main": "./dist/index.cjs",
@@ -54,14 +62,16 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "tsup && pnpm run build:css",
-    "build:css": "tailwindcss -i ./src/styles/theme.css -o ./dist/styles.css --minify && cp ./src/styles/theme.css ./dist/theme.css",
+    "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run",
+    "test": "vitest run --coverage",
     "test:watch": "vitest",
-    "check": "publint && attw --pack --exclude-entrypoints theme.css styles.css",
+    "test:rsc": "node scripts/verify-next-rsc.mjs",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "check": "publint && attw --pack --exclude-entrypoints theme.css llms.txt components.md styles.md",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
@@ -81,6 +91,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.0.1",
     "@eslint/js": "^9.39.4",
     "@storybook/react-vite": "^10.5.8",
     "@tailwindcss/cli": "^4.3.0",
@@ -91,6 +102,7 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "2.1.9",
     "eslint": "^9.39.4",
     "happy-dom": "^20.9.0",
     "publint": "^0.3.0",
@@ -101,7 +113,8 @@
     "tsup": "^8.3.5",
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.18.0",
-    "vitest": "^2.1.9"
+    "vitest": "^2.1.9",
+    "vitest-axe": "^0.1.0"
   },
   "packageManager": "pnpm@9.12.3"
 }

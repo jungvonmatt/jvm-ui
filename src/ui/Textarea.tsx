@@ -1,11 +1,36 @@
+"use client";
+
 import { forwardRef, type TextareaHTMLAttributes } from "react";
 import { cn } from "../lib/utils";
+import { useFieldControlProps } from "./Field";
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, ...props }, ref) => (
-    <textarea ref={ref} className={cn("textarea", className)} {...props} />
-  ),
+  (
+    {
+      className,
+      id,
+      "aria-describedby": describedBy,
+      "aria-invalid": invalid,
+      ...props
+    },
+    ref,
+  ) => {
+    const fieldProps = useFieldControlProps({
+      id,
+      "aria-describedby": describedBy,
+      "aria-invalid": invalid,
+    });
+
+    return (
+      <textarea
+        ref={ref}
+        className={cn("textarea", className)}
+        {...fieldProps}
+        {...props}
+      />
+    );
+  },
 );
 Textarea.displayName = "Textarea";
