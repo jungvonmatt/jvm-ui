@@ -1,6 +1,6 @@
 import { forwardRef, type ButtonHTMLAttributes } from "react";
-import { cn } from "../lib/utils";
-import type { ButtonVariant } from "./Button";
+import { cn } from "../lib/utils.js";
+import type { ButtonVariant } from "./Button.js";
 
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

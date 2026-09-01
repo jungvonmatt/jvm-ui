@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "../lib/utils";
+import { cn } from "../lib/utils.js";
 
 export interface ColorFieldProps {
   id: string;
@@ -11,7 +11,14 @@ export interface ColorFieldProps {
   className?: string;
 }
 
-export function ColorField({ id, label, value, onChange, disabled, className }: ColorFieldProps) {
+export function ColorField({
+  id,
+  label,
+  value,
+  onChange,
+  disabled,
+  className,
+}: ColorFieldProps) {
   return (
     <div className={cn("flex items-center gap-2", className)}>
       <input

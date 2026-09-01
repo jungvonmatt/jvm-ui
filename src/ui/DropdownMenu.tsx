@@ -1,15 +1,20 @@
 "use client";
 
 import * as RDropdown from "@radix-ui/react-dropdown-menu";
-import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from "react";
-import { cn } from "../lib/utils";
+import {
+  forwardRef,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from "react";
+import { cn } from "../lib/utils.js";
 
 export const DropdownMenu = RDropdown.Root;
 export const DropdownMenuTrigger = RDropdown.Trigger;
 export const DropdownMenuPortal = RDropdown.Portal;
 
-export interface DropdownMenuContentProps
-  extends ComponentPropsWithoutRef<typeof RDropdown.Content> {
+export interface DropdownMenuContentProps extends ComponentPropsWithoutRef<
+  typeof RDropdown.Content
+> {
   children: ReactNode;
 }
 

@@ -33,6 +33,7 @@ Removals occur in a documented breaking release, not a patch release.
 | Browsers            | Latest two versions of Chrome, Edge, Firefox, and Safari  |
 | Frameworks          | React 18 applications and Next.js App Router applications |
 
-The package uses one root import path in Next.js. It creates a deliberate
-client boundary in React Server Component trees; the packed artifact is
-verified with a Next.js App Router production build in CI.
+The package uses one root import path in Next.js. Presentational components can
+render directly in React Server Components, while interactive controls create
+their own client boundaries. The packed artifact is verified with a Next.js App
+Router production build in CI.

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import * as RToggleGroup from "@radix-ui/react-toggle-group";
-import { cn } from "../lib/utils";
+import { cn } from "../lib/utils.js";
 
 export interface ToggleGroupItem {
   value: string;

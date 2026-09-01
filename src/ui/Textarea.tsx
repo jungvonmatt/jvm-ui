@@ -1,8 +1,8 @@
 "use client";
 
 import { forwardRef, type TextareaHTMLAttributes } from "react";
-import { cn } from "../lib/utils";
-import { useFieldControlProps } from "./Field";
+import { cn } from "../lib/utils.js";
+import { useFieldControlProps } from "./Field.js";
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
 

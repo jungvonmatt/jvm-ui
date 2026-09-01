@@ -1,5 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes } from "react";
-import { cn } from "../lib/utils";
+import { cn } from "../lib/utils.js";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 

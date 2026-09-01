@@ -1,2 +1,2 @@
-export * from "./ui";
-export { cn } from "./lib/utils";
+export * from "./ui/index.js";
+export { cn } from "./lib/utils.js";

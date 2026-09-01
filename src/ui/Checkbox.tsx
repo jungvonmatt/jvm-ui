@@ -3,7 +3,7 @@
 import * as RCheckbox from "@radix-ui/react-checkbox";
 import { Check } from "lucide-react";
 import { forwardRef } from "react";
-import { cn } from "../lib/utils";
+import { cn } from "../lib/utils.js";
 
 export interface CheckboxProps {
   id?: string;

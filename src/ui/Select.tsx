@@ -3,8 +3,8 @@
 import * as RSelect from "@radix-ui/react-select";
 import { Check, ChevronDown } from "lucide-react";
 import { forwardRef, type AriaAttributes, type ReactNode } from "react";
-import { cn } from "../lib/utils";
-import { useFieldControlProps } from "./Field";
+import { cn } from "../lib/utils.js";
+import { useFieldControlProps } from "./Field.js";
 
 export interface SelectProps extends AriaAttributes {
   id?: string;
