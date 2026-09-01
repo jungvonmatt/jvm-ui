@@ -56,7 +56,9 @@ export const SelectableCard = forwardRef<
         aria-pressed={selected}
         className={cn(
           "flex w-full text-left transition-colors cursor-pointer disabled:cursor-not-allowed",
-          isCompact ? "h-18 items-center gap-2 p-2" : "items-start gap-4 p-5",
+          isCompact
+            ? "h-[4.5rem] items-center gap-2 p-2"
+            : "items-start gap-4 p-5",
           selected
             ? "bg-ink text-canvas"
             : "bg-surface-soft text-ink hover:bg-surface-mute",

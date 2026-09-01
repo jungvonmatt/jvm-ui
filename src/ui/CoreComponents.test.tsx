@@ -234,7 +234,7 @@ describe("SelectableCard", () => {
       screen.getByRole("button", {
         name: "Compact option A smaller option",
       }),
-    ).toHaveClass("h-18", "items-center", "gap-2", "p-2");
+    ).toHaveClass("h-[4.5rem]", "items-center", "gap-2", "p-2");
     expect(screen.getByText("A smaller option")).toHaveClass(
       "text-xs",
       "leading-4",
