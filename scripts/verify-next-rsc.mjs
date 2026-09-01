@@ -18,6 +18,8 @@ const rootDirectory = process.cwd();
 const fixtureDirectory = resolve(rootDirectory, "fixtures/next-rsc");
 const temporaryDirectory = mkdtempSync(join(tmpdir(), "jvm-ui-next-rsc-"));
 const consumerDirectory = join(temporaryDirectory, "consumer");
+const useClientDirective =
+  /^(?:\s|\/\/[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)*["']use client["'];/;
 
 function run(command, arguments_, cwd) {
   const result = spawnSync(command, arguments_, {
@@ -31,21 +33,25 @@ function run(command, arguments_, cwd) {
   }
 }
 
+function hasUseClientDirective(module) {
+  return useClientDirective.test(module);
+}
+
 async function assertRscBoundaries() {
   const rootModule = readFileSync(join(rootDirectory, "dist/index.js"), "utf8");
 
   assert.ok(
-    !rootModule.startsWith('"use client";'),
+    !hasUseClientDirective(rootModule),
     "The package root must not be a client boundary",
   );
 
-  for (const component of ["Badge", "Card", "Logo"]) {
+  for (const component of ["Badge", "Button", "Card", "IconButton", "Logo"]) {
     const module = readFileSync(
       join(rootDirectory, "dist/ui", `${component}.js`),
       "utf8",
     );
     assert.ok(
-      !module.startsWith('"use client";'),
+      !hasUseClientDirective(module),
       `${component} must remain server-compatible`,
     );
   }
@@ -67,7 +73,7 @@ async function assertRscBoundaries() {
       "utf8",
     );
     assert.ok(
-      module.startsWith('"use client";'),
+      hasUseClientDirective(module),
       `${component} must retain its client boundary`,
     );
   }
@@ -105,7 +111,9 @@ function assertClientReferences() {
     "The interactive fixture must be emitted as a client reference",
   );
   assert.ok(
-    clientModules.every((module) => !module.includes("@jungvonmatt/ui")),
+    clientModules.every(
+      (module) => !module.endsWith("/@jungvonmatt/ui/dist/index.js"),
+    ),
     "Static root exports must not emit the package root as a client reference",
   );
 }

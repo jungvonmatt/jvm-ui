@@ -1,4 +1,4 @@
-import { Badge, Button, Card, Logo } from "@jungvonmatt/ui";
+import { Badge, Button, Card, IconButton, Logo } from "@jungvonmatt/ui";
 import { InteractiveControls } from "./interactive-controls";
 
 export default function Page() {
@@ -8,6 +8,7 @@ export default function Page() {
         <Logo aria-label="Jung von Matt" />
         <Badge>RSC consumer fixture</Badge>
         <Button>Save</Button>
+        <IconButton aria-label="Open fixture" />
       </Card>
       <InteractiveControls initialChecked={false} />
     </main>
