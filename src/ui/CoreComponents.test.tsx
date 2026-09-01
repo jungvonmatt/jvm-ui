@@ -255,7 +255,11 @@ describe("accessibility", () => {
         <Input aria-label="Name" required />
         <Textarea aria-label="Notes" />
         <Checkbox ariaLabel="Accept terms" />
-        <Toggle checked={false} onCheckedChange={() => {}} aria-label="Notifications" />
+        <Toggle
+          checked={false}
+          onCheckedChange={() => {}}
+          aria-label="Notifications"
+        />
         <ToggleGroup
           aria-label="Alignment"
           value="left"
@@ -265,7 +269,11 @@ describe("accessibility", () => {
             { value: "center", label: "Center" },
           ]}
         />
-        <SelectableCard selected={false} label="Option" description="An available option" />
+        <SelectableCard
+          selected={false}
+          label="Option"
+          description="An available option"
+        />
       </>,
     );
 
