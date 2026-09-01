@@ -1,0 +1,13 @@
+{
+  "name": "jvm-ui-next-rsc-fixture",
+  "private": true,
+  "scripts": {
+    "build": "next build"
+  },
+  "dependencies": {
+    "@jungvonmatt/ui": "file:PACKAGE_TARBALL",
+    "next": "^15.5.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

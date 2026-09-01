@@ -8,6 +8,11 @@
 
 Import React components from `@jungvonmatt/ui`.
 
+Use this single import path in React 18 and Next.js App Router applications.
+The root package is intentionally a React Server Component client boundary.
+Keep server-side data fetching above component usage and pass serializable data
+as props. Do not create or use separate server-only imports.
+
 Import exactly one CSS entry point once at the application root:
 
 - Default: `import "@jungvonmatt/ui/styles.css";`

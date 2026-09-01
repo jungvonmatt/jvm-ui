@@ -33,6 +33,19 @@ export function Example() {
 }
 ```
 
+### React Server Components
+
+Use the same `@jungvonmatt/ui` import path in React 18 and Next.js App Router
+applications. The package intentionally marks its root bundle with
+`"use client"`, so importing any component creates a client boundary in a
+React Server Component tree. Keep data fetching and static page composition
+above that boundary, then pass serializable data to JvM UI components.
+
+The package does not provide separate server and interactive entry points. This
+keeps the integration contract predictable for generated and hand-authored
+applications. Reassess the boundary only when a consuming application shows a
+measurable client-bundle or hydration cost.
+
 ### Styling
 
 The package supports Tailwind CSS v4. Import `@jungvonmatt/ui/theme.css` from

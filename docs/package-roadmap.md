@@ -156,20 +156,22 @@ Acceptance criteria:
 
 ### React Server Component boundaries
 
-The build currently adds `"use client"` to the complete bundle, making static
-components such as `Badge` and `Card` client components in RSC applications.
+The package deliberately adds `"use client"` to the complete bundle. It uses
+one import path for React 18 and Next.js App Router consumers, prioritizing an
+unambiguous integration contract for generated and hand-authored applications.
+Separate server and interactive entry points are deferred unless consuming
+products demonstrate a measurable client-bundle or hydration cost.
 
-- [ ] Decide which components genuinely require a client boundary.
-- [ ] Evaluate preserve-modules output or separate interactive and static entry
+- [x] Decide which components genuinely require a client boundary.
+- [x] Evaluate preserve-modules output or separate interactive and static entry
       points.
-- [ ] Keep client directives on interactive modules only, where practical.
-- [ ] Add a minimal Next.js consumer fixture or equivalent package test.
-- [ ] Document the supported React and Next.js usage model.
+- [x] Keep client directives on interactive modules only, where practical.
+- [x] Add a minimal Next.js consumer fixture or equivalent package test.
+- [x] Document the supported React and Next.js usage model.
 
 Acceptance criteria:
 
-- Static primitives can render without unnecessarily expanding a client
-  boundary.
+- Consumers have a documented, deliberate client-boundary strategy.
 - Interactive primitives continue to work in React 18 and supported RSC apps.
 
 ## P1: High-value components

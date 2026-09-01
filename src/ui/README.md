@@ -12,6 +12,13 @@ Tailwind stylesheet:
 All components accept `className` where the underlying API supports it. Native
 HTML props are forwarded unless noted otherwise.
 
+## React Server Components
+
+Import every component from `@jungvonmatt/ui`, including in Next.js App Router
+applications. The root package is intentionally a client boundary; do not add
+separate server-only imports. Keep server-side data fetching and static page
+composition outside the boundary and pass serializable data into UI components.
+
 ## Buttons
 
 ### Button
