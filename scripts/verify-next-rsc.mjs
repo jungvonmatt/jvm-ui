@@ -19,7 +19,7 @@ const fixtureDirectory = resolve(rootDirectory, "fixtures/next-rsc");
 const temporaryDirectory = mkdtempSync(join(tmpdir(), "jvm-ui-next-rsc-"));
 const consumerDirectory = join(temporaryDirectory, "consumer");
 const useClientDirective =
-  /^(?:\s|\/\/[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)*["']use client["'];/;
+  /^(?:\s|\/\/[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)*["']use client["'];?/;
 
 function run(command, arguments_, cwd) {
   const result = spawnSync(command, arguments_, {
@@ -101,7 +101,15 @@ function assertClientReferences() {
   );
   const context = { globalThis: {} };
   runInNewContext(manifestSource, context);
+  assert.ok(
+    context.globalThis.__RSC_MANIFEST,
+    "Expected Next to populate globalThis.__RSC_MANIFEST",
+  );
   const manifest = context.globalThis.__RSC_MANIFEST["/page"];
+  assert.ok(
+    manifest?.clientModules,
+    "Expected /page client reference manifest to include clientModules",
+  );
   const clientModules = Object.keys(manifest.clientModules);
 
   assert.ok(
@@ -183,10 +191,10 @@ document.body.append(container);
 await act(async () => {
   hydrateRoot(container, createElement(Toggle, props));
 });
+const toggleButton = container.querySelector("button");
+assert.ok(toggleButton, "The packed client component must render a button");
 await act(async () => {
-  container.querySelector("button").dispatchEvent(
-    new MouseEvent("click", { bubbles: true }),
-  );
+  toggleButton.dispatchEvent(new MouseEvent("click", { bubbles: true }));
 });
 assert.equal(checked, true, "The packed client component must work after hydration");
 `,
