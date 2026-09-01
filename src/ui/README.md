@@ -14,9 +14,10 @@ HTML props are forwarded unless noted otherwise.
 ## React Server Components
 
 Import every component from `@jungvonmatt/ui`, including in Next.js App Router
-applications. The root package is intentionally a client boundary; do not add
-separate server-only imports. Keep server-side data fetching and static page
-composition outside the boundary and pass serializable data into UI components.
+applications; no component subpath imports are required. `Badge`, `Card`,
+`Logo`, `Button`, and `IconButton` are server-compatible. Interactive controls
+have their own client boundaries, so pass only serializable props to them from
+Server Components.
 
 ## Buttons
 

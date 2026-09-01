@@ -10,9 +10,10 @@
 Import React components from `@jungvonmatt/ui`.
 
 Use this single import path in React 18 and Next.js App Router applications.
-The root package is intentionally a React Server Component client boundary.
-Keep server-side data fetching above component usage and pass serializable data
-as props. Do not create or use separate server-only imports.
+Do not create or use separate server-only imports. `Badge`, `Card`, `Logo`,
+`Button`, and `IconButton` are server-compatible. Interactive controls have
+their own React Server Component client boundaries; pass serializable data to
+them from Server Components.
 
 Import `@jungvonmatt/ui/theme.css` once from the application root stylesheet:
 

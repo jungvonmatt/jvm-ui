@@ -2,7 +2,7 @@
 
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { Check } from "lucide-react";
-import { cn } from "../lib/utils";
+import { cn } from "../lib/utils.js";
 
 export interface SelectableCardProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
