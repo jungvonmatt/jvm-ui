@@ -17,6 +17,15 @@ The theme contains the `@theme` definitions, component layer, and a source scan
 for the packaged components. Add application source paths with `@source` when
 the application uses JvM utilities in its own code.
 
+### Global reset
+
+`@jungvonmatt/ui/theme.css` imports Tailwind CSS and therefore includes Tailwind
+Preflight. This is a supported package contract: it globally normalizes box
+sizing, margins, padding, borders, form controls, and typography defaults.
+Import it once from the application's root Tailwind stylesheet and review its
+effect on existing application styles. The package does not currently provide a
+CSS-isolated entry point.
+
 ## Color tokens
 
 Colors are CSS custom properties first. Tailwind v4 generates matching color

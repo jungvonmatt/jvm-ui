@@ -145,8 +145,8 @@ Tailwind Preflight, which changes global margins, padding, borders, and box
 sizing in the host app.
 
 - [x] Support Tailwind CSS v4 as the only style integration.
-- [ ] Document the global reset as part of the supported package contract.
-- [ ] Add a consumer fixture that detects unexpected global style changes.
+- [x] Document the global reset as part of the supported package contract.
+- [x] Add a consumer fixture that detects unexpected global style changes.
 
 Acceptance criteria:
 

@@ -40,6 +40,11 @@ your Tailwind entry stylesheet. It includes the JvM design tokens, component
 layer, and source scan for the packaged component utilities. Colors are
 available as CSS custom properties and matching Tailwind color utilities:
 
+`@jungvonmatt/ui/theme.css` also imports Tailwind Preflight. It globally resets
+box sizing, margins, padding, borders, form controls, and typography defaults.
+Import it once from the application root stylesheet and account for this global
+style contract when integrating it into an existing application.
+
 | Token                   | Value     |
 | ----------------------- | --------- |
 | `--color-ink`           | `#0a342d` |
