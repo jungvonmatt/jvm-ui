@@ -100,23 +100,23 @@ Acceptance criteria:
 
 ### Behavioral and accessibility tests
 
-Only `ColorField`, `Field`, and `Select` currently have automated tests. The
-interaction-heavy controls need coverage before their APIs are considered
-stable.
+Every exported component has automated public-behavior coverage. The suite
+includes keyboard interaction checks for interactive primitives and
+representative automated accessibility checks.
 
-- [ ] Test `Button` and `IconButton` type, disabled state, variants, and labels.
-- [ ] Test `Input` and `Textarea` ref and native attribute forwarding.
-- [ ] Test `Checkbox` controlled, uncontrolled, disabled, and indeterminate
+- [x] Test `Button` and `IconButton` type, disabled state, variants, and labels.
+- [x] Test `Input` and `Textarea` ref and native attribute forwarding.
+- [x] Test `Checkbox` controlled, uncontrolled, disabled, and indeterminate
       behavior where supported.
-- [ ] Test `Toggle` state changes, keyboard activation, and disabled behavior.
-- [ ] Test `ToggleGroup` selection, keyboard behavior, and the always-selected
+- [x] Test `Toggle` state changes, keyboard activation, and disabled behavior.
+- [x] Test `ToggleGroup` selection, keyboard behavior, and the always-selected
       rule.
-- [ ] Test `DropdownMenu` keyboard navigation, disabled items, selection, focus
+- [x] Test `DropdownMenu` keyboard navigation, disabled items, selection, focus
       restoration, and Escape behavior.
-- [ ] Test `SelectableCard` selection semantics and disabled state.
-- [ ] Test `Badge` and `Card` variants and ref forwarding.
-- [ ] Add automated accessibility checks to Storybook or Vitest.
-- [ ] Define a pragmatic coverage threshold for shared behavior.
+- [x] Test `SelectableCard` selection semantics and disabled state.
+- [x] Test `Badge` and `Card` variants and ref forwarding.
+- [x] Add automated accessibility checks to Storybook or Vitest.
+- [x] Define a pragmatic coverage threshold for shared behavior.
 
 Acceptance criteria:
 

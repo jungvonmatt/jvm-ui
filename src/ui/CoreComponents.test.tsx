@@ -3,6 +3,7 @@ import { createRef, useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { axe } from "vitest-axe";
 import { Badge } from "./Badge";
 import { Button } from "./Button";
 import { Card } from "./Card";
@@ -244,5 +245,45 @@ describe("Badge and Card", () => {
     expect(badgeRef.current).toHaveClass("bg-accent");
     expect(cardRef.current).toHaveTextContent("Content");
     expect(cardRef.current).toHaveClass("card-hairline");
+  });
+});
+
+describe("accessibility", () => {
+  it("has no detectable violations in representative form and selection controls", async () => {
+    const { container } = render(
+      <>
+        <Input aria-label="Name" required />
+        <Textarea aria-label="Notes" />
+        <Checkbox ariaLabel="Accept terms" />
+        <Toggle checked={false} onCheckedChange={() => {}} aria-label="Notifications" />
+        <ToggleGroup
+          aria-label="Alignment"
+          value="left"
+          onValueChange={() => {}}
+          items={[
+            { value: "left", label: "Left" },
+            { value: "center", label: "Center" },
+          ]}
+        />
+        <SelectableCard selected={false} label="Option" description="An available option" />
+      </>,
+    );
+
+    expect((await axe(container)).violations).toEqual([]);
+  });
+
+  it("has no detectable violations in an open menu", async () => {
+    const user = userEvent.setup();
+    render(
+      <DropdownMenu defaultOpen>
+        <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Edit</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+
+    await user.keyboard("{ArrowDown}");
+    expect((await axe(screen.getByRole("menu"))).violations).toEqual([]);
   });
 });
