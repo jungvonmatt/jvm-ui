@@ -78,7 +78,7 @@
   --color-border: rgba(10, 52, 45, 0.18);
   --color-focus: #00cf65;
 
-    /* Carloschi is bundled with the theme. System fallbacks remain available
+  /* Carloschi is bundled with the theme. System fallbacks remain available
       while the font files load and for consumer token overrides. */
   --font-family-sans: "Carloschi", system-ui, sans-serif;
 }
