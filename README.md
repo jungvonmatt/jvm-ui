@@ -103,38 +103,20 @@ overridden at `:root` when a product needs to adapt the theme.
 
 ### Fonts
 
-The package does **not** bundle font files. The brand font (`Carloschi`) is a
-licensed asset, so it is treated as consumer-provided. Out of the box components
-fall back to `system-ui`, so they render correctly with no setup.
+The package bundles Carloschi body and headline WOFF2 files. Importing
+`@jungvonmatt/ui/theme.css` loads them automatically with `font-display: swap`;
+no consumer font setup is required.
 
-To use the brand font, do **one** of the following in your app:
+Override the font tokens after importing the package stylesheet when an
+application needs another family:
 
-1. **Declare the font** yourself (recommended). Provide the licensed files and an
-   `@font-face`, using the family name the tokens expect:
-
-   ```css
-   @font-face {
-     font-family: "Carloschi";
-     src: url("/fonts/Carloschi.woff2") format("woff2");
-     font-weight: 400 700;
-     font-display: swap;
-   }
-   ```
-
-2. **Override the token** to point at a font you already load:
-
-   ```css
-   :root {
-     --font-family-sans: "YourFont", system-ui, sans-serif;
-     --font-body: "YourFont", system-ui, sans-serif;
-     --font-headline: "YourDisplayFont", "YourFont", system-ui, sans-serif;
-   }
-   ```
-
-The repository keeps its licensed Storybook preview files under
-`.storybook/public/fonts`. Package publication is restricted to `dist`, so
-those preview assets are not included in the npm package. Consumers must still
-provide font files covered by their own license.
+```css
+:root {
+  --font-family-sans: "YourFont", system-ui, sans-serif;
+  --font-body: "YourFont", system-ui, sans-serif;
+  --font-headline: "YourDisplayFont", "YourFont", system-ui, sans-serif;
+}
+```
 
 ## Development
 

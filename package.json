@@ -29,6 +29,7 @@
   "files": [
     "dist",
     "llms.txt",
+    "src/fonts",
     "src/styles/theme.css",
     "src/ui",
     "src/ui/README.md",

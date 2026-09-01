@@ -3,6 +3,54 @@
 /* Scan the component source so Tailwind generates the utilities they use. */
 @source "../ui";
 
+@font-face {
+  font-family: "Carloschi";
+  src: url("../fonts/Carloschi-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Carloschi";
+  src: url("../fonts/Carloschi-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Carloschi";
+  src: url("../fonts/Carloschi-Book.woff2") format("woff2");
+  font-weight: 450;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Carloschi";
+  src: url("../fonts/Carloschi-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Carloschi";
+  src: url("../fonts/Carloschi-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Carloschi Headline";
+  src: url("../fonts/CarloschiHeadline-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ============================================================
    JvM UI — design tokens + component classes
    ============================================================ */
@@ -30,9 +78,8 @@
   --color-border: rgba(10, 52, 45, 0.18);
   --color-focus: #00cf65;
 
-  /* Brand font is consumer-provided (see README "Fonts"). The package ships no
-     @font-face for "Carloschi"; consumers declare it or override this token.
-     Falls back to system-ui so components render without setup. */
+    /* Carloschi is bundled with the theme. System fallbacks remain available
+      while the font files load and for consumer token overrides. */
   --font-family-sans: "Carloschi", system-ui, sans-serif;
 }
 

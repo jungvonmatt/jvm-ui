@@ -115,23 +115,11 @@ Body typography uses `--font-body`; display and headline styles use
 
 ## Fonts
 
-The package does not include font files. Carloschi is licensed and must be
-provided by the consuming application.
+`@jungvonmatt/ui/theme.css` bundles Carloschi body weights 300, 400, 450, 600,
+and 700, plus the Carloschi Headline 900 weight. It declares each face with
+`font-display: swap`, so no consumer `@font-face` setup is required.
 
-This repository loads its preview-only copies from `.storybook/public/fonts`.
-That directory is outside the published `dist` package.
-
-```css
-@font-face {
-  font-family: "Carloschi";
-  src: url("/fonts/Carloschi.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-```
-
-Without that declaration, the components fall back to the system font stack.
-To use another loaded font, override both font tokens after the package import:
+To use another font, override the font tokens after the package import:
 
 ```css
 :root {

@@ -80,9 +80,9 @@ for decoration or recreate existing variants in application CSS.
 
 ## Fonts
 
-The npm package does not contain Carloschi font files. Consumers provide
-licensed files using the family names `Carloschi` and `Carloschi Headline`, or
-override `--font-body` and `--font-headline`. System font fallbacks are built in.
+The package bundles Carloschi body and headline WOFF2 files. Importing
+`@jungvonmatt/ui/theme.css` loads them automatically. Override `--font-body`
+and `--font-headline` only when an application requires different fonts.
 
 ## Detailed references
 
