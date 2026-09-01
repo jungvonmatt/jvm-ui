@@ -107,7 +107,7 @@
 
   .text-display {
     font-family: var(--font-headline);
-    font-weight: 700;
+    font-weight: 900;
     font-size: var(--font-size-display);
     line-height: 0.95;
     text-transform: uppercase;
@@ -115,7 +115,7 @@
 
   .text-headline {
     font-family: var(--font-headline);
-    font-weight: 700;
+    font-weight: 900;
     font-size: var(--font-size-headline);
     line-height: 1;
     text-transform: uppercase;

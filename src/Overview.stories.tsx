@@ -130,7 +130,7 @@ function DesignSystemOverview() {
           </p>
           <div className="package-import">
             <span>Import once at the application root</span>
-            <code>import &quot;@jungvonmatt/ui/styles.css&quot;;</code>
+            <code>@import &quot;@jungvonmatt/ui/theme.css&quot;;</code>
           </div>
         </header>
 
@@ -184,7 +184,7 @@ function DesignSystemOverview() {
 
         <Section
           title="Typography"
-          description="Semantic classes ship in styles.css and use the overridable --font-size-* and --font-body tokens."
+          description="Semantic classes ship in theme.css and use the overridable --font-size-*, --font-body, and --font-headline tokens."
         >
           <div className="type-specimen">
             <div className="type-specimen__row">

@@ -16,7 +16,6 @@ Peer dependencies: `react` and `react-dom` (>=18).
 Import the package's Tailwind theme from your application stylesheet:
 
 ```css
-@import "tailwindcss";
 @import "@jungvonmatt/ui/theme.css";
 ```
 
@@ -86,8 +85,8 @@ The package includes the semantic type scale as CSS utilities:
 
 | Class            | Size | Weight |
 | ---------------- | ---- | ------ |
-| `.text-display`  | 56px | 700    |
-| `.text-headline` | 32px | 700    |
+| `.text-display`  | 56px | 900    |
+| `.text-headline` | 32px | 900    |
 | `.text-title`    | 20px | 600    |
 | `.text-body`     | 16px | 400    |
 | `.text-small`    | 14px | 400    |
@@ -98,8 +97,8 @@ The package includes the semantic type scale as CSS utilities:
 <p className="text-body">The semantic classes use the packaged type tokens.</p>
 ```
 
-The underlying `--font-size-*`, `--font-body`, and color variables can be
-overridden at `:root` when a product needs to adapt the theme.
+The underlying `--font-size-*`, `--font-body`, `--font-headline`, and color
+variables can be overridden at `:root` when a product needs to adapt the theme.
 
 ### Fonts
 

@@ -5,7 +5,6 @@ classes from the package Tailwind theme. Import it from the application's
 Tailwind stylesheet:
 
 ```css
-@import "tailwindcss";
 @import "@jungvonmatt/ui/theme.css";
 ```
 

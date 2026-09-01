@@ -9,7 +9,6 @@ This package requires Tailwind CSS v4. Import the theme source from the
 application's Tailwind stylesheet:
 
 ```css
-@import "tailwindcss";
 @import "@jungvonmatt/ui/theme.css";
 ```
 
@@ -89,8 +88,8 @@ size, weight, line height, letter spacing, and ink color.
 
 | Class            | Size token             | Default           | Weight | Behavior                    |
 | ---------------- | ---------------------- | ----------------- | ------ | --------------------------- |
-| `.text-display`  | `--font-size-display`  | `3.5rem` / 56px   | 700    | Uppercase, 0.95 line height |
-| `.text-headline` | `--font-size-headline` | `2rem` / 32px     | 700    | Uppercase, 1 line height    |
+| `.text-display`  | `--font-size-display`  | `3.5rem` / 56px   | 900    | Uppercase, 0.95 line height |
+| `.text-headline` | `--font-size-headline` | `2rem` / 32px     | 900    | Uppercase, 1 line height    |
 | `.text-title`    | `--font-size-title`    | `1.25rem` / 20px  | 600    | 1.2 line height             |
 | `.text-body`     | `--font-size-body`     | `1rem` / 16px     | 400    | 1.5 line height             |
 | `.text-small`    | `--font-size-small`    | `0.875rem` / 14px | 400    | 1.5 line height             |
@@ -135,7 +134,6 @@ Override tokens after importing the package stylesheet. This keeps component
 states and authored application styles aligned.
 
 ```css
-@import "tailwindcss";
 @import "@jungvonmatt/ui/theme.css";
 
 :root {

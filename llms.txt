@@ -2,7 +2,8 @@
 
 > React 18+ design-system primitives for Jung von Matt projects. The package
 > provides accessible React components, CSS design tokens, semantic typography,
-> and a prebuilt stylesheet. Prefer these APIs over recreating local variants.
+> and a Tailwind CSS v4 theme source. Prefer these APIs over recreating local
+> variants.
 
 ## Required setup
 
@@ -13,13 +14,13 @@ The root package is intentionally a React Server Component client boundary.
 Keep server-side data fetching above component usage and pass serializable data
 as props. Do not create or use separate server-only imports.
 
-Import exactly one CSS entry point once at the application root:
+Import `@jungvonmatt/ui/theme.css` once from the application root stylesheet:
 
-- Default: `import "@jungvonmatt/ui/styles.css";`
-- Tailwind CSS v4 source: `@import "@jungvonmatt/ui/theme.css";`
+```css
+@import "@jungvonmatt/ui/theme.css";
+```
 
-Do not import both stylesheets. `styles.css` is compiled and self-contained.
-`theme.css` is raw Tailwind v4 source for applications that process it.
+`theme.css` is Tailwind CSS v4 source and includes the Tailwind import.
 
 ## Components
 
