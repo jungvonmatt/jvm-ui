@@ -34,7 +34,7 @@ utilities from the `@theme` block.
 | ----------------------- | ------------------------ | -------------------------------- | ----------------------------------------- |
 | `--color-ink`           | `#0a342d`                | `bg-ink`, `text-ink`             | Primary text and strong selected surfaces |
 | `--color-accent`        | `#00eb73`                | `bg-accent`, `text-accent`       | Primary actions and active controls       |
-| `--color-accent-strong` | `#00cf65`                | `bg-accent-strong`               | Hover and focus states                    |
+| `--color-accent-strong` | `#00cf65`                | `bg-accent-strong`               | Hover states                              |
 | `--color-canvas`        | `#ffffff`                | `bg-canvas`, `text-canvas`       | Page and inset surfaces                   |
 | `--color-surface-soft`  | `#f1f4f3`                | `bg-surface-soft`                | Inputs, cards, and secondary controls     |
 | `--color-surface-mute`  | `#e6ebea`                | `bg-surface-mute`                | Hover and muted surfaces                  |
