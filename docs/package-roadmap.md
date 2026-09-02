@@ -23,7 +23,7 @@ It provides:
   states, and optional Carloschi integration.
 - Tailwind CSS v4 source for applications that process Tailwind themselves.
 - ESM and CommonJS bundles, source maps, declarations, and a small npm artifact.
-- Human-readable documentation plus `llms.txt` for coding agents.
+- Human-readable documentation plus `AGENTS.md` for coding agents.
 
 ### Exported components
 
@@ -289,7 +289,7 @@ identify required behavior across consuming products.
 - [ ] Add an accessibility section for each interactive component.
 - [ ] Publish Storybook at a stable URL.
 - [x] Add a browser and framework support policy.
-- [ ] Keep `README.md`, component docs, style docs, Storybook, and `llms.txt` in
+- [ ] Keep `README.md`, component docs, style docs, Storybook, and `AGENTS.md` in
       sync as APIs change.
 
 ## Release readiness

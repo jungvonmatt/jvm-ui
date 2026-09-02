@@ -28,10 +28,9 @@
   ],
   "files": [
     "dist",
-    "llms.txt",
+    "AGENTS.md",
     "src/fonts",
     "src/styles/theme.css",
-    "src/ui",
     "src/ui/README.md",
     "src/styles/README.md"
   ],
@@ -47,7 +46,7 @@
       }
     },
     "./theme.css": "./src/styles/theme.css",
-    "./llms.txt": "./llms.txt",
+    "./AGENTS.md": "./AGENTS.md",
     "./components.md": "./src/ui/README.md",
     "./styles.md": "./src/styles/README.md",
     "./package.json": "./package.json"
@@ -71,7 +70,7 @@
     "test:rsc": "node scripts/verify-next-rsc.mjs",
     "changeset": "changeset",
     "version": "changeset version",
-    "check": "publint && attw --pack --exclude-entrypoints theme.css llms.txt components.md styles.md",
+    "check": "publint && attw --pack --exclude-entrypoints theme.css AGENTS.md components.md styles.md",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },

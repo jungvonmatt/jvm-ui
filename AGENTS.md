@@ -94,6 +94,6 @@ and `--font-headline` only when an application requires different fonts.
 
 When working in an installed consumer repository, read the files at:
 
-- `node_modules/@jungvonmatt/ui/llms.txt`
+- `node_modules/@jungvonmatt/ui/AGENTS.md`
 - `node_modules/@jungvonmatt/ui/src/ui/README.md`
 - `node_modules/@jungvonmatt/ui/src/styles/README.md`
