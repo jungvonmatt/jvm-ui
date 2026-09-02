@@ -144,12 +144,12 @@ versions, plus the pre-1.0 stability and migration policies, are documented in
 
 ## AI-assisted development
 
-The published package includes [`llms.txt`](llms.txt), a concise integration
+The published package includes [`AGENTS.md`](AGENTS.md), a concise integration
 guide for coding agents and language models. Consumer repositories can direct
 their agents to:
 
 ```text
-node_modules/@jungvonmatt/ui/llms.txt
+node_modules/@jungvonmatt/ui/AGENTS.md
 ```
 
 The package also exposes the detailed references as
