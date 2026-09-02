@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-/* Scan the compiled components so Tailwind generates the utilities they use. */
+/* Scan components in source checkouts and in the published package. */
+@source "../ui";
 @source "../../dist/ui";
 
 @font-face {

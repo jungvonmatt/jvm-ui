@@ -23,6 +23,7 @@ describe("theme consumer fixture", () => {
       expect(css).toMatch(/margin: 0;/);
       expect(css).toMatch(/padding: 0;/);
       expect(css).toMatch(/border: 0 solid;/);
+      expect(css).toContain(".btn-primary");
       expect(css).toMatch(/url\("\.\.\/fonts\/Carloschi-Light\.woff2"\)/);
       expect(css).toMatch(/url\("\.\.\/fonts\/Carloschi-Regular\.woff2"\)/);
       expect(css).toMatch(/url\("\.\.\/fonts\/Carloschi-Book\.woff2"\)/);
