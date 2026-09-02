@@ -1,7 +1,6 @@
 # @jungvonmatt/ui
 
-Jung von Matt — React UI component library. Design-system primitives shared
-across projects.
+A React UI component library. Design-system primitives for on-brand applications, intended for use within AI-driven product development workflows.
 
 ## Install
 

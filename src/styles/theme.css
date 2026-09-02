@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-/* Scan the component source so Tailwind generates the utilities they use. */
+/* Scan components in source checkouts and in the published package. */
 @source "../ui";
+@source "../../dist/ui";
 
 @font-face {
   font-family: "Carloschi";
