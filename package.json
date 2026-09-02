@@ -46,6 +46,18 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./utils": {
+      "import": {
+        "types": "./dist/lib/utils.d.ts",
+        "default": "./dist/lib/utils.js"
+      }
+    },
+    "./*": {
+      "import": {
+        "types": "./dist/ui/*.d.ts",
+        "default": "./dist/ui/*.js"
+      }
+    },
     "./theme.css": "./src/styles/theme.css",
     "./llms.txt": "./llms.txt",
     "./components.md": "./src/ui/README.md",
@@ -62,7 +74,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "build": "tsup && node scripts/copy-root-declarations.mjs",
+    "build": "node --eval \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -71,7 +83,7 @@
     "test:rsc": "node scripts/verify-next-rsc.mjs",
     "changeset": "changeset",
     "version": "changeset version",
-    "check": "publint && attw --pack --exclude-entrypoints theme.css llms.txt components.md styles.md",
+    "check": "publint && attw --pack --exclude-entrypoints theme.css llms.txt components.md styles.md utils",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },

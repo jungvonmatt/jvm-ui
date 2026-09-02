@@ -12,8 +12,9 @@ export default defineConfig([
     entry: entries,
     bundle: false,
     format: ["esm"],
+    dts: true,
     sourcemap: true,
-    clean: true,
+    clean: false,
     external: ["react", "react-dom"],
   },
   {

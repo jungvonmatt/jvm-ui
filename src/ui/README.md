@@ -11,6 +11,23 @@ Tailwind stylesheet:
 All components accept `className` where the underlying API supports it. Native
 HTML props are forwarded unless noted otherwise.
 
+## Importing components
+
+Import from the package root barrel for convenience:
+
+```tsx
+import { Button, Field } from "@jungvonmatt/ui";
+```
+
+Or import a single component through its own subpath. Subpaths are ESM-only and
+avoid pulling the rest of the library into the module graph, which keeps client
+boundaries and bundles minimal:
+
+```tsx
+import { Button } from "@jungvonmatt/ui/Button";
+import { cn } from "@jungvonmatt/ui/utils";
+```
+
 ## React Server Components
 
 Import every component from `@jungvonmatt/ui`, including in Next.js App Router
