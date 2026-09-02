@@ -23,7 +23,7 @@ describe("theme consumer fixture", () => {
       expect(css).toMatch(/margin: 0;/);
       expect(css).toMatch(/padding: 0;/);
       expect(css).toMatch(/border: 0 solid;/);
-      expect(css).toContain(".btn-primary");
+      expect(css).toContain(".gap-2");
       expect(css).toMatch(/url\("\.\.\/fonts\/Carloschi-Light\.woff2"\)/);
       expect(css).toMatch(/url\("\.\.\/fonts\/Carloschi-Regular\.woff2"\)/);
       expect(css).toMatch(/url\("\.\.\/fonts\/Carloschi-Book\.woff2"\)/);
@@ -45,6 +45,7 @@ describe("theme consumer fixture", () => {
     const outputPath = join(outputDirectory, "theme.css");
 
     try {
+      execFileSync("pnpm", ["build"], { stdio: "pipe" });
       const [{ filename }] = JSON.parse(
         execFileSync(
           "npm",
@@ -55,7 +56,7 @@ describe("theme consumer fixture", () => {
       const packageArchive = join(outputDirectory, filename);
       writeFileSync(
         packageStylesheet,
-        '@import "tailwindcss";\n@import "./package/src/styles/theme.css";\n',
+        '@import "./package/src/styles/theme.css";\n',
       );
       execFileSync("tar", ["-xzf", packageArchive, "-C", outputDirectory]);
       execFileSync(
@@ -71,7 +72,7 @@ describe("theme consumer fixture", () => {
         { stdio: "pipe" },
       );
 
-      expect(readFileSync(outputPath, "utf8")).toContain(".btn-primary");
+      expect(readFileSync(outputPath, "utf8")).toContain(".gap-2");
     } finally {
       rmSync(outputDirectory, { force: true, recursive: true });
     }
