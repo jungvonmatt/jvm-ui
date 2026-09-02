@@ -164,5 +164,5 @@ application code.
 ## Build output
 
 `src/styles/theme.css` is published and exported as
-`@jungvonmatt/ui/theme.css`. The package also publishes `src/ui` so Tailwind
-can scan the utility classes used by the components.
+`@jungvonmatt/ui/theme.css`. It scans the published `dist/ui` modules so
+Tailwind generates the utility classes used by the components.
