@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+### Minor Changes
+
+- f29c579: Remove raw component source files from the published package. Tailwind now scans
+  the compiled component modules instead.
+
 ## 0.1.1
 
 ### Patch Changes
