@@ -38,9 +38,12 @@ import { Button } from "@jungvonmatt/ui";
 | Prop            | Type                                              | Default       |
 | --------------- | ------------------------------------------------- | ------------- |
 | `variant`       | `"primary" \| "secondary" \| "ghost" \| "danger"` | `"secondary"` |
+| `loading`       | `boolean`                                         | `false`       |
 | remaining props | `ButtonHTMLAttributes<HTMLButtonElement>`         | -             |
 
-Use one primary action per view. Labels use sentence case.
+When `loading` is true, the button is disabled, exposes `aria-busy`, and shows
+an accessible loading indicator while keeping its label visible. Use one
+primary action per view. Labels use sentence case.
 
 ### IconButton
 

@@ -257,7 +257,8 @@ identify required behavior across consuming products.
 - [ ] Add grouped options, labels, and separators to `Select`.
 - [ ] Export dropdown checkbox items, radio items, groups, and submenus when
       required by real menus.
-- [ ] Add loading state and icon placement conventions to `Button`.
+- [x] Add a loading state to `Button` with disabled behavior and an accessible
+      status indicator. Icon placement conventions remain open.
 - [ ] Define size variants consistently across buttons and form controls.
 - [ ] Define truncation and wrapping behavior for long labels.
 - [ ] Ensure decorative icons are hidden consistently, including the selected
