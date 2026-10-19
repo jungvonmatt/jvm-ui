@@ -34,6 +34,11 @@ Named exports:
 - Menus: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
   `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
   `DropdownMenuSeparator`
+- Dialogs: `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
+  `DialogOverlay`, `DialogContent`, `DialogTitle`, `DialogDescription`,
+  `AlertDialog`, `AlertDialogTrigger`, `AlertDialogPortal`,
+  `AlertDialogAction`, `AlertDialogCancel`, `AlertDialogOverlay`,
+  `AlertDialogContent`, `AlertDialogTitle`, `AlertDialogDescription`
 
 Use component props and variants before adding local styles. Use `Button` for
 text commands and `IconButton` only for familiar icon-only commands. Use
@@ -54,10 +59,10 @@ text commands and `IconButton` only for familiar icon-only commands. Use
 - Give `Toggle` an `aria-label` when no visible label wraps it.
 - Give `Checkbox` and `Select` accessible labels when no visible label exists.
 - Wrap `Input`, `Textarea`, or `Select` in `Field` to connect its label, hint,
-    error, and invalid state automatically.
+  error, and invalid state automatically.
 - When setting `Field.htmlFor` explicitly, give the child control the same `id`.
 - Use standard `aria-*` props on `Select`; use `aria-label` when no `Field` or
-    other visible label names it.
+  other visible label names it.
 - Mark decorative icons with `aria-hidden`.
 - Preserve Radix focus management and keyboard behavior in compound controls.
 

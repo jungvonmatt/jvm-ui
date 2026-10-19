@@ -1,6 +1,7 @@
 # Package assessment and roadmap
 
-Working assessment of `@jungvonmatt/ui`, captured on 2026-08-19.
+Working assessment of `@jungvonmatt/ui`, captured on 2026-08-19 and last
+updated on 2026-10-19.
 
 Use this document as a living backlog. Check an item only after its acceptance
 criteria are met, and add links to the implementing pull request where useful.
@@ -13,10 +14,10 @@ complete application UI system.
 
 It provides:
 
-- 14 components covering commands, basic forms, cards, selection controls,
-  badges, and dropdown menus.
+- 16 components covering commands, basic forms, cards, selection controls,
+  badges, dropdown menus, and dialogs.
 - Radix-backed behavior for `Select`, `Checkbox`, `ToggleGroup`, and
-  `DropdownMenu`.
+  `DropdownMenu`, `Dialog`, and `AlertDialog`.
 - Forwarded refs, native attributes, TypeScript declarations, and controlled or
   uncontrolled state where supported.
 - JvM color tokens, semantic typography utilities, sharp surfaces, focus
@@ -34,12 +35,17 @@ It provides:
 - Menus: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
   `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
   `DropdownMenuSeparator`
+- Dialogs: `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
+  `DialogOverlay`, `DialogContent`, `DialogTitle`, `DialogDescription`,
+  `AlertDialog`, `AlertDialogTrigger`, `AlertDialogPortal`,
+  `AlertDialogAction`, `AlertDialogCancel`, `AlertDialogOverlay`,
+  `AlertDialogContent`, `AlertDialogTitle`, `AlertDialogDescription`
 
 ### Verified package health
 
 At the time of this assessment:
 
-- [x] Unit tests pass: 3 test files and 6 tests.
+- [x] Unit tests pass: 7 test files and 27 tests.
 - [x] ESM and CommonJS builds succeed.
 - [x] TypeScript declarations build successfully.
 - [x] Tailwind CSS source is published with component source scanning.
@@ -181,10 +187,10 @@ the component count.
 
 ### Dialog and AlertDialog
 
-- [ ] Add `Dialog` for focused workflows and forms.
-- [ ] Add `AlertDialog` for destructive or consequential confirmation.
+- [x] Add `Dialog` for focused workflows and forms.
+- [x] Add `AlertDialog` for destructive or consequential confirmation.
 - [ ] Cover focus trapping, initial focus, Escape, outside interaction, and
-      focus restoration.
+      focus restoration. Escape and focus restoration are covered.
 - [ ] Document responsive behavior and long-content scrolling.
 
 ### Tooltip
@@ -312,7 +318,8 @@ identify required behavior across consuming products.
 3. Cover all existing behavior with interaction and accessibility tests.
 4. Decide the CSS reset and React Server Component packaging contracts.
 5. Complete API documentation and establish release automation.
-6. Add `Dialog`, `Tooltip`, and `RadioGroup`.
+6. Add `Tooltip` and `RadioGroup`; complete the remaining `Dialog` interaction
+   and long-content acceptance work.
 7. Add combobox, feedback, loading, and composition primitives based on active
    product needs.
 8. Reassess navigation, data display, and advanced input needs with consuming

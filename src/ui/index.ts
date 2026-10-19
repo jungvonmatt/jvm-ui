@@ -31,3 +31,26 @@ export {
   DropdownMenuSeparator,
   type DropdownMenuContentProps,
 } from "./DropdownMenu.js";
+export {
+  Dialog,
+  DialogTrigger,
+  DialogPortal,
+  DialogClose,
+  DialogOverlay,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  type DialogContentProps,
+} from "./Dialog.js";
+export {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogPortal,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogOverlay,
+  AlertDialogContent,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  type AlertDialogContentProps,
+} from "./AlertDialog.js";

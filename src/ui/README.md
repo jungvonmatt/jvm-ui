@@ -291,6 +291,82 @@ Exports include `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
 `DropdownMenuSeparator`. Content defaults to `align="start"` and
 `sideOffset={6}`. Radix provides keyboard navigation and focus management.
 
+## Dialogs
+
+### Dialog
+
+A dismissible modal for focused tasks and supporting content.
+
+```tsx
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@jungvonmatt/ui";
+
+<Dialog>
+  <DialogTrigger asChild>
+    <Button>Edit profile</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogTitle>Edit profile</DialogTitle>
+    <DialogDescription>
+      Update the details shown to your team.
+    </DialogDescription>
+    <DialogClose asChild>
+      <Button>Done</Button>
+    </DialogClose>
+  </DialogContent>
+</Dialog>;
+```
+
+Exports include `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
+`DialogOverlay`, `DialogContent`, `DialogTitle`, and `DialogDescription`.
+`DialogContent` accepts `overlayClassName` for targeted overlay customization.
+Always provide a title; add a description when supporting context is useful.
+
+### AlertDialog
+
+A modal confirmation for destructive or otherwise irreversible actions. Use
+clear action and cancellation labels that name the available choices.
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from "@jungvonmatt/ui";
+
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="danger">Delete project</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+    <AlertDialogDescription>
+      This action cannot be undone.
+    </AlertDialogDescription>
+    <AlertDialogCancel asChild>
+      <Button>Cancel</Button>
+    </AlertDialogCancel>
+    <AlertDialogAction asChild>
+      <Button variant="danger">Delete</Button>
+    </AlertDialogAction>
+  </AlertDialogContent>
+</AlertDialog>;
+```
+
+Exports also include `AlertDialogPortal` and `AlertDialogOverlay`.
+
 ## Conventions
 
 - Prefer visible labels for form controls; use accessible labels when that is
