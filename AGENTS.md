@@ -11,7 +11,7 @@ Import React components from `@jungvonmatt/ui`.
 
 Use this single import path in React 18 and Next.js App Router applications.
 Do not create or use separate server-only imports. `Badge`, `Card`, `Logo`,
-`Button`, and `IconButton` are server-compatible. Interactive controls have
+`Button`, `IconButton`, and `Header` are server-compatible. Interactive controls have
 their own React Server Component client boundaries; pass serializable data to
 them from Server Components.
 
@@ -27,11 +27,12 @@ Import `@jungvonmatt/ui/theme.css` once from the application root stylesheet:
 
 Named exports:
 
+- Application layout: `Header`, `Navigation`
 - Commands: `Button`, `IconButton`
 - Form controls: `Input`, `Textarea`, `Field`, `Select`, `SelectItem`,
   `Checkbox`, `Toggle`, `ToggleGroup`, `ColorField`
 - Content: `Card`, `SelectableCard`, `Badge`
-- Menus: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
+- Menus: `UserMenu`, `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
   `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
   `DropdownMenuSeparator`
 - Dialogs: `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
@@ -44,6 +45,25 @@ Use component props and variants before adding local styles. Use `Button` for
 text commands and `IconButton` only for familiar icon-only commands. Use
 `SelectableCard` for option cards, `Toggle` for boolean settings, and
 `ToggleGroup` for one-of-many segmented choices.
+
+## Application layout
+
+Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
+
+- `Header` requires `productName` and `homeHref`. Supply `Navigation` and
+  `UserMenu` through its optional `navigation` and `userMenu` slots. It owns the
+  logo, product-name link, and responsive layout.
+- `Navigation` is a client component. Provide `items` containing `href` and
+  `label`, the current `pathname`, and an `aria-label`. Use `renderLink` for
+  router links and forward all supplied link props.
+- `UserMenu` is a client component. Provide `displayName`, `email`, and an
+  `aria-label`, with dropdown items and separators as children. Use
+  `DropdownMenuItem asChild` for profile links and `onSelect` for account actions.
+- Keep routing hooks, authentication, and translated labels in the application.
+  Define `Navigation.renderLink` and event handlers in a Client Component.
+- `Header` remains server-compatible. Its optional `renderBrandLink` supports
+  router links; define the renderer where the header is rendered, not across a
+  server-to-client boundary. Use `brandLabel` to customize the home-link label.
 
 ## State requirements
 
@@ -81,8 +101,8 @@ Semantic typography classes are `.text-display`, `.text-headline`,
 `.text-title`, `.text-body`, and `.text-small`.
 
 The visual language uses sharp corners, restrained surfaces, no decorative
-shadows, sentence-case labels, and one primary action per view. Badges and
-physical switch controls are intentional rounded exceptions. Do not nest cards
+shadows, sentence-case labels, and one primary action per view. Badges, avatars,
+and physical switch controls are intentional rounded exceptions. Do not nest cards
 for decoration or recreate existing variants in application CSS.
 
 ## Fonts

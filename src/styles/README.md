@@ -37,10 +37,10 @@ utilities from the `@theme` block.
 | `--color-accent-strong` | `#00cf65`                | `bg-accent-strong`               | Hover states                              |
 | `--color-canvas`        | `#ffffff`                | `bg-canvas`, `text-canvas`       | Page and inset surfaces                   |
 | `--color-surface-soft`  | `#f0f4f9`                | `bg-surface-soft`                | Inputs, cards, and secondary controls     |
-| `--color-surface-mute`  | `#dfe6ef`                | `bg-surface-mute`                | Hover and muted surfaces                  |
+| `--color-surface-mute`  | `#d5dfec`                | `bg-surface-mute`                | Hover and muted surfaces                  |
 | `--color-hairline`      | `rgba(10, 52, 45, 0.08)` | `border-hairline`, `bg-hairline` | Subtle separators and edges               |
 | `--color-hairline-dark` | `rgba(10, 52, 45, 0.4)`  | `border-hairline-dark`           | Higher-contrast structural edges          |
-| `--color-soft`          | `#e8edf4`                | `bg-soft`                        | Deeper soft backgrounds                   |
+| `--color-soft`          | `#e4ebf4`                | `bg-soft`                        | Deeper soft backgrounds                   |
 
 Status tokens use foreground and surface pairs. The default foreground colors
 meet WCAG AA contrast for normal text on their paired surface and on canvas.
