@@ -8,6 +8,8 @@ import { useFieldControlProps } from "./Field.js";
 
 export interface SelectProps extends AriaAttributes {
   id?: string;
+  name?: string;
+  required?: boolean;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -20,63 +22,74 @@ export interface SelectProps extends AriaAttributes {
   ariaLabel?: string;
 }
 
-export function Select({
-  value,
-  defaultValue,
-  onValueChange,
-  placeholder,
-  className,
-  contentClassName,
-  children,
-  disabled,
-  ariaLabel,
-  id,
-  "aria-describedby": describedBy,
-  "aria-invalid": invalid,
-  ...triggerProps
-}: SelectProps) {
-  const fieldProps = useFieldControlProps({
-    id,
-    "aria-describedby": describedBy,
-    "aria-invalid": invalid,
-  });
+export const Select = forwardRef<HTMLButtonElement, SelectProps>(
+  (
+    {
+      value,
+      defaultValue,
+      onValueChange,
+      placeholder,
+      className,
+      contentClassName,
+      children,
+      disabled,
+      ariaLabel,
+      id,
+      name,
+      required,
+      "aria-describedby": describedBy,
+      "aria-invalid": invalid,
+      ...triggerProps
+    },
+    ref,
+  ) => {
+    const fieldProps = useFieldControlProps({
+      id,
+      "aria-describedby": describedBy,
+      "aria-invalid": invalid,
+    });
 
-  return (
-    <RSelect.Root
-      value={value}
-      defaultValue={defaultValue}
-      onValueChange={onValueChange}
-      disabled={disabled}
-    >
-      <RSelect.Trigger
-        aria-label={triggerProps["aria-label"] ?? ariaLabel}
-        className={cn(
-          "select flex items-center justify-between gap-2 text-left",
-          className,
-        )}
-        {...fieldProps}
-        {...triggerProps}
+    return (
+      <RSelect.Root
+        value={value}
+        defaultValue={defaultValue}
+        onValueChange={onValueChange}
+        disabled={disabled}
+        name={name}
+        required={required}
       >
-        <RSelect.Value placeholder={placeholder} />
-        <RSelect.Icon>
-          <ChevronDown className="h-4 w-4 opacity-60" aria-hidden />
-        </RSelect.Icon>
-      </RSelect.Trigger>
-      <RSelect.Portal>
-        <RSelect.Content
-          position="popper"
-          sideOffset={4}
+        <RSelect.Trigger
+          ref={ref}
+          aria-label={triggerProps["aria-label"] ?? ariaLabel}
           className={cn(
-            "z-50 w-(--radix-select-trigger-width) max-h-64 overflow-y-auto bg-canvas border border-hairline shadow-lg",
-            contentClassName,
+            "select flex items-center justify-between gap-2 text-left",
+            className,
           )}
+          {...fieldProps}
+          {...triggerProps}
         >
-          <RSelect.Viewport>{children}</RSelect.Viewport>
-        </RSelect.Content>
-      </RSelect.Portal>
-    </RSelect.Root>
-  );
-}
+          <RSelect.Value placeholder={placeholder} />
+          <RSelect.Icon>
+            <ChevronDown className="h-4 w-4 opacity-60" aria-hidden />
+          </RSelect.Icon>
+        </RSelect.Trigger>
+        <RSelect.Portal>
+          <RSelect.Content
+            position="popper"
+            sideOffset={4}
+            className={cn(
+              "z-50 w-(--radix-select-trigger-width) max-h-64 overflow-y-auto bg-canvas border border-hairline shadow-lg",
+              contentClassName,
+            )}
+          >
+            <RSelect.Viewport>{children}</RSelect.Viewport>
+          </RSelect.Content>
+        </RSelect.Portal>
+      </RSelect.Root>
+    );
+  },
+);
+Select.displayName = "Select";
 
 export interface SelectItemProps {
   value: string;

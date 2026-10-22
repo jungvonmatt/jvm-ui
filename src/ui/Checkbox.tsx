@@ -2,11 +2,14 @@
 
 import * as RCheckbox from "@radix-ui/react-checkbox";
 import { Check } from "lucide-react";
-import { forwardRef } from "react";
+import { forwardRef, type AriaAttributes } from "react";
 import { cn } from "../lib/utils.js";
 
-export interface CheckboxProps {
+export interface CheckboxProps extends AriaAttributes {
   id?: string;
+  name?: string;
+  value?: string;
+  required?: boolean;
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;

@@ -114,7 +114,7 @@ import { Field, Select, SelectItem } from "@jungvonmatt/ui";
   hint="Used to personalize your workspace."
   error={colorError}
 >
-  <Select defaultValue="green">
+  <Select name="color" defaultValue="green" required>
     <SelectItem value="green">Green</SelectItem>
     <SelectItem value="ink">Ink</SelectItem>
   </Select>
@@ -122,10 +122,11 @@ import { Field, Select, SelectItem } from "@jungvonmatt/ui";
 ```
 
 `Select` accepts `value`, `defaultValue`, `onValueChange`, `placeholder`,
-`disabled`, `id`, standard `aria-*` attributes, `className`, and
-`contentClassName`. Each `SelectItem` requires a `value`. Supply `aria-label`
-when no visible label names the trigger. The legacy `ariaLabel` prop remains
-available but is deprecated.
+`disabled`, `name`, `required`, `id`, standard `aria-*` attributes, `className`,
+and `contentClassName`. Its forwarded ref points to the trigger button, so
+consumers can focus it after validation. Each `SelectItem` requires a `value`.
+Supply `aria-label` when no visible label names the trigger. The legacy
+`ariaLabel` prop remains available but is deprecated.
 
 ### Checkbox
 
@@ -135,13 +136,23 @@ A Radix checkbox supporting controlled or uncontrolled state.
 import { Checkbox } from "@jungvonmatt/ui";
 
 <label>
-  <Checkbox checked={accepted} onCheckedChange={setAccepted} />I agree to the
-  terms
+  <Checkbox
+    name="terms"
+    value="accepted"
+    required
+    checked={accepted}
+    onCheckedChange={setAccepted}
+  />
+  I agree to the terms
 </label>;
 ```
 
 Use `checked` and `onCheckedChange` for controlled state, or `defaultChecked`
-for uncontrolled state. Add `ariaLabel` if no visible label is present.
+for uncontrolled state. `name`, `value`, and `required` are forwarded to Radix
+for native form integration. Checked, enabled checkboxes submit their `value`
+(default `"on"`); unchecked or disabled checkboxes are omitted.
+Standard `aria-*` attributes are supported. Supply `aria-label` if no visible
+label is present; it takes precedence over the legacy `ariaLabel` prop.
 
 ### Toggle
 
