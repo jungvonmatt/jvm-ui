@@ -77,7 +77,7 @@ import { Input, Textarea } from "@jungvonmatt/ui";
 ### Field
 
 Associates a visible label and optional supporting text with a form control.
-`Input`, `Textarea`, and `Select` automatically receive a stable ID, the
+`Input`, `Textarea`, `Select`, and `Checkbox` automatically receive a stable ID, the
 supporting-text IDs through `aria-describedby`, and `aria-invalid` when an
 error is present. When both `hint` and `error` are provided, both are announced.
 
@@ -153,6 +153,39 @@ for native form integration. Checked, enabled checkboxes submit their `value`
 (default `"on"`); unchecked or disabled checkboxes are omitted.
 Standard `aria-*` attributes are supported. Supply `aria-label` if no visible
 label is present; it takes precedence over the legacy `ariaLabel` prop.
+
+Wrap a checkbox in `Field` when it needs a label, hint, or validation error:
+
+```tsx
+import { Checkbox, Field } from "@jungvonmatt/ui";
+
+<Field
+  label="Accept the terms"
+  hint="Required before creating your account."
+  error={termsError}
+>
+  <Checkbox
+    name="terms"
+    value="accepted"
+    required
+    checked={accepted}
+    onCheckedChange={setAccepted}
+  />
+</Field>;
+```
+
+`Field` places its label above the checkbox. Clicking the label toggles the
+checkbox; hints and errors are associated through `aria-describedby`, and an
+error sets `aria-invalid`. The application supplies validation errors; `Field`
+does not validate values. Use one `Field` per checkbox, not one `Field` for a
+group of checkboxes. Do not add a redundant wrapping label or `aria-label` when
+the `Field` label already names the checkbox.
+
+For an explicit ID, set `Field.htmlFor` and `Checkbox.id` to the same value.
+Explicit supporting-text IDs are appended to the field descriptions, and an
+explicit `aria-invalid` takes precedence. Outside `Field`, wrapping labels and
+explicit ARIA attributes continue to work. Both controlled and uncontrolled
+checkboxes support `Field` composition.
 
 ### Toggle
 
