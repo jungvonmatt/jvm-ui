@@ -1,6 +1,7 @@
 # Package assessment and roadmap
 
-Working assessment of `@jungvonmatt/ui`, captured on 2026-08-19.
+Working assessment of `@jungvonmatt/ui`, captured on 2026-08-19 and last
+updated on 2026-10-22.
 
 Use this document as a living backlog. Check an item only after its acceptance
 criteria are met, and add links to the implementing pull request where useful.
@@ -13,10 +14,10 @@ complete application UI system.
 
 It provides:
 
-- 14 components covering commands, basic forms, cards, selection controls,
-  badges, and dropdown menus.
+- 16 components covering commands, basic forms, cards, selection controls,
+  badges, dropdown menus, and dialogs.
 - Radix-backed behavior for `Select`, `Checkbox`, `ToggleGroup`, and
-  `DropdownMenu`.
+  `DropdownMenu`, `Dialog`, and `AlertDialog`.
 - Forwarded refs, native attributes, TypeScript declarations, and controlled or
   uncontrolled state where supported.
 - JvM color tokens, semantic typography utilities, sharp surfaces, focus
@@ -34,12 +35,17 @@ It provides:
 - Menus: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
   `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
   `DropdownMenuSeparator`
+- Dialogs: `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
+  `DialogOverlay`, `DialogContent`, `DialogTitle`, `DialogDescription`,
+  `AlertDialog`, `AlertDialogTrigger`, `AlertDialogPortal`,
+  `AlertDialogAction`, `AlertDialogCancel`, `AlertDialogOverlay`,
+  `AlertDialogContent`, `AlertDialogTitle`, `AlertDialogDescription`
 
 ### Verified package health
 
 At the time of this assessment:
 
-- [x] Unit tests pass: 3 test files and 6 tests.
+- [x] Unit tests pass: 7 test files and 27 tests.
 - [x] ESM and CommonJS builds succeed.
 - [x] TypeScript declarations build successfully.
 - [x] Tailwind CSS source is published with component source scanning.
@@ -156,11 +162,11 @@ Acceptance criteria:
 
 ### React Server Component boundaries
 
-The package deliberately adds `"use client"` to the complete bundle. It uses
-one import path for React 18 and Next.js App Router consumers, prioritizing an
-unambiguous integration contract for generated and hand-authored applications.
-Separate server and interactive entry points are deferred unless consuming
-products demonstrate a measurable client-bundle or hydration cost.
+The package uses one import path for React 18 and Next.js App Router consumers.
+Presentational components remain server-compatible, while interactive modules
+retain their own `"use client"` boundaries. The packed consumer fixture verifies
+these boundaries with a Next.js production build and tests the styled,
+hydrated application in Chromium.
 
 - [x] Decide which components genuinely require a client boundary.
 - [x] Evaluate preserve-modules output or separate interactive and static entry
@@ -181,11 +187,11 @@ the component count.
 
 ### Dialog and AlertDialog
 
-- [ ] Add `Dialog` for focused workflows and forms.
-- [ ] Add `AlertDialog` for destructive or consequential confirmation.
-- [ ] Cover focus trapping, initial focus, Escape, outside interaction, and
+- [x] Add `Dialog` for focused workflows and forms.
+- [x] Add `AlertDialog` for destructive or consequential confirmation.
+- [x] Cover focus trapping, initial focus, Escape, outside interaction, and
       focus restoration.
-- [ ] Document responsive behavior and long-content scrolling.
+- [x] Document responsive behavior and long-content scrolling.
 
 ### Tooltip
 
@@ -257,7 +263,8 @@ identify required behavior across consuming products.
 - [ ] Add grouped options, labels, and separators to `Select`.
 - [ ] Export dropdown checkbox items, radio items, groups, and submenus when
       required by real menus.
-- [ ] Add loading state and icon placement conventions to `Button`.
+- [x] Add a loading state to `Button` with disabled behavior and an accessible
+      status indicator. Icon placement conventions remain open.
 - [ ] Define size variants consistently across buttons and form controls.
 - [ ] Define truncation and wrapping behavior for long labels.
 - [ ] Ensure decorative icons are hidden consistently, including the selected
@@ -300,6 +307,9 @@ identify required behavior across consuming products.
 - [x] Define the deprecation and migration policy for stable releases.
 - [x] Add package validation to CI, including `publint` and package type checks.
 - [x] Test the packed artifact in at least one clean consumer fixture.
+- [x] Verify the packed theme, bundled fonts, hydration, form validation and
+      submission, and responsive dialogs in a clean styled Next.js consumer
+      using browser checks in CI.
 - [x] Define supported Node.js, React, TypeScript, browser, and framework
       versions.
 - [ ] Create release notes for the first stable package release.
@@ -311,7 +321,8 @@ identify required behavior across consuming products.
 3. Cover all existing behavior with interaction and accessibility tests.
 4. Decide the CSS reset and React Server Component packaging contracts.
 5. Complete API documentation and establish release automation.
-6. Add `Dialog`, `Tooltip`, and `RadioGroup`.
+6. Add `Tooltip` and `RadioGroup`; complete the remaining `Dialog` interaction
+   and long-content acceptance work.
 7. Add combobox, feedback, loading, and composition primitives based on active
    product needs.
 8. Reassess navigation, data display, and advanced input needs with consuming

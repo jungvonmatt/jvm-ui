@@ -15,9 +15,147 @@ HTML props are forwarded unless noted otherwise.
 
 Import every component from `@jungvonmatt/ui`, including in Next.js App Router
 applications; no component subpath imports are required. `Badge`, `Card`,
-`Logo`, `Button`, and `IconButton` are server-compatible. Interactive controls
+`Logo`, `Button`, `IconButton`, and `Header` are server-compatible. Interactive controls
 have their own client boundaries, so pass only serializable props to them from
 Server Components.
+
+## Application layout
+
+### Header
+
+A server-compatible application header with the JvM logo, product-name home
+link, and slots for navigation and an account menu. It uses a canvas surface
+with a hairline bottom border and a minimum 64px main row. Below `sm`,
+navigation moves to a full-width row beneath the branding and account menu.
+
+```tsx
+import {
+  DropdownMenuItem,
+  Header,
+  Navigation,
+  UserMenu,
+} from "@jungvonmatt/ui";
+
+<Header
+  productName="Offers"
+  homeHref="/dashboard"
+  navigation={
+    <Navigation
+      aria-label="Main navigation"
+      pathname="/dashboard"
+      items={[
+        { href: "/dashboard", label: "Dashboard" },
+        { href: "/ui", label: "UI" },
+      ]}
+    />
+  }
+  userMenu={
+    <UserMenu
+      displayName="Alex Morgan"
+      email="alex@example.com"
+      aria-label="Account menu"
+    >
+      <DropdownMenuItem asChild className="min-h-11">
+        <a href="/profile">Profile</a>
+      </DropdownMenuItem>
+    </UserMenu>
+  }
+/>;
+```
+
+| Prop              | Type                                         | Required |
+| ----------------- | -------------------------------------------- | -------- |
+| `productName`     | `string`                                     | yes      |
+| `homeHref`        | `string`                                     | yes      |
+| `brandLabel`      | `string`                                     | no       |
+| `navigation`      | `ReactNode`                                  | no       |
+| `userMenu`        | `ReactNode`                                  | no       |
+| `renderBrandLink` | `(props: HeaderBrandLinkProps) => ReactNode`  | no       |
+| remaining props   | Native `header` props, except `children`      | no       |
+
+The brand link defaults to a native anchor named `Jung von Matt — {productName}`.
+Set `brandLabel` to customize or translate its accessible name. The logo and
+divider are decorative. `className`, native header props, and the forwarded ref
+target the outer `header`. Omitted slots do not render empty wrappers.
+
+For Next.js links, supply `renderBrandLink={(props) => <Link {...props} />}`.
+Forward all supplied props to preserve the branding, link label, and styles.
+Because `Header` has no client boundary, a Server Component may define this
+renderer locally and pass client navigation/account components into its slots.
+Do not pass a renderer function from a Server Component into a Client Component;
+define it on the side where the header is rendered.
+
+Use it at application level for a banner landmark. Within an `article` or
+`section`, it follows native HTML header semantics instead.
+This composed API replaces the initial unstyled, children-only scaffold.
+
+### Navigation
+
+A client component for horizontal application navigation. Supply translated
+items and the current pathname from your application. Links matching the
+pathname exactly or at a nested route boundary are underlined and expose
+`aria-current="page"`; other links use a muted opacity.
+
+```tsx
+import { Navigation } from "@jungvonmatt/ui";
+
+<Navigation
+  aria-label="Main navigation"
+  pathname="/dashboard"
+  items={[
+    { href: "/dashboard", label: "Dashboard" },
+    { href: "/ui", label: "UI" },
+  ]}
+/>;
+```
+
+| Prop            | Type                                      | Required |
+| --------------- | ----------------------------------------- | -------- |
+| `items`         | `readonly NavigationItem[]`                | yes      |
+| `pathname`      | `string`                                  | yes      |
+| `aria-label`    | `string`                                  | yes      |
+| `renderLink`    | `(props: NavigationLinkProps) => ReactNode` | no       |
+| remaining props | Native `nav` props, except `children`      | no       |
+
+Each item contains a unique `href` and a `label: ReactNode`. Use route
+pathnames for `href`, without query strings or fragments. Matching is
+case-sensitive: `/dashboard/settings` matches `/dashboard`, but
+`/dashboard-other` does not. `/` only matches the home route.
+Links have a minimum 44px height and a visible keyboard focus outline.
+`className`, native props, and the forwarded ref target the `nav`.
+
+By default, links are native anchors. For Next.js, keep routing hooks and
+translations in an application Client Component and supply a link renderer:
+
+```tsx
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Navigation } from "@jungvonmatt/ui";
+
+export function AppNavigation() {
+  const pathname = usePathname();
+  const t = useTranslations();
+
+  return (
+    <Navigation
+      aria-label={t("navigation")}
+      pathname={pathname}
+      items={[
+        { href: "/dashboard", label: t("dashboard") },
+        { href: "/ui", label: t("ui") },
+      ]}
+      renderLink={(props) => <Link {...props} />}
+    />
+  );
+}
+```
+
+Forward all renderer props to the link to preserve its label, active state,
+and styling. The renderer is a function, so define it inside a Client Component
+rather than passing it across a Server Component boundary.
 
 ## Buttons
 
@@ -38,9 +176,12 @@ import { Button } from "@jungvonmatt/ui";
 | Prop            | Type                                              | Default       |
 | --------------- | ------------------------------------------------- | ------------- |
 | `variant`       | `"primary" \| "secondary" \| "ghost" \| "danger"` | `"secondary"` |
+| `loading`       | `boolean`                                         | `false`       |
 | remaining props | `ButtonHTMLAttributes<HTMLButtonElement>`         | -             |
 
-Use one primary action per view. Labels use sentence case.
+When `loading` is true, the button is disabled, exposes `aria-busy`, and shows
+an accessible loading indicator while keeping its label visible. Use one
+primary action per view. Labels use sentence case.
 
 ### IconButton
 
@@ -74,7 +215,7 @@ import { Input, Textarea } from "@jungvonmatt/ui";
 ### Field
 
 Associates a visible label and optional supporting text with a form control.
-`Input`, `Textarea`, and `Select` automatically receive a stable ID, the
+`Input`, `Textarea`, `Select`, and `Checkbox` automatically receive a stable ID, the
 supporting-text IDs through `aria-describedby`, and `aria-invalid` when an
 error is present. When both `hint` and `error` are provided, both are announced.
 
@@ -111,7 +252,7 @@ import { Field, Select, SelectItem } from "@jungvonmatt/ui";
   hint="Used to personalize your workspace."
   error={colorError}
 >
-  <Select defaultValue="green">
+  <Select name="color" defaultValue="green" required>
     <SelectItem value="green">Green</SelectItem>
     <SelectItem value="ink">Ink</SelectItem>
   </Select>
@@ -119,10 +260,11 @@ import { Field, Select, SelectItem } from "@jungvonmatt/ui";
 ```
 
 `Select` accepts `value`, `defaultValue`, `onValueChange`, `placeholder`,
-`disabled`, `id`, standard `aria-*` attributes, `className`, and
-`contentClassName`. Each `SelectItem` requires a `value`. Supply `aria-label`
-when no visible label names the trigger. The legacy `ariaLabel` prop remains
-available but is deprecated.
+`disabled`, `name`, `required`, `id`, standard `aria-*` attributes, `className`,
+and `contentClassName`. Its forwarded ref points to the trigger button, so
+consumers can focus it after validation. Each `SelectItem` requires a `value`.
+Supply `aria-label` when no visible label names the trigger. The legacy
+`ariaLabel` prop remains available but is deprecated.
 
 ### Checkbox
 
@@ -132,13 +274,56 @@ A Radix checkbox supporting controlled or uncontrolled state.
 import { Checkbox } from "@jungvonmatt/ui";
 
 <label>
-  <Checkbox checked={accepted} onCheckedChange={setAccepted} />I agree to the
-  terms
+  <Checkbox
+    name="terms"
+    value="accepted"
+    required
+    checked={accepted}
+    onCheckedChange={setAccepted}
+  />
+  I agree to the terms
 </label>;
 ```
 
 Use `checked` and `onCheckedChange` for controlled state, or `defaultChecked`
-for uncontrolled state. Add `ariaLabel` if no visible label is present.
+for uncontrolled state. `name`, `value`, and `required` are forwarded to Radix
+for native form integration. Checked, enabled checkboxes submit their `value`
+(default `"on"`); unchecked or disabled checkboxes are omitted.
+Standard `aria-*` attributes are supported. Supply `aria-label` if no visible
+label is present; it takes precedence over the legacy `ariaLabel` prop.
+
+Wrap a checkbox in `Field` when it needs a label, hint, or validation error:
+
+```tsx
+import { Checkbox, Field } from "@jungvonmatt/ui";
+
+<Field
+  label="Accept the terms"
+  hint="Required before creating your account."
+  error={termsError}
+>
+  <Checkbox
+    name="terms"
+    value="accepted"
+    required
+    checked={accepted}
+    onCheckedChange={setAccepted}
+  />
+</Field>;
+```
+
+`Field` places its label above the checkbox. Clicking the label toggles the
+checkbox; hints and errors are associated through `aria-describedby`, and an
+error sets `aria-invalid`. The application supplies validation errors; `Field`
+does not validate values. Use one `Field` per checkbox, not one `Field` for a
+group of checkboxes. Do not add a redundant wrapping label or `aria-label` when
+the `Field` label already names the checkbox.
+
+For an explicit ID, set `Field.htmlFor` and `Checkbox.id` to the same value.
+Explicit supporting-text IDs are appended to the field descriptions, and an
+explicit `aria-invalid` takes precedence. Outside `Field`, wrapping labels and
+explicit ARIA attributes continue to work. Both controlled and uncontrolled
+checkboxes support `Field` composition.
 
 ### Toggle
 
@@ -255,6 +440,51 @@ Badges are intentionally fully rounded; other surfaces retain sharp corners.
 
 ## Menus
 
+### UserMenu
+
+A responsive account menu built from the dropdown primitives. It shows initials
+from the first two words of `displayName` (a user icon when blank), with the
+display name and chevron visible from the `md` breakpoint. The menu opens
+end-aligned and shows the full name and email above your supplied items.
+
+```tsx
+import { DropdownMenuItem, DropdownMenuSeparator, UserMenu } from "@jungvonmatt/ui";
+
+<UserMenu
+  displayName="Alex Morgan"
+  email="alex@example.com"
+  aria-label="Account menu"
+>
+  <DropdownMenuItem asChild className="min-h-11">
+    <a href="/profile">Profile</a>
+  </DropdownMenuItem>
+  <DropdownMenuSeparator />
+  <DropdownMenuItem onSelect={signOut} className="min-h-11">
+    Sign out
+  </DropdownMenuItem>
+</UserMenu>;
+```
+
+| Prop            | Type                                      | Required |
+| --------------- | ----------------------------------------- | -------- |
+| `displayName`   | `string`                                  | yes      |
+| `email`         | `string`                                  | yes      |
+| `aria-label`    | `string`                                  | yes      |
+| `children`      | `ReactNode` (dropdown items and separators) | yes     |
+| remaining props | Native button props, except `type`        | no       |
+
+`className`, native button props, and the forwarded ref target the trigger.
+The trigger has a minimum 44px hit area. Menu content is constrained to the
+viewport and scrolls when height is limited; long identity text wraps.
+
+Supply translated labels and menu items from the application. Use
+`DropdownMenuItem asChild` for router links, including Next.js `Link`.
+For logout, use an item's `onSelect` to invoke the application's sign-out
+handler; do not nest a form button inside a menu item. This component has a
+client boundary but no routing, authentication, or translation dependency.
+Keep event handlers in an application Client Component, including handlers
+that invoke a Next.js server action.
+
 ### DropdownMenu
 
 A Radix compound component for grouped contextual actions.
@@ -287,6 +517,106 @@ Exports include `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
 `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`, and
 `DropdownMenuSeparator`. Content defaults to `align="start"` and
 `sideOffset={6}`. Radix provides keyboard navigation and focus management.
+
+## Dialogs
+
+### Dialog
+
+A dismissible modal for focused tasks and supporting content.
+
+```tsx
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@jungvonmatt/ui";
+
+<Dialog>
+  <DialogTrigger asChild>
+    <Button>Edit profile</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogTitle>Edit profile</DialogTitle>
+    <DialogDescription>
+      Update the details shown to your team.
+    </DialogDescription>
+    <DialogClose asChild>
+      <Button>Done</Button>
+    </DialogClose>
+  </DialogContent>
+</Dialog>;
+```
+
+Exports include `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
+`DialogOverlay`, `DialogContent`, `DialogTitle`, and `DialogDescription`.
+`DialogContent` accepts `overlayClassName` for targeted overlay customization.
+Always provide a title; add a description when supporting context is useful.
+
+By default, opening a modal `Dialog` focuses its first focusable control. Tab
+and Shift+Tab stay inside it. Escape or clicking the overlay dismisses it, and
+closing restores focus to the trigger. Consumers can customize initial focus
+with `DialogContent.onOpenAutoFocus`: prevent the default event and focus the
+desired element through its ref.
+
+`DialogContent` stays centered with a 1rem gutter on each side, up to `max-w-lg`.
+Its height is limited to the dynamic viewport height minus 2rem. Long content
+scrolls inside the dialog, including its actions, without scrolling the page
+behind it. Keep an explicit close or cancel control reachable and let action
+rows wrap on narrow screens, for example with
+`className="mt-6 flex flex-wrap justify-end gap-2"`. Avoid fixed content heights
+that prevent the dialog from shrinking on short screens. The `LongContent`
+Storybook example demonstrates this behavior; resize it to a mobile viewport
+and scroll to the final action.
+
+### AlertDialog
+
+A modal confirmation for destructive or otherwise irreversible actions. Use
+clear action and cancellation labels that name the available choices.
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from "@jungvonmatt/ui";
+
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="danger">Delete project</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+    <AlertDialogDescription>
+      This action cannot be undone.
+    </AlertDialogDescription>
+    <AlertDialogCancel asChild>
+      <Button>Cancel</Button>
+    </AlertDialogCancel>
+    <AlertDialogAction asChild>
+      <Button variant="danger">Delete</Button>
+    </AlertDialogAction>
+  </AlertDialogContent>
+</AlertDialog>;
+```
+
+Exports also include `AlertDialogPortal` and `AlertDialogOverlay`.
+
+`AlertDialogContent` uses the same responsive sizing and internal scrolling as
+`DialogContent`. Opening focuses `AlertDialogCancel` by default, so always
+include a visible cancellation control. Tab and Shift+Tab remain inside the
+confirmation. Clicking outside does not dismiss it; Escape cancels it without
+invoking the action. Closing through cancellation, confirmation, or Escape
+restores focus to the trigger. Its `LongContent` Storybook example demonstrates
+scrolling to a wrapping action row on small screens.
 
 ## Conventions
 

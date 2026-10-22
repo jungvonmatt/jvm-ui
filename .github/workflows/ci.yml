@@ -39,5 +39,16 @@ jobs:
       - name: Validate package
         run: pnpm check
 
-      - name: Verify Next.js RSC consumer
+      - name: Install consumer test browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Verify styled Next.js consumer
         run: pnpm test:rsc
+
+      - name: Upload consumer failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: consumer-test-results
+          path: test-results/consumer
+          if-no-files-found: ignore

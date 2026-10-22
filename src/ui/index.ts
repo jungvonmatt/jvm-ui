@@ -3,6 +3,18 @@ export { IconButton, type IconButtonProps } from "./IconButton.js";
 export { Input, type InputProps } from "./Input.js";
 export { Textarea, type TextareaProps } from "./Textarea.js";
 export { Card, type CardProps } from "./Card.js";
+export {
+  Header,
+  type HeaderBrandLinkProps,
+  type HeaderProps,
+} from "./Header.js";
+export {
+  Navigation,
+  type NavigationItem,
+  type NavigationLinkProps,
+  type NavigationProps,
+} from "./Navigation.js";
+export { UserMenu, type UserMenuProps } from "./UserMenu.js";
 export { Badge, type BadgeProps, type BadgeTone } from "./Badge.js";
 export { SelectableCard, type SelectableCardProps } from "./SelectableCard.js";
 export { Field, type FieldProps } from "./Field.js";
@@ -31,3 +43,26 @@ export {
   DropdownMenuSeparator,
   type DropdownMenuContentProps,
 } from "./DropdownMenu.js";
+export {
+  Dialog,
+  DialogTrigger,
+  DialogPortal,
+  DialogClose,
+  DialogOverlay,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  type DialogContentProps,
+} from "./Dialog.js";
+export {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogPortal,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogOverlay,
+  AlertDialogContent,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  type AlertDialogContentProps,
+} from "./AlertDialog.js";

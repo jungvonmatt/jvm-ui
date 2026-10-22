@@ -158,6 +158,32 @@ describe("ToggleGroup", () => {
     );
   }
 
+  it("uses a button-height track with full-height text and square icon items", () => {
+    render(
+      <ToggleGroup
+        aria-label="View"
+        value="text"
+        onValueChange={() => {}}
+        items={[
+          { value: "text", label: "Text" },
+          { value: "icon", label: "Icon", icon: <span aria-hidden>Icon</span> },
+        ]}
+      />,
+    );
+
+    expect(screen.getByRole("radiogroup", { name: "View" })).toHaveClass(
+      "h-[2.375rem]",
+    );
+    expect(screen.getByRole("radio", { name: "Text" })).toHaveClass(
+      "h-full",
+      "items-center",
+    );
+    expect(screen.getByRole("radio", { name: "Icon" })).toHaveClass(
+      "h-full",
+      "aspect-square",
+    );
+  });
+
   it("changes selection with keyboard navigation and keeps one item selected", async () => {
     const user = userEvent.setup();
     render(<ToggleGroupExample />);

@@ -58,8 +58,9 @@ style contract when integrating it into an existing application.
 | `--color-accent`        | `#00eb73` |
 | `--color-accent-strong` | `#00cf65` |
 | `--color-canvas`        | `#ffffff` |
-| `--color-surface-soft`  | `#f1f4f3` |
-| `--color-surface-mute`  | `#e6ebea` |
+| `--color-surface-soft`  | `#f0f4f9` |
+| `--color-surface-mute`  | `#d5dfec` |
+| `--color-soft`          | `#e4ebf4` |
 
 Semantic `error`, `warning`, `success`, and `info` states are available as
 paired `--color-*-foreground` and `--color-*-surface` tokens. Shared
@@ -124,6 +125,29 @@ pnpm typecheck
 
 Add a `*.stories.tsx` next to each component to develop it in isolation.
 
+### Packed consumer checks
+
+Run the complete Next.js integration check with Node.js 22 or later:
+
+```bash
+pnpm exec playwright install chromium # install the test browser once
+pnpm test:rsc
+```
+
+This builds and packs the library, installs it into a temporary clean Next.js
+App Router application, and production-builds the app with Tailwind CSS v4.
+Chromium checks the theme, reset, bundled font loading, hydration, form
+validation and submission, and header and dialog usability on narrow and short
+viewports. The server-rendered Header composes client Navigation and UserMenu
+controls, with Next.js link navigation, active-route updates, account actions,
+and keyboard focus restoration verified against the packed package.
+Browser errors and failed asset requests fail the check.
+
+The test server and temporary application are cleaned up after the run. Failed
+browser checks save screenshots and traces in `test-results/consumer`; CI
+uploads that directory for diagnosis. To inspect a trace, run
+`pnpm exec playwright show-trace <path-to-trace.zip>`.
+
 ## Releases and support
 
 User-facing changes use [Changesets](https://github.com/changesets/changesets):
@@ -136,7 +160,7 @@ versions, plus the pre-1.0 stability and migration policies, are documented in
 
 `Button`, `IconButton`, `Input`, `Textarea`, `Card`, `Badge`, `SelectableCard`,
 `Field`, `Select`, `ColorField`, `Checkbox`, `Toggle`, `ToggleGroup`,
-`DropdownMenu`.
+`DropdownMenu`, `UserMenu`, `Navigation`, `Header`.
 
 - [Component API and usage](src/ui/README.md)
 - [Styles, tokens, and typography](src/styles/README.md)
