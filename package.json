@@ -95,7 +95,7 @@
     "@changesets/cli": "^3.0.1",
     "@eslint/js": "^9.39.4",
     "@playwright/test": "^1.56.1",
-    "@storybook/react-vite": "^10.5.8",
+    "@storybook/react-vite": "^10.6.3",
     "@tailwindcss/cli": "^4.3.0",
     "@tailwindcss/vite": "^4.3.0",
     "@testing-library/jest-dom": "^6.9.1",
@@ -110,13 +110,14 @@
     "publint": "^0.3.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "storybook": "^10.5.8",
+    "storybook": "^10.6.3",
     "tailwindcss": "^4.3.0",
     "tsup": "^8.3.5",
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.18.0",
     "vitest": "^2.1.9",
-    "vitest-axe": "^0.1.0"
+    "vitest-axe": "^0.1.0",
+    "eslint-plugin-storybook": "10.6.3"
   },
   "packageManager": "pnpm@9.12.3"
 }
