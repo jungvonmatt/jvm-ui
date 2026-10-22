@@ -38,6 +38,7 @@ render directly in React Server Components, while interactive controls create
 their own client boundaries. The packed artifact is verified with a styled
 Next.js App Router production build and Chromium smoke tests in CI. These
 checks cover theme and font loading, hydration, form validation and submission,
-and responsive dialog behavior; they are not a full cross-browser test matrix.
+responsive header and dialog behavior, client-side routing, and account-menu
+actions and focus restoration; they are not a full cross-browser test matrix.
 Run them locally with Node.js 22 or later using `pnpm test:rsc`, after installing
 Chromium with `pnpm exec playwright install chromium`.

@@ -106,6 +106,124 @@ test("hydrates controls, validates fields, and submits only successful form valu
   await expect(email).not.toHaveAttribute("aria-invalid");
 });
 
+test("composes a server header with hydrated navigation and account controls", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/dashboard/settings");
+  await page.evaluate(() => globalThis.document.fonts.ready);
+
+  const header = page.getByRole("banner");
+  const brand = header.getByRole("link", { name: "Jung von Matt — Offers" });
+  const navigation = header.getByRole("navigation", { name: "Main navigation" });
+  const dashboard = navigation.getByRole("link", { name: "Dashboard" });
+  const ui = navigation.getByRole("link", { name: "UI", exact: true });
+  const account = header.getByRole("button", { name: "Account menu" });
+  await expect(header).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(header).toHaveCSS("border-bottom-width", "1px");
+  await expect(header).toHaveCSS("height", "65px");
+  await expect(brand).toHaveAttribute("href", "/");
+  await expect(brand.locator("svg")).toHaveCSS("height", "20px");
+  await expect(dashboard).toHaveAttribute("aria-current", "page");
+  await expect(dashboard).toHaveCSS("text-decoration-line", "underline");
+  await expect(ui).not.toHaveAttribute("aria-current");
+  await expect(ui).toHaveCSS("opacity", "0.7");
+
+  const brandBounds = await brand.boundingBox();
+  const navigationBounds = await navigation.boundingBox();
+  const accountBounds = await account.boundingBox();
+  expect(navigationBounds.x).toBeGreaterThanOrEqual(brandBounds.x + brandBounds.width);
+  expect(navigationBounds.x + navigationBounds.width).toBeLessThanOrEqual(accountBounds.x);
+  expect(navigationBounds.y).toBe(accountBounds.y);
+
+  await account.click();
+  await page.getByRole("menuitem", { name: "Sign out" }).click();
+  const status = page.getByRole("status", { name: "Account action" });
+  await expect(status).toHaveText("Signed out");
+  await expect(page.getByRole("menu")).toBeHidden();
+  await expect(account).toBeFocused();
+
+  await ui.click();
+  await expect(page).toHaveURL(/\/ui$/);
+  await expect(page.getByRole("heading", { name: "ui", exact: true })).toBeVisible();
+  await expect(ui).toHaveAttribute("aria-current", "page");
+  await expect(dashboard).not.toHaveAttribute("aria-current");
+  await expect(status).toHaveText("Signed out");
+
+  await account.click();
+  await page.getByRole("menuitem", { name: "Profile" }).click();
+  await expect(page).toHaveURL(/\/profile$/);
+  await expect(page.getByRole("heading", { name: "profile", exact: true })).toBeVisible();
+  await expect(status).toHaveText("Signed out");
+  await brand.click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("heading", { name: "UI fixture" })).toBeVisible();
+  await expect(status).toHaveText("Signed out");
+});
+
+for (const viewport of [{ width: 320, height: 480 }, { width: 667, height: 240 }]) {
+  test(`keeps the assembled header usable at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/dashboard/settings");
+    await page.evaluate(() => globalThis.document.fonts.ready);
+    expect(await page.evaluate(() => {
+      const { document } = globalThis;
+      return document.documentElement.scrollWidth <= document.documentElement.clientWidth;
+    })).toBe(true);
+
+    const header = page.getByRole("banner");
+    const brand = header.getByRole("link", { name: "Jung von Matt — Offers" });
+    const navigation = header.getByRole("navigation", { name: "Main navigation" });
+    const account = header.getByRole("button", { name: "Account menu" });
+    await expect(account).toHaveCSS("width", "44px");
+    await expect(account).toHaveCSS("height", "44px");
+    const navigationBounds = await navigation.boundingBox();
+    const accountBounds = await account.boundingBox();
+    const brandBounds = await brand.boundingBox();
+    expect(brandBounds.y).toBe(accountBounds.y);
+    if (viewport.width < 640) {
+      expect(navigationBounds.y).toBeGreaterThanOrEqual(accountBounds.y + accountBounds.height);
+      expect(navigationBounds.width).toBe(viewport.width - 32);
+    } else {
+      expect(navigationBounds.y).toBe(accountBounds.y);
+    }
+
+    await brand.focus();
+    await expect(brand).toHaveCSS("outline-width", "2px");
+    await page.keyboard.press("Tab");
+    await expect(navigation.getByRole("link", { name: "Dashboard" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(navigation.getByRole("link", { name: "UI", exact: true })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(account).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    const menu = page.getByRole("menu", { name: "Account menu" });
+    await expect(page.getByRole("menuitem", { name: "Profile" })).toBeFocused();
+    await expect(menu.getByText(
+      "Alexandra Morgan-Smith with a longer display name",
+      { exact: true },
+    )).toBeVisible();
+    await expect(menu.getByText(
+      "alexandra.morgan-smith-with-a-long-email-address@example.com",
+      { exact: true },
+    )).toBeVisible();
+    const bounds = await menu.boundingBox();
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.y).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
+    expect(await menu.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+    await expect(menu).toHaveCSS("overflow-y", "auto");
+    if (viewport.height <= 240) {
+      expect(await menu.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+    }
+    await page.keyboard.press("End");
+    await expect(page.getByRole("menuitem", { name: "Sign out" })).toBeFocused();
+    await expect(page.getByRole("menuitem", { name: "Sign out" })).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(account).toBeFocused();
+  });
+}
+
 for (const viewport of [{ width: 375, height: 667 }, { width: 667, height: 320 }]) {
   test(`keeps styled dialogs usable at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);

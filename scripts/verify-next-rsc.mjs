@@ -47,7 +47,7 @@ async function assertRscBoundaries() {
     "The package root must not be a client boundary",
   );
 
-  for (const component of ["Badge", "Button", "Card", "IconButton", "Logo"]) {
+  for (const component of ["Badge", "Button", "Card", "Header", "IconButton", "Logo"]) {
     const module = readFileSync(
       join(rootDirectory, "dist/ui", `${component}.js`),
       "utf8",
@@ -71,6 +71,8 @@ async function assertRscBoundaries() {
     "Dialog",
     "AlertDialog",
     "SelectableCard",
+    "Navigation",
+    "UserMenu",
   ]) {
     const module = readFileSync(
       join(rootDirectory, "dist/ui", `${component}.js`),
@@ -86,7 +88,16 @@ async function assertRscBoundaries() {
   const cjsExports = createRequire(import.meta.url)(
     join(rootDirectory, "dist/index.cjs"),
   );
-  for (const component of ["Badge", "Button", "Card", "Logo", "Select"]) {
+  for (const component of [
+    "Badge",
+    "Button",
+    "Card",
+    "Header",
+    "Logo",
+    "Navigation",
+    "Select",
+    "UserMenu",
+  ]) {
     assert.ok(component in esmExports, `${component} must resolve from ESM`);
     assert.ok(
       component in cjsExports,
@@ -121,6 +132,18 @@ function assertClientReferences() {
       module.endsWith("/app/interactive-controls.jsx"),
     ),
     "The interactive fixture must be emitted as a client reference",
+  );
+  assert.ok(
+    clientModules.some((module) =>
+      module.endsWith("/app/header-controls.jsx"),
+    ),
+    "The header controls must be emitted as a client reference",
+  );
+  assert.ok(
+    clientModules.every(
+      (module) => !module.endsWith("/@jungvonmatt/ui/dist/ui/Header.js"),
+    ),
+    "The server-rendered Header must not be emitted as a client reference",
   );
   assert.ok(
     clientModules.every(
