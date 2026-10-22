@@ -21,6 +21,19 @@ const test = base.extend({
   },
 });
 
+async function navigateWithLink(page, link, pathname) {
+  const [response] = await Promise.all([
+    page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return url.pathname === pathname && url.searchParams.has("_rsc");
+    }),
+    link.click(),
+  ]);
+  expect(response.ok(), `Navigation to ${pathname} must succeed`).toBe(true);
+  // Route content can appear before its streamed response has finished.
+  expect(await response.finished(), `Navigation to ${pathname} must finish`).toBeNull();
+}
+
 test("loads the packed theme, reset, typography, and bundled fonts", async ({ page }) => {
   const fontResponses = [];
   page.on("response", (response) => {
@@ -141,7 +154,7 @@ test("composes a server header with hydrated navigation and account controls", a
   await expect(page.getByRole("menu")).toBeHidden();
   await expect(account).toBeFocused();
 
-  await ui.click();
+  await navigateWithLink(page, ui, "/ui");
   await expect(page).toHaveURL(/\/ui$/);
   await expect(page.getByRole("heading", { name: "ui", exact: true })).toBeVisible();
   await expect(ui).toHaveAttribute("aria-current", "page");
@@ -149,11 +162,11 @@ test("composes a server header with hydrated navigation and account controls", a
   await expect(status).toHaveText("Signed out");
 
   await account.click();
-  await page.getByRole("menuitem", { name: "Profile" }).click();
+  await navigateWithLink(page, page.getByRole("menuitem", { name: "Profile" }), "/profile");
   await expect(page).toHaveURL(/\/profile$/);
   await expect(page.getByRole("heading", { name: "profile", exact: true })).toBeVisible();
   await expect(status).toHaveText("Signed out");
-  await brand.click();
+  await navigateWithLink(page, brand, "/");
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole("heading", { name: "UI fixture" })).toBeVisible();
   await expect(status).toHaveText("Signed out");
