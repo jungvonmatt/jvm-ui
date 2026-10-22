@@ -373,6 +373,22 @@ Exports include `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
 `DialogContent` accepts `overlayClassName` for targeted overlay customization.
 Always provide a title; add a description when supporting context is useful.
 
+By default, opening a modal `Dialog` focuses its first focusable control. Tab
+and Shift+Tab stay inside it. Escape or clicking the overlay dismisses it, and
+closing restores focus to the trigger. Consumers can customize initial focus
+with `DialogContent.onOpenAutoFocus`: prevent the default event and focus the
+desired element through its ref.
+
+`DialogContent` stays centered with a 1rem gutter on each side, up to `max-w-lg`.
+Its height is limited to the dynamic viewport height minus 2rem. Long content
+scrolls inside the dialog, including its actions, without scrolling the page
+behind it. Keep an explicit close or cancel control reachable and let action
+rows wrap on narrow screens, for example with
+`className="mt-6 flex flex-wrap justify-end gap-2"`. Avoid fixed content heights
+that prevent the dialog from shrinking on short screens. The `LongContent`
+Storybook example demonstrates this behavior; resize it to a mobile viewport
+and scroll to the final action.
+
 ### AlertDialog
 
 A modal confirmation for destructive or otherwise irreversible actions. Use
@@ -410,6 +426,14 @@ import {
 ```
 
 Exports also include `AlertDialogPortal` and `AlertDialogOverlay`.
+
+`AlertDialogContent` uses the same responsive sizing and internal scrolling as
+`DialogContent`. Opening focuses `AlertDialogCancel` by default, so always
+include a visible cancellation control. Tab and Shift+Tab remain inside the
+confirmation. Clicking outside does not dismiss it; Escape cancels it without
+invoking the action. Closing through cancellation, confirmation, or Escape
+restores focus to the trigger. Its `LongContent` Storybook example demonstrates
+scrolling to a wrapping action row on small screens.
 
 ## Conventions
 

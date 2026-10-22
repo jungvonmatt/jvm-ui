@@ -189,9 +189,9 @@ the component count.
 
 - [x] Add `Dialog` for focused workflows and forms.
 - [x] Add `AlertDialog` for destructive or consequential confirmation.
-- [ ] Cover focus trapping, initial focus, Escape, outside interaction, and
-      focus restoration. Escape and focus restoration are covered.
-- [ ] Document responsive behavior and long-content scrolling.
+- [x] Cover focus trapping, initial focus, Escape, outside interaction, and
+      focus restoration.
+- [x] Document responsive behavior and long-content scrolling.
 
 ### Tooltip
 

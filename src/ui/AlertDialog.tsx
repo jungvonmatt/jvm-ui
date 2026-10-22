@@ -37,7 +37,7 @@ export const AlertDialogContent = forwardRef<
     <RAlertDialog.Content
       ref={ref}
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 border border-hairline bg-canvas p-6 text-ink shadow-xl outline-none",
+        "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain border border-hairline bg-canvas p-6 text-ink shadow-xl outline-none",
         className,
       )}
       {...props}
