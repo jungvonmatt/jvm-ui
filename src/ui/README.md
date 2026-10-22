@@ -15,9 +15,147 @@ HTML props are forwarded unless noted otherwise.
 
 Import every component from `@jungvonmatt/ui`, including in Next.js App Router
 applications; no component subpath imports are required. `Badge`, `Card`,
-`Logo`, `Button`, and `IconButton` are server-compatible. Interactive controls
+`Logo`, `Button`, `IconButton`, and `Header` are server-compatible. Interactive controls
 have their own client boundaries, so pass only serializable props to them from
 Server Components.
+
+## Application layout
+
+### Header
+
+A server-compatible application header with the JvM logo, product-name home
+link, and slots for navigation and an account menu. It uses a canvas surface
+with a hairline bottom border and a minimum 64px main row. Below `sm`,
+navigation moves to a full-width row beneath the branding and account menu.
+
+```tsx
+import {
+  DropdownMenuItem,
+  Header,
+  Navigation,
+  UserMenu,
+} from "@jungvonmatt/ui";
+
+<Header
+  productName="Offers"
+  homeHref="/dashboard"
+  navigation={
+    <Navigation
+      aria-label="Main navigation"
+      pathname="/dashboard"
+      items={[
+        { href: "/dashboard", label: "Dashboard" },
+        { href: "/ui", label: "UI" },
+      ]}
+    />
+  }
+  userMenu={
+    <UserMenu
+      displayName="Alex Morgan"
+      email="alex@example.com"
+      aria-label="Account menu"
+    >
+      <DropdownMenuItem asChild className="min-h-11">
+        <a href="/profile">Profile</a>
+      </DropdownMenuItem>
+    </UserMenu>
+  }
+/>;
+```
+
+| Prop              | Type                                         | Required |
+| ----------------- | -------------------------------------------- | -------- |
+| `productName`     | `string`                                     | yes      |
+| `homeHref`        | `string`                                     | yes      |
+| `brandLabel`      | `string`                                     | no       |
+| `navigation`      | `ReactNode`                                  | no       |
+| `userMenu`        | `ReactNode`                                  | no       |
+| `renderBrandLink` | `(props: HeaderBrandLinkProps) => ReactNode`  | no       |
+| remaining props   | Native `header` props, except `children`      | no       |
+
+The brand link defaults to a native anchor named `Jung von Matt — {productName}`.
+Set `brandLabel` to customize or translate its accessible name. The logo and
+divider are decorative. `className`, native header props, and the forwarded ref
+target the outer `header`. Omitted slots do not render empty wrappers.
+
+For Next.js links, supply `renderBrandLink={(props) => <Link {...props} />}`.
+Forward all supplied props to preserve the branding, link label, and styles.
+Because `Header` has no client boundary, a Server Component may define this
+renderer locally and pass client navigation/account components into its slots.
+Do not pass a renderer function from a Server Component into a Client Component;
+define it on the side where the header is rendered.
+
+Use it at application level for a banner landmark. Within an `article` or
+`section`, it follows native HTML header semantics instead.
+This composed API replaces the initial unstyled, children-only scaffold.
+
+### Navigation
+
+A client component for horizontal application navigation. Supply translated
+items and the current pathname from your application. Links matching the
+pathname exactly or at a nested route boundary are underlined and expose
+`aria-current="page"`; other links use a muted opacity.
+
+```tsx
+import { Navigation } from "@jungvonmatt/ui";
+
+<Navigation
+  aria-label="Main navigation"
+  pathname="/dashboard"
+  items={[
+    { href: "/dashboard", label: "Dashboard" },
+    { href: "/ui", label: "UI" },
+  ]}
+/>;
+```
+
+| Prop            | Type                                      | Required |
+| --------------- | ----------------------------------------- | -------- |
+| `items`         | `readonly NavigationItem[]`                | yes      |
+| `pathname`      | `string`                                  | yes      |
+| `aria-label`    | `string`                                  | yes      |
+| `renderLink`    | `(props: NavigationLinkProps) => ReactNode` | no       |
+| remaining props | Native `nav` props, except `children`      | no       |
+
+Each item contains a unique `href` and a `label: ReactNode`. Use route
+pathnames for `href`, without query strings or fragments. Matching is
+case-sensitive: `/dashboard/settings` matches `/dashboard`, but
+`/dashboard-other` does not. `/` only matches the home route.
+Links have a minimum 44px height and a visible keyboard focus outline.
+`className`, native props, and the forwarded ref target the `nav`.
+
+By default, links are native anchors. For Next.js, keep routing hooks and
+translations in an application Client Component and supply a link renderer:
+
+```tsx
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Navigation } from "@jungvonmatt/ui";
+
+export function AppNavigation() {
+  const pathname = usePathname();
+  const t = useTranslations();
+
+  return (
+    <Navigation
+      aria-label={t("navigation")}
+      pathname={pathname}
+      items={[
+        { href: "/dashboard", label: t("dashboard") },
+        { href: "/ui", label: t("ui") },
+      ]}
+      renderLink={(props) => <Link {...props} />}
+    />
+  );
+}
+```
+
+Forward all renderer props to the link to preserve its label, active state,
+and styling. The renderer is a function, so define it inside a Client Component
+rather than passing it across a Server Component boundary.
 
 ## Buttons
 
@@ -301,6 +439,51 @@ import { Badge } from "@jungvonmatt/ui";
 Badges are intentionally fully rounded; other surfaces retain sharp corners.
 
 ## Menus
+
+### UserMenu
+
+A responsive account menu built from the dropdown primitives. It shows initials
+from the first two words of `displayName` (a user icon when blank), with the
+display name and chevron visible from the `md` breakpoint. The menu opens
+end-aligned and shows the full name and email above your supplied items.
+
+```tsx
+import { DropdownMenuItem, DropdownMenuSeparator, UserMenu } from "@jungvonmatt/ui";
+
+<UserMenu
+  displayName="Alex Morgan"
+  email="alex@example.com"
+  aria-label="Account menu"
+>
+  <DropdownMenuItem asChild className="min-h-11">
+    <a href="/profile">Profile</a>
+  </DropdownMenuItem>
+  <DropdownMenuSeparator />
+  <DropdownMenuItem onSelect={signOut} className="min-h-11">
+    Sign out
+  </DropdownMenuItem>
+</UserMenu>;
+```
+
+| Prop            | Type                                      | Required |
+| --------------- | ----------------------------------------- | -------- |
+| `displayName`   | `string`                                  | yes      |
+| `email`         | `string`                                  | yes      |
+| `aria-label`    | `string`                                  | yes      |
+| `children`      | `ReactNode` (dropdown items and separators) | yes     |
+| remaining props | Native button props, except `type`        | no       |
+
+`className`, native button props, and the forwarded ref target the trigger.
+The trigger has a minimum 44px hit area. Menu content is constrained to the
+viewport and scrolls when height is limited; long identity text wraps.
+
+Supply translated labels and menu items from the application. Use
+`DropdownMenuItem asChild` for router links, including Next.js `Link`.
+For logout, use an item's `onSelect` to invoke the application's sign-out
+handler; do not nest a form button inside a menu item. This component has a
+client boundary but no routing, authentication, or translation dependency.
+Keep event handlers in an application Client Component, including handlers
+that invoke a Next.js server action.
 
 ### DropdownMenu
 

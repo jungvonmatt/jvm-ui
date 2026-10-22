@@ -157,7 +157,7 @@ versions, plus the pre-1.0 stability and migration policies, are documented in
 
 `Button`, `IconButton`, `Input`, `Textarea`, `Card`, `Badge`, `SelectableCard`,
 `Field`, `Select`, `ColorField`, `Checkbox`, `Toggle`, `ToggleGroup`,
-`DropdownMenu`.
+`DropdownMenu`, `UserMenu`, `Navigation`, `Header`.
 
 - [Component API and usage](src/ui/README.md)
 - [Styles, tokens, and typography](src/styles/README.md)
