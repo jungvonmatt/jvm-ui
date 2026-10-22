@@ -9,6 +9,7 @@ import {
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
+import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import process from "node:process";
@@ -21,10 +22,11 @@ const consumerDirectory = join(temporaryDirectory, "consumer");
 const useClientDirective =
   /^(?:\s|\/\/[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)*["']use client["'];?/;
 
-function run(command, arguments_, cwd) {
+function run(command, arguments_, cwd, env = process.env) {
   const result = spawnSync(command, arguments_, {
     cwd,
     stdio: "inherit",
+    env,
   });
 
   if (result.status !== 0) {
@@ -66,6 +68,8 @@ async function assertRscBoundaries() {
     "Toggle",
     "ToggleGroup",
     "DropdownMenu",
+    "Dialog",
+    "AlertDialog",
     "SelectableCard",
   ]) {
     const module = readFileSync(
@@ -126,6 +130,20 @@ function assertClientReferences() {
   );
 }
 
+async function reservePort() {
+  const server = createServer();
+  await new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  const address = server.address();
+  assert.ok(address && typeof address !== "string");
+  await new Promise((resolve, reject) => {
+    server.close((error) => error ? reject(error) : resolve());
+  });
+  return address.port;
+}
+
 try {
   run("pnpm", ["build"], rootDirectory);
   await assertRscBoundaries();
@@ -151,55 +169,35 @@ try {
   );
   writeFileSync(packageJsonPath, packageJson);
 
-  run("pnpm", ["install", "--no-frozen-lockfile"], consumerDirectory);
-  run("pnpm", ["build"], consumerDirectory);
-  assertClientReferences();
-  writeFileSync(
-    join(consumerDirectory, "verify-hydration.mjs"),
-    `import assert from "node:assert/strict";
-import { Window } from ${JSON.stringify(
-      resolve(rootDirectory, "node_modules/happy-dom/lib/index.js"),
-    )};
-import { act, createElement } from "react";
-import { renderToString } from "react-dom/server";
-import { hydrateRoot } from "react-dom/client";
-import { Toggle } from "@jungvonmatt/ui";
-
-const window = new Window();
-Object.defineProperties(globalThis, {
-  window: { configurable: true, value: window },
-  document: { configurable: true, value: window.document },
-  navigator: { configurable: true, value: window.navigator },
-  HTMLElement: { configurable: true, value: window.HTMLElement },
-  Node: { configurable: true, value: window.Node },
-  MouseEvent: { configurable: true, value: window.MouseEvent },
-  IS_REACT_ACT_ENVIRONMENT: { configurable: true, value: true },
-});
-
-let checked = false;
-const props = {
-  "aria-label": "Enable fixture control",
-  checked,
-  onCheckedChange: (value) => {
-    checked = value;
-  },
-};
-const container = document.createElement("div");
-container.innerHTML = renderToString(createElement(Toggle, props));
-document.body.append(container);
-
-await act(async () => {
-  hydrateRoot(container, createElement(Toggle, props));
-});
-const toggleButton = container.querySelector("button");
-assert.ok(toggleButton, "The packed client component must render a button");
-await act(async () => {
-  toggleButton.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-});
-assert.equal(checked, true, "The packed client component must work after hydration");
-`,
+  const consumerEnvironment = {
+    ...process.env,
+    NEXT_TELEMETRY_DISABLED: "1",
+  };
+  run(
+    "pnpm",
+    ["install", "--no-frozen-lockfile"],
+    consumerDirectory,
+    consumerEnvironment,
   );
-  run("node", ["verify-hydration.mjs"], consumerDirectory);
+  run("pnpm", ["build"], consumerDirectory, consumerEnvironment);
+  assertClientReferences();
+  const port = await reservePort();
+  run(
+    "pnpm",
+    [
+      "exec",
+      "playwright",
+      "test",
+      "--config",
+      "scripts/playwright-consumer.config.mjs",
+    ],
+    rootDirectory,
+    {
+      ...consumerEnvironment,
+      JVM_UI_CONSUMER_DIRECTORY: consumerDirectory,
+      JVM_UI_CONSUMER_PORT: String(port),
+    },
+  );
 } finally {
   rmSync(temporaryDirectory, { force: true, recursive: true });
 }

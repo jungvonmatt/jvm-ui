@@ -124,6 +124,26 @@ pnpm typecheck
 
 Add a `*.stories.tsx` next to each component to develop it in isolation.
 
+### Packed consumer checks
+
+Run the complete Next.js integration check with Node.js 22 or later:
+
+```bash
+pnpm exec playwright install chromium # install the test browser once
+pnpm test:rsc
+```
+
+This builds and packs the library, installs it into a temporary clean Next.js
+App Router application, and production-builds the app with Tailwind CSS v4.
+Chromium checks the theme, reset, bundled font loading, hydration, form
+validation and submission, and dialog usability on narrow and short viewports.
+Browser errors and failed asset requests fail the check.
+
+The test server and temporary application are cleaned up after the run. Failed
+browser checks save screenshots and traces in `test-results/consumer`; CI
+uploads that directory for diagnosis. To inspect a trace, run
+`pnpm exec playwright show-trace <path-to-trace.zip>`.
+
 ## Releases and support
 
 User-facing changes use [Changesets](https://github.com/changesets/changesets):

@@ -1,7 +1,7 @@
 # Package assessment and roadmap
 
 Working assessment of `@jungvonmatt/ui`, captured on 2026-08-19 and last
-updated on 2026-10-19.
+updated on 2026-10-22.
 
 Use this document as a living backlog. Check an item only after its acceptance
 criteria are met, and add links to the implementing pull request where useful.
@@ -162,11 +162,11 @@ Acceptance criteria:
 
 ### React Server Component boundaries
 
-The package deliberately adds `"use client"` to the complete bundle. It uses
-one import path for React 18 and Next.js App Router consumers, prioritizing an
-unambiguous integration contract for generated and hand-authored applications.
-Separate server and interactive entry points are deferred unless consuming
-products demonstrate a measurable client-bundle or hydration cost.
+The package uses one import path for React 18 and Next.js App Router consumers.
+Presentational components remain server-compatible, while interactive modules
+retain their own `"use client"` boundaries. The packed consumer fixture verifies
+these boundaries with a Next.js production build and tests the styled,
+hydrated application in Chromium.
 
 - [x] Decide which components genuinely require a client boundary.
 - [x] Evaluate preserve-modules output or separate interactive and static entry
@@ -307,6 +307,9 @@ identify required behavior across consuming products.
 - [x] Define the deprecation and migration policy for stable releases.
 - [x] Add package validation to CI, including `publint` and package type checks.
 - [x] Test the packed artifact in at least one clean consumer fixture.
+- [x] Verify the packed theme, bundled fonts, hydration, form validation and
+      submission, and responsive dialogs in a clean styled Next.js consumer
+      using browser checks in CI.
 - [x] Define supported Node.js, React, TypeScript, browser, and framework
       versions.
 - [ ] Create release notes for the first stable package release.
