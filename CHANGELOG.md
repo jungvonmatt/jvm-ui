@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.3.0
+
+### Minor Changes
+
+- bffa316: Add name and required props and a forwarded trigger ref to Select. Add name,
+  value, required, and standard ARIA attributes to Checkbox while preserving
+  existing state and labeling APIs.
+
+  Connect Checkbox to Field so labels, supporting text, and invalid state are
+  associated automatically while preserving explicit IDs and ARIA overrides.
+- bbddae3: Refresh the default surface palette with coordinated blue-gray shades and
+  stronger separation between background layers:
+
+  - Change `--color-surface-soft` from `#f1f4f3` to `#f0f4f9`.
+  - Change `--color-soft` from `#f1f4f3` to `#e4ebf4`, making it a distinct, deeper
+    shade rather than an alias for `surface-soft`.
+  - Change `--color-surface-mute` from `#e6ebea` to `#d5dfec`.
+
+  These changes affect components and utilities using the default tokens.
+  Applications can override the tokens to retain their previous surface colors.
+  Update the token documentation and Storybook palette to match.
+- b5a01ed: Add shared application-layout components exported from the package root:
+
+  - Header provides JvM branding, a product-name home link, responsive navigation
+    and account-menu slots, and an optional custom brand-link renderer. It remains
+    compatible with React Server Components.
+  - Navigation is a client component with app-supplied items and pathname,
+    nested-route active states, accessible link styling, and an optional custom
+    link renderer for client-side routers.
+  - UserMenu is a client component with a responsive initials trigger, an identity
+    section, and app-supplied dropdown items for account links and actions.
+
+  Keep routing, authentication, and translations in consuming applications.
+  Include component documentation, Storybook examples, and accessibility and
+  interaction regression tests.
+
+### Patch Changes
+
+- 3937bda: Constrain Dialog and AlertDialog content to the dynamic viewport height and
+  allow long content to scroll internally on small screens. Document responsive
+  layout and focus behavior, add long-content stories, and cover keyboard focus,
+  dismissal, and restoration with regression tests.
+
 ## 0.2.0
 
 ### Minor Changes
