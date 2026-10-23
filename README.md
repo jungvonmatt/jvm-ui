@@ -35,7 +35,7 @@ export function Example() {
 
 Continue importing every component from `@jungvonmatt/ui` in React and Next.js
 App Router applications. Presentational components, including `Badge`, `Card`,
-`Logo`, `Button`, and `IconButton`, can render directly in Server Components.
+`Logo`, `Button`, `IconButton`, and the native `Table` components, can render directly in Server Components.
 Interactive controls such as `Field`, `Input`, `Select`, `Checkbox`, and
 `Toggle` provide their own client boundaries. Pass only serializable props from
 a Server Component to those interactive controls.

@@ -32,6 +32,8 @@ Named exports:
 - Form controls: `Input`, `Textarea`, `Field`, `Select`, `SelectItem`,
   `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`, `ToggleGroup`, `ColorField`
 - Content: `Card`, `SelectableCard`, `Badge`
+- Tables: `TableContainer`, `Table`, `TableHeader`, `TableBody`, `TableFooter`,
+  `TableRow`, `TableHead`, `TableCell`, `TableCaption`
 - Contextual help: `HelpTooltip`, `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`
 - Notifications: `ToastProvider`, `Toast`, `ToastViewport`, `ToastTitle`,
   `ToastDescription`, `ToastAction`, `ToastClose`
@@ -86,6 +88,10 @@ Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 ## Accessibility
 
 - Give every `IconButton` an `aria-label`.
+- Table components are server-compatible native elements. Use `scope="col"`
+  or `scope="row"` on `TableHead` and name tables with `TableCaption` or ARIA.
+  For wide tables, use `TableContainer` with its required `aria-label`; it
+  provides a keyboard-focusable horizontal scroll region.
 - Give `Toggle` an `aria-label` when no visible label wraps it.
 - Give `Checkbox` and `Select` accessible labels when no visible label exists.
 - Name `RadioGroup` with `aria-labelledby` or `aria-label` and label each

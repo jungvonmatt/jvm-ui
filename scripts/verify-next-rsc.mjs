@@ -47,7 +47,15 @@ async function assertRscBoundaries() {
     "The package root must not be a client boundary",
   );
 
-  for (const component of ["Badge", "Button", "Card", "Header", "IconButton", "Logo"]) {
+  for (const component of [
+    "Badge",
+    "Button",
+    "Card",
+    "Header",
+    "IconButton",
+    "Logo",
+    "Table",
+  ]) {
     const module = readFileSync(
       join(rootDirectory, "dist/ui", `${component}.js`),
       "utf8",
@@ -99,6 +107,15 @@ async function assertRscBoundaries() {
     "Select",
     "RadioGroup",
     "RadioGroupItem",
+    "Table",
+    "TableContainer",
+    "TableHeader",
+    "TableBody",
+    "TableFooter",
+    "TableRow",
+    "TableHead",
+    "TableCell",
+    "TableCaption",
     "UserMenu",
   ]) {
     assert.ok(component in esmExports, `${component} must resolve from ESM`);
@@ -137,9 +154,7 @@ function assertClientReferences() {
     "The interactive fixture must be emitted as a client reference",
   );
   assert.ok(
-    clientModules.some((module) =>
-      module.endsWith("/app/header-controls.jsx"),
-    ),
+    clientModules.some((module) => module.endsWith("/app/header-controls.jsx")),
     "The header controls must be emitted as a client reference",
   );
   assert.ok(
@@ -165,7 +180,7 @@ async function reservePort() {
   const address = server.address();
   assert.ok(address && typeof address !== "string");
   await new Promise((resolve, reject) => {
-    server.close((error) => error ? reject(error) : resolve());
+    server.close((error) => (error ? reject(error) : resolve()));
   });
   return address.port;
 }

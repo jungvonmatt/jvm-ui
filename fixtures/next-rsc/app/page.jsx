@@ -1,4 +1,8 @@
-import { Badge, Button, Card, IconButton, Logo } from "@jungvonmatt/ui";
+import {
+  Badge, Button, Card, IconButton, Logo,
+  TableContainer, Table, TableCaption, TableHeader, TableBody,
+  TableRow, TableHead, TableCell,
+} from "@jungvonmatt/ui";
 import { InteractiveControls } from "./interactive-controls";
 
 export default function Page() {
@@ -15,6 +19,23 @@ export default function Page() {
           </IconButton>
         </div>
       </Card>
+      <TableContainer aria-label="Invoice details" className="max-w-xs">
+        <Table className="min-w-[40rem]">
+          <TableCaption>Recent invoices</TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead scope="col">Invoice</TableHead>
+              <TableHead scope="col" className="text-right">Amount</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableHead scope="row">INV-001</TableHead>
+              <TableCell className="text-right">250.00</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </TableContainer>
       <InteractiveControls initialChecked={false} />
     </main>
   );

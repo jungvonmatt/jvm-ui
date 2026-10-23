@@ -40,6 +40,28 @@ const test = base.extend({
   },
 });
 
+test("renders a server-compatible table with styled, keyboard-scrollable overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const table = page.getByRole("table", { name: "Recent invoices" });
+  await expect(table).toBeVisible();
+  await expect(table).toHaveCSS("font-size", "14px");
+  await expect(table).toHaveCSS("border-collapse", "collapse");
+  await expect(table.locator("thead")).toHaveCSS("background-color", "rgb(248, 248, 248)");
+  await expect(table.getByRole("columnheader", { name: "Amount" })).toHaveCSS("text-align", "right");
+  await expect(table.getByRole("rowheader", { name: "INV-001" })).toHaveAttribute("scope", "row");
+  const region = page.getByRole("region", { name: "Invoice details" });
+  expect(await region.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+  await region.focus();
+  await expect(region).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => region.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => {
+    const { document } = globalThis;
+    return document.documentElement.scrollWidth <= document.documentElement.clientWidth;
+  })).toBe(true);
+});
+
 test("loads the packed theme, reset, typography, and bundled fonts", async ({ page }) => {
   const fontResponses = [];
   page.on("response", (response) => {
