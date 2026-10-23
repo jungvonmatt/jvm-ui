@@ -16,6 +16,12 @@ function expectToastAnimations(css: string) {
   expect(css).toMatch(/\.toast\[data-state\],\s*\.toast\[data-swipe\]\s*\{\s*animation: none;\s*transition: none;/);
 }
 
+function expectSurfaceColors(css: string) {
+  expect(css).toContain("--color-surface-soft: #f8f8f8;");
+  expect(css).toContain("--color-surface-mute: #e8e8e8;");
+  expect(css).toContain("--color-soft: #f0f0f0;");
+}
+
 describe("theme consumer fixture", () => {
   it("includes the documented global reset and Carloschi font faces", () => {
     const outputDirectory = mkdtempSync(join(tmpdir(), "jvm-ui-theme-"));
@@ -29,6 +35,7 @@ describe("theme consumer fixture", () => {
       );
 
       const css = readFileSync(outputPath, "utf8");
+      expectSurfaceColors(css);
       expect(css).toMatch(/box-sizing: border-box;/);
       expect(css).toMatch(/margin: 0;/);
       expect(css).toMatch(/padding: 0;/);
@@ -87,6 +94,7 @@ describe("theme consumer fixture", () => {
       );
 
       const css = readFileSync(outputPath, "utf8");
+      expectSurfaceColors(css);
       expect(css).toContain(".gap-2");
       expect(css).toContain("--radix-toast-swipe-move-x");
       expect(css).toContain("--radix-toast-swipe-move-y");

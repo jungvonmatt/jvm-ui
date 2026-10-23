@@ -58,9 +58,9 @@ style contract when integrating it into an existing application.
 | `--color-accent`        | `#00eb73` |
 | `--color-accent-strong` | `#00cf65` |
 | `--color-canvas`        | `#ffffff` |
-| `--color-surface-soft`  | `#f0f4f9` |
-| `--color-surface-mute`  | `#d5dfec` |
-| `--color-soft`          | `#e4ebf4` |
+| `--color-surface-soft`  | `#f8f8f8` |
+| `--color-surface-mute`  | `#e8e8e8` |
+| `--color-soft`          | `#f0f0f0` |
 
 Semantic `error`, `warning`, `success`, and `info` states are available as
 paired `--color-*-foreground` and `--color-*-surface` tokens. Shared

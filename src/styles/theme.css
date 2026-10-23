@@ -61,9 +61,9 @@
   --color-accent: #00eb73;
   --color-accent-strong: #00cf65;
   --color-canvas: #ffffff;
-  --color-surface-soft: #f0f4f9;
-  --color-surface-mute: #d5dfec;
-  --color-soft: #e4ebf4;
+  --color-surface-soft: #f8f8f8;
+  --color-surface-mute: #e8e8e8;
+  --color-soft: #f0f0f0;
   --color-hairline: rgba(10, 52, 45, 0.08);
   --color-hairline-dark: rgba(10, 52, 45, 0.4);
   --color-error-foreground: #991b1b;
