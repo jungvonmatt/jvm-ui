@@ -58,9 +58,9 @@ style contract when integrating it into an existing application.
 | `--color-accent`        | `#00eb73` |
 | `--color-accent-strong` | `#00cf65` |
 | `--color-canvas`        | `#ffffff` |
-| `--color-surface-soft`  | `#f0f4f9` |
-| `--color-surface-mute`  | `#d5dfec` |
-| `--color-soft`          | `#e4ebf4` |
+| `--color-surface-soft`  | `#f8f8f8` |
+| `--color-surface-mute`  | `#e8e8e8` |
+| `--color-soft`          | `#f0f0f0` |
 
 Semantic `error`, `warning`, `success`, and `info` states are available as
 paired `--color-*-foreground` and `--color-*-surface` tokens. Shared
@@ -151,7 +151,7 @@ uploads that directory for diagnosis. To inspect a trace, run
 ## Releases and support
 
 User-facing changes use [Changesets](https://github.com/changesets/changesets):
-run `pnpm changeset` with the change, then `pnpm version` when preparing a
+run `pnpm changeset` with the change, then `pnpm run version` when preparing a
 release. Supported Node.js, React, TypeScript, Tailwind, browser, and framework
 versions, plus the pre-1.0 stability and migration policies, are documented in
 [docs/release-policy.md](docs/release-policy.md).
@@ -160,7 +160,8 @@ versions, plus the pre-1.0 stability and migration policies, are documented in
 
 `Button`, `IconButton`, `Input`, `Textarea`, `Card`, `Badge`, `SelectableCard`,
 `Field`, `Select`, `ColorField`, `Checkbox`, `Toggle`, `ToggleGroup`,
-`DropdownMenu`, `UserMenu`, `Navigation`, `Header`.
+`DropdownMenu`, `UserMenu`, `Navigation`, `Header`, `ToastProvider`, `Toast`,
+`ToastViewport`, `ToastTitle`, `ToastDescription`, `ToastAction`, `ToastClose`.
 
 - [Component API and usage](src/ui/README.md)
 - [Styles, tokens, and typography](src/styles/README.md)

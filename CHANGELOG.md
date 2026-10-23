@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.4.0
+
+### Minor Changes
+
+- bdeea62: Add Radix-based TooltipProvider, Tooltip, TooltipTrigger, and TooltipContent
+  primitives with accessible hover and keyboard behaviour. Add a Field
+  labelAccessory slot for help buttons beside labels, and a complete settings-form
+  example in Storybook. Export HelpTooltip as the shared info-button and tooltip
+  composition for consistent field help across consumer applications.
+- 7e8c7d2: Add composable Radix Toast primitives with on-brand styling, a responsive
+  notification viewport, accessible announcements, actions, and dismissal.
+  Include slide-in, fade-out, and swipe animations that respect reduced-motion
+  preferences.
+- e17966f: Add a server-compatible Container with centered, padded content, a fullWidth
+  option, className overrides, and a polymorphic as prop with typed native props
+  and refs.
+
+### Patch Changes
+
+- e1b3ee3: Use neutral surface colors: set `--color-surface-soft` to `#f8f8f8` and
+  `--color-surface-mute` to `#e8e8e8` for matching hover and muted surfaces.
+  Set `--color-soft` to `#f0f0f0` to remove its blue tint as well.
+- 003f6fa: Keep ToggleGroup font weight consistent across selected and unselected states
+  to prevent dimension changes when switching selections.
+
 ## 0.3.0
 
 ### Minor Changes

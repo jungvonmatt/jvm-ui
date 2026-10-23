@@ -75,19 +75,19 @@ const palette = [
     name: "Surface soft",
     token: "--color-surface-soft",
     utility: "bg-surface-soft",
-    value: "#f0f4f9",
+    value: "#f8f8f8",
   },
   {
     name: "Surface mute",
     token: "--color-surface-mute",
     utility: "bg-surface-mute",
-    value: "#d5dfec",
+    value: "#e8e8e8",
   },
   {
     name: "Soft",
     token: "--color-soft",
     utility: "bg-soft",
-    value: "#e4ebf4",
+    value: "#f0f0f0",
   },
 ] as const;
 

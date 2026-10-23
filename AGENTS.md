@@ -27,11 +27,14 @@ Import `@jungvonmatt/ui/theme.css` once from the application root stylesheet:
 
 Named exports:
 
-- Application layout: `Header`, `Navigation`
+- Application layout: `Container`, `Header`, `Navigation`
 - Commands: `Button`, `IconButton`
 - Form controls: `Input`, `Textarea`, `Field`, `Select`, `SelectItem`,
   `Checkbox`, `Toggle`, `ToggleGroup`, `ColorField`
 - Content: `Card`, `SelectableCard`, `Badge`
+- Contextual help: `HelpTooltip`, `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`
+- Notifications: `ToastProvider`, `Toast`, `ToastViewport`, `ToastTitle`,
+  `ToastDescription`, `ToastAction`, `ToastClose`
 - Menus: `UserMenu`, `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
   `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
   `DropdownMenuSeparator`
@@ -47,6 +50,10 @@ text commands and `IconButton` only for familiar icon-only commands. Use
 `ToggleGroup` for one-of-many segmented choices.
 
 ## Application layout
+
+Use `Container` for centered page content with `max-w-6xl mx-auto px-6 py-12`.
+Set `fullWidth` to remove the maximum width, use `as` for a different tag such
+as `main` or `section`, and use `className` to extend or override utilities.
 
 Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 
@@ -72,6 +79,9 @@ Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 - `SelectableCard` requires `selected`; update it from the consumer.
 - `ColorField` requires `id`, `label`, `value`, and `onChange`.
 - `Checkbox` and `Select` support controlled and uncontrolled modes.
+- Compose notifications within `ToastProvider` and render one `ToastViewport`.
+  `Toast` supports controlled `open` / `onOpenChange` or `defaultOpen`; no
+  imperative toast API is provided.
 
 ## Accessibility
 
@@ -80,11 +90,19 @@ Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 - Give `Checkbox` and `Select` accessible labels when no visible label exists.
 - Wrap `Input`, `Textarea`, `Select`, or a single `Checkbox` in `Field` to
   connect its label, hint, error, and invalid state automatically.
+- Use `Field.labelAccessory` for a tooltip help button beside a label. Wrap
+  the form in one `TooltipProvider` and use `HelpTooltip` with a complete
+  accessible `label` (such as `"About visibility"`) and non-interactive children.
+  Use the lower-level tooltip primitives only for custom triggers. Keep essential
+  instructions in `Field.hint`; tooltips must not be the only source of them.
 - When setting `Field.htmlFor` explicitly, give the child control the same `id`.
 - Use standard `aria-*` props on `Select`; use `aria-label` when no `Field` or
   other visible label names it.
 - Mark decorative icons with `aria-hidden`.
 - Preserve Radix focus management and keyboard behavior in compound controls.
+- Give `ToastAction` a meaningful `altText` describing an alternative way to
+  perform the action. Label icon-only `ToastClose` controls. Use `AlertDialog`
+  rather than a toast when a response is required.
 
 ## Styling
 

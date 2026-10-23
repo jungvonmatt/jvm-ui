@@ -8,6 +8,7 @@ import { Badge } from "./Badge";
 import { Button } from "./Button";
 import { Card } from "./Card";
 import { Checkbox } from "./Checkbox";
+import { Container } from "../index";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +21,59 @@ import { SelectableCard } from "./SelectableCard";
 import { Textarea } from "./Textarea";
 import { Toggle } from "./Toggle";
 import { ToggleGroup } from "./ToggleGroup";
+
+describe("Container", () => {
+  it("defaults to a div with centered, constrained, padded content", () => {
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <Container ref={ref} data-testid="container">
+        Content
+      </Container>,
+    );
+
+    const container = screen.getByTestId("container");
+    expect(container.tagName).toBe("DIV");
+    expect(container).toHaveClass("max-w-6xl", "mx-auto", "px-6", "py-12");
+    expect(container).toHaveTextContent("Content");
+    expect(ref.current).toBe(container);
+  });
+
+  it("removes only the max width when fullWidth is enabled", () => {
+    render(<Container fullWidth data-testid="container" />);
+
+    const container = screen.getByTestId("container");
+    expect(container).not.toHaveClass("max-w-6xl");
+    expect(container).toHaveClass("mx-auto", "px-6", "py-12");
+    expect(container).not.toHaveAttribute("fullWidth");
+  });
+
+  it("supports custom tags, native props, refs, and class overrides", () => {
+    const ref = createRef<HTMLAnchorElement>();
+    render(
+      <Container
+        as="a"
+        ref={ref}
+        href="/projects"
+        className="px-4 custom-container"
+      >
+        Projects
+      </Container>,
+    );
+
+    const container = screen.getByRole("link", { name: "Projects" });
+    expect(container).toHaveAttribute("href", "/projects");
+    expect(container).not.toHaveAttribute("as");
+    expect(container).toHaveClass(
+      "max-w-6xl",
+      "mx-auto",
+      "px-4",
+      "py-12",
+      "custom-container",
+    );
+    expect(container).not.toHaveClass("px-6");
+    expect(ref.current).toBe(container);
+  });
+});
 
 describe("Button and IconButton", () => {
   it("uses button semantics, forwards disabled state, and applies variants", () => {
@@ -172,7 +226,7 @@ describe("ToggleGroup", () => {
     );
 
     expect(screen.getByRole("radiogroup", { name: "View" })).toHaveClass(
-      "h-[2.375rem]",
+      "h-9.5",
     );
     expect(screen.getByRole("radio", { name: "Text" })).toHaveClass(
       "h-full",

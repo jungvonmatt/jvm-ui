@@ -4,7 +4,7 @@ const entries = [
   "src/index.ts",
   "src/lib/utils.ts",
   "src/ui/index.ts",
-  "src/ui/{AlertDialog,Badge,Button,Card,Checkbox,ColorField,Dialog,DropdownMenu,Field,Header,IconButton,Input,Logo,Navigation,SelectableCard,Select,Textarea,Toggle,ToggleGroup,UserMenu}.tsx",
+  "src/ui/{AlertDialog,Badge,Button,Card,Checkbox,ColorField,Container,Dialog,DropdownMenu,Field,Header,HelpTooltip,IconButton,Input,Logo,Navigation,SelectableCard,Select,Textarea,Toast,Toggle,ToggleGroup,Tooltip,UserMenu}.tsx",
 ];
 
 export default defineConfig([

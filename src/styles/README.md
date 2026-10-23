@@ -36,11 +36,11 @@ utilities from the `@theme` block.
 | `--color-accent`        | `#00eb73`                | `bg-accent`, `text-accent`       | Primary actions and active controls       |
 | `--color-accent-strong` | `#00cf65`                | `bg-accent-strong`               | Hover states                              |
 | `--color-canvas`        | `#ffffff`                | `bg-canvas`, `text-canvas`       | Page and inset surfaces                   |
-| `--color-surface-soft`  | `#f0f4f9`                | `bg-surface-soft`                | Inputs, cards, and secondary controls     |
-| `--color-surface-mute`  | `#d5dfec`                | `bg-surface-mute`                | Hover and muted surfaces                  |
+| `--color-surface-soft`  | `#f8f8f8`                | `bg-surface-soft`                | Inputs, cards, and secondary controls     |
+| `--color-surface-mute`  | `#e8e8e8`                | `bg-surface-mute`                | Hover and muted surfaces                  |
 | `--color-hairline`      | `rgba(10, 52, 45, 0.08)` | `border-hairline`, `bg-hairline` | Subtle separators and edges               |
 | `--color-hairline-dark` | `rgba(10, 52, 45, 0.4)`  | `border-hairline-dark`           | Higher-contrast structural edges          |
-| `--color-soft`          | `#e4ebf4`                | `bg-soft`                        | Deeper soft backgrounds                   |
+| `--color-soft`          | `#f0f0f0`                | `bg-soft`                        | Deeper soft backgrounds                   |
 
 Status tokens use foreground and surface pairs. The default foreground colors
 meet WCAG AA contrast for normal text on their paired surface and on canvas.

@@ -2,7 +2,7 @@
 
 `@jungvonmatt/ui` uses Changesets to record user-facing changes and generate
 release notes. Run `pnpm changeset` in a pull request that changes published
-behavior, then run `pnpm version` when preparing a release.
+behavior, then run `pnpm run version` when preparing a release.
 
 ## Versioning before 1.0
 

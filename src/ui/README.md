@@ -14,12 +14,35 @@ HTML props are forwarded unless noted otherwise.
 ## React Server Components
 
 Import every component from `@jungvonmatt/ui`, including in Next.js App Router
-applications; no component subpath imports are required. `Badge`, `Card`,
+applications; no component subpath imports are required. `Badge`, `Card`, `Container`,
 `Logo`, `Button`, `IconButton`, and `Header` are server-compatible. Interactive controls
 have their own client boundaries, so pass only serializable props to them from
 Server Components.
 
 ## Application layout
+
+### Container
+
+A server-compatible content wrapper. Defaults to a `div` with
+`max-w-6xl mx-auto px-6 py-12`. `fullWidth` removes only the maximum width,
+keeping the padding and automatic margins.
+
+```tsx
+import { Container } from "@jungvonmatt/ui";
+
+<Container as="main" className="py-8">Page content</Container>
+<Container as="section" fullWidth>Full-width content</Container>
+```
+
+| Prop            | Type                              | Default |
+| --------------- | --------------------------------- | ------- |
+| `as`            | `ElementType`                     | `"div"` |
+| `fullWidth`     | `boolean`                         | `false` |
+| `className`     | `string`                          | -       |
+| remaining props | Native props for the selected tag | -       |
+
+Additional classes are merged with the defaults; conflicting utilities override
+them. Native props and the forwarded ref target the selected element.
 
 ### Header
 
@@ -70,8 +93,8 @@ import {
 | `brandLabel`      | `string`                                     | no       |
 | `navigation`      | `ReactNode`                                  | no       |
 | `userMenu`        | `ReactNode`                                  | no       |
-| `renderBrandLink` | `(props: HeaderBrandLinkProps) => ReactNode`  | no       |
-| remaining props   | Native `header` props, except `children`      | no       |
+| `renderBrandLink` | `(props: HeaderBrandLinkProps) => ReactNode` | no       |
+| remaining props   | Native `header` props, except `children`     | no       |
 
 The brand link defaults to a native anchor named `Jung von Matt — {productName}`.
 Set `brandLabel` to customize or translate its accessible name. The logo and
@@ -109,13 +132,13 @@ import { Navigation } from "@jungvonmatt/ui";
 />;
 ```
 
-| Prop            | Type                                      | Required |
-| --------------- | ----------------------------------------- | -------- |
-| `items`         | `readonly NavigationItem[]`                | yes      |
-| `pathname`      | `string`                                  | yes      |
-| `aria-label`    | `string`                                  | yes      |
+| Prop            | Type                                        | Required |
+| --------------- | ------------------------------------------- | -------- |
+| `items`         | `readonly NavigationItem[]`                 | yes      |
+| `pathname`      | `string`                                    | yes      |
+| `aria-label`    | `string`                                    | yes      |
 | `renderLink`    | `(props: NavigationLinkProps) => ReactNode` | no       |
-| remaining props | Native `nav` props, except `children`      | no       |
+| remaining props | Native `nav` props, except `children`       | no       |
 
 Each item contains a unique `href` and a `label: ReactNode`. Use route
 pathnames for `href`, without query strings or fragments. Matching is
@@ -227,18 +250,125 @@ import { Field, Input } from "@jungvonmatt/ui";
 </Field>;
 ```
 
-| Prop       | Type        | Required |
-| ---------- | ----------- | -------- |
-| `label`    | `string`    | yes      |
-| `htmlFor`  | `string`    | no       |
-| `children` | `ReactNode` | yes      |
-| `hint`     | `string`    | no       |
-| `error`    | `string`    | no       |
+| Prop             | Type        | Required |
+| ---------------- | ----------- | -------- |
+| `label`          | `string`    | yes      |
+| `labelAccessory` | `ReactNode` | no       |
+| `htmlFor`        | `string`    | no       |
+| `children`       | `ReactNode` | yes      |
+| `hint`           | `string`    | no       |
+| `error`          | `string`    | no       |
 
 `Field` generates its associations by default. Set `htmlFor` when a control
 needs a specific ID, and pass the same value as the control's `id`. Explicit
 `aria-describedby` values on a control are appended to Field's supporting-text
 IDs, while an explicit `aria-invalid` value takes precedence.
+
+Use `labelAccessory` for a tooltip help button beside the label. The accessory
+is outside the `label`, so it does not become part of the control's accessible
+name or interfere with clicking the label to focus the control.
+
+### HelpTooltip
+
+A reusable help button with a consistent info icon, compact trigger sizing,
+and tooltip content. Use it in `Field.labelAccessory` rather than defining a
+local help component. Wrap the form in one shared `TooltipProvider`.
+
+`label` is the button's complete accessible name, such as `"About visibility"`;
+the package does not add an English prefix. `children` is the non-interactive
+tooltip content. `className` and the forwarded ref target the button.
+`contentProps` forwards tooltip content options such as `side`, `align`, and
+`className`. Other button props, including `disabled`, are forwarded; its type
+is always `"button"` so it cannot accidentally submit a form.
+
+```tsx
+import { Field, Input, HelpTooltip, TooltipProvider } from "@jungvonmatt/ui";
+
+<TooltipProvider delayDuration={200}>
+  <Field
+    label="Project name"
+    labelAccessory={
+      <HelpTooltip label="About project names">
+        Use the name your team recognises.
+      </HelpTooltip>
+    }
+  >
+    <Input name="projectName" />
+  </Field>
+</TooltipProvider>;
+```
+
+Edit `HelpTooltip` in the library to change the default help-button appearance
+consistently across consumers. The lower-level tooltip primitives below remain
+available for custom triggers.
+
+### Tooltip
+
+Radix-based contextual help. Wrap a form or application in one `TooltipProvider`
+to share hover delays, then compose `Tooltip`, `TooltipTrigger`, and
+`TooltipContent`. The content supports rich, non-interactive React children,
+renders in a portal, and includes an arrow. It uses ink/canvas tokens, sharp
+corners, a 6px side offset, and viewport-constrained dimensions.
+
+```tsx
+import { Info } from "lucide-react";
+import {
+  Field,
+  IconButton,
+  Select,
+  SelectItem,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@jungvonmatt/ui";
+
+<TooltipProvider delayDuration={200}>
+  <Field
+    label="Visibility"
+    hint="Controls who can view this project."
+    labelAccessory={
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <IconButton aria-label="About visibility" className="size-7">
+            <Info aria-hidden className="size-3.5" />
+          </IconButton>
+        </TooltipTrigger>
+        <TooltipContent>
+          Private projects are visible only to you. Restricted projects are
+          visible to assigned team members.
+        </TooltipContent>
+      </Tooltip>
+    }
+  >
+    <Select name="visibility" defaultValue="restricted">
+      <SelectItem value="private">Private</SelectItem>
+      <SelectItem value="restricted">Restricted</SelectItem>
+      <SelectItem value="public">Public</SelectItem>
+    </Select>
+  </Field>
+</TooltipProvider>;
+```
+
+| Component         | Props                                                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| `TooltipProvider` | Radix provider props, including `delayDuration`, `skipDelayDuration`, and `disableHoverableContent` |
+| `Tooltip`         | Radix root props, including `open`, `defaultOpen`, and `onOpenChange`                               |
+| `TooltipTrigger`  | Radix trigger props, including `asChild` and native button props                                    |
+| `TooltipContent`  | Radix content props, including `side`, `align`, `sideOffset`, `className`, and forwarded ref        |
+
+Tooltips appear on hover or keyboard focus and dismiss with Escape. Use a
+focusable, accessibly named trigger; `IconButton` defaults to `type="button"`
+so help does not submit a form. With `asChild`, custom triggers must forward
+their props and ref. Keep the default hoverable-content behavior so users can
+move the pointer onto the tooltip. Keep links, buttons, and other interactive
+content out of tooltips. Put essential instructions in `Field.hint` instead of
+relying on hover-only help, particularly on touch devices.
+
+In Storybook, **Form / Example** demonstrates a complete
+responsive form with text inputs, selects, rich tooltips, a textarea, a toggle,
+a checkbox, native required-field validation, and a local submit confirmation.
+The application remains responsible for persistence and server-side validation.
 
 ### Select and SelectItem
 
@@ -448,7 +578,11 @@ display name and chevron visible from the `md` breakpoint. The menu opens
 end-aligned and shows the full name and email above your supplied items.
 
 ```tsx
-import { DropdownMenuItem, DropdownMenuSeparator, UserMenu } from "@jungvonmatt/ui";
+import {
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  UserMenu,
+} from "@jungvonmatt/ui";
 
 <UserMenu
   displayName="Alex Morgan"
@@ -465,13 +599,13 @@ import { DropdownMenuItem, DropdownMenuSeparator, UserMenu } from "@jungvonmatt/
 </UserMenu>;
 ```
 
-| Prop            | Type                                      | Required |
-| --------------- | ----------------------------------------- | -------- |
-| `displayName`   | `string`                                  | yes      |
-| `email`         | `string`                                  | yes      |
-| `aria-label`    | `string`                                  | yes      |
-| `children`      | `ReactNode` (dropdown items and separators) | yes     |
-| remaining props | Native button props, except `type`        | no       |
+| Prop            | Type                                        | Required |
+| --------------- | ------------------------------------------- | -------- |
+| `displayName`   | `string`                                    | yes      |
+| `email`         | `string`                                    | yes      |
+| `aria-label`    | `string`                                    | yes      |
+| `children`      | `ReactNode` (dropdown items and separators) | yes      |
+| remaining props | Native button props, except `type`          | no       |
 
 `className`, native button props, and the forwarded ref target the trigger.
 The trigger has a minimum 44px hit area. Menu content is constrained to the
@@ -617,6 +751,87 @@ confirmation. Clicking outside does not dismiss it; Escape cancels it without
 invoking the action. Closing through cancellation, confirmation, or Escape
 restores focus to the trigger. Its `LongContent` Storybook example demonstrates
 scrolling to a wrapping action row on small screens.
+
+## Notifications
+
+### Toast
+
+Composable Radix notifications with sharp corners, a canvas surface, a hairline
+border, and no decorative shadow. Render one viewport within a shared provider.
+Notification state belongs to your application; there is no imperative `toast()`
+API or managed queue.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import {
+  Button, Toast, ToastAction, ToastClose, ToastDescription,
+  ToastProvider, ToastTitle, ToastViewport,
+} from "@jungvonmatt/ui";
+
+export function ArchiveProject() {
+  const [open, setOpen] = useState(false);
+  const [archived, setArchived] = useState(false);
+
+  return (
+    <ToastProvider>
+      <Button onClick={() => { setArchived(true); setOpen(true); }}>
+        Archive project
+      </Button>
+      <p>{archived ? "Archived" : "Active"}</p>
+      <Toast open={open} onOpenChange={setOpen}>
+        <ToastTitle>Project archived</ToastTitle>
+        <ToastDescription>The project is hidden from active projects.</ToastDescription>
+        <div className="flex flex-wrap gap-2">
+          <ToastAction
+            altText="Restore the project from the archived projects page"
+            onClick={() => setArchived(false)}
+          >
+            Undo
+          </ToastAction>
+          <ToastClose>Dismiss</ToastClose>
+        </div>
+      </Toast>
+      <ToastViewport />
+    </ToastProvider>
+  );
+}
+```
+
+Exports: `ToastProvider`, `Toast`, `ToastViewport`, `ToastTitle`,
+`ToastDescription`, `ToastAction`, `ToastClose`, and `ToastProps`. All Radix
+props are preserved. Styled primitives forward refs, native props, and
+`className`; actions and close controls support `asChild` for composition with
+`Button` or an accessibly labelled `IconButton`.
+
+| Primitive | Key props and defaults |
+| --- | --- |
+| `ToastProvider` | `duration={5000}`, `swipeDirection="right"`, `swipeThreshold={50}`, `label="Notification"` |
+| `Toast` | Controlled `open` / `onOpenChange` or `defaultOpen`; per-toast `duration`; `type="foreground"` |
+| `ToastViewport` | `hotkey={["F8"]}`, `label="Notifications ({hotkey})"`; bottom-right, full width up to `max-w-sm` |
+| `ToastAction` | Required `altText` describing an alternative way to perform the action; clicking closes the toast |
+| `ToastClose` | Supply visible dismiss text or an accessible label for an icon-only control |
+
+The viewport stacks notifications, scrolls on short screens, and keeps 1rem
+padding on narrow screens. Override its placement or size with `className`.
+Each toast needs a concise title; descriptions and actions are optional.
+Radix announces foreground notifications assertively; use `type="background"`
+for polite, non-urgent updates. Localize provider and viewport labels in your
+application. Avoid duplicate providers for the same notification stack.
+
+Opening does not steal focus. F8 focuses notifications, Escape dismisses the
+focused toast, and pointer swipes dismiss in the provider's configured direction.
+Auto-dismiss pauses while the pointer or keyboard focus is within the viewport,
+or while the window is blurred. Set `duration={Infinity}` for persistent
+notifications with a reachable dismiss control. Keep actions non-essential and
+provide an alternative route described by `altText`; use `AlertDialog` when
+the user must respond. Manage state and event handlers in a Client Component.
+
+Toasts slide in from the provider's swipe direction and fade out on dismissal.
+Completed swipes animate out from the current drag position; cancelled swipes
+return smoothly to rest. Entrance and exit animations and the return transition
+are disabled when `prefers-reduced-motion: reduce` is enabled.
 
 ## Conventions
 
