@@ -21,14 +21,22 @@ export const Overview: Story = {
           <span className="overview-kicker">DESIGN SYSTEM</span>
           <h1>@jungvonmatt/ui</h1>
           <p>
-            Concrete implementations of colors, typography, and primitives. New
-            UI work should import from <code>@jungvonmatt/ui</code>. If a
-            pattern already exists here, add it here first, then use it.
+            Concrete implementations of colors, typography, primitives, and
+            components, designed to align with the Jung von Matt corporate
+            identity, for use within internal tooling.
           </p>
-          <div className="package-import">
-            <span>Import once at the application root</span>
-            <code>@import &quot;@jungvonmatt/ui/theme.css&quot;;</code>
-          </div>
+          <p>
+            Distributed via{" "}
+            <a
+              style={{ textDecoration: "underline" }}
+              href="https://www.npmjs.com/package/@jungvonmatt/ui"
+              target="_blank"
+            >
+              🔗 NPM
+            </a>
+            , the package contains a core set of primitives and components to
+            ensure UI consistency across custom internal apps.
+          </p>
         </header>
 
         <Section
@@ -39,14 +47,16 @@ export const Overview: Story = {
             <code>pnpm add @jungvonmatt/ui</code>
           </pre>
           <p>
-            Import the theme once from your root stylesheet, as shown above.
-            It includes design tokens, component styles, the Carloschi fonts,
-            and Tailwind Preflight. Preflight is a global reset, so review its
+            Import the theme once from your root stylesheet, as shown above. It
+            includes design tokens, component styles, the Carloschi fonts, and
+            Tailwind Preflight. Preflight is a global reset, so review its
             effect on existing application styles.
           </p>
-          <p>
-            Import components from the single public package entry point:
-          </p>
+          <div className="package-import">
+            <span>Import once at the application root</span>
+            <code>@import &quot;@jungvonmatt/ui/theme.css&quot;;</code>
+          </div>
+          <p>Import components from the single public package entry point:</p>
           <pre className="package-import">
             <code>{`import { Button, Field, Input } from "@jungvonmatt/ui";
 
@@ -62,8 +72,9 @@ export function ProfileForm() {
 }`}</code>
           </pre>
           <p>
-            Your application owns validation, submission, routing, authentication,
-            and translated labels. The library provides the UI building blocks.
+            Your application owns validation, submission, routing,
+            authentication, and translated labels. The library provides the UI
+            building blocks.
           </p>
         </Section>
 
@@ -75,8 +86,8 @@ export function ProfileForm() {
             <li>
               <a href="./?path=/story/foundations-colors--colors" target="_top">
                 Foundations / Colors
-              </a>
-              {" "}covers the brand palette and semantic status pairs.
+              </a>{" "}
+              covers the brand palette and semantic status pairs.
             </li>
             <li>
               <a
@@ -84,15 +95,18 @@ export function ProfileForm() {
                 target="_top"
               >
                 Foundations / Typography
-              </a>
-              {" "}shows the semantic type scale and font usage.
+              </a>{" "}
+              shows the semantic type scale and font usage.
             </li>
             <li>
-              <a href="./?path=/story/primitives-overview--overview" target="_top">
+              <a
+                href="./?path=/story/primitives-overview--overview"
+                target="_top"
+              >
                 Primitives / Overview
-              </a>
-              {" "}brings the component examples together. Open individual
-              component stories for focused variants and interaction states.
+              </a>{" "}
+              brings the component examples together. Open individual component
+              stories for focused variants and interaction states.
             </li>
           </ul>
         </Section>
@@ -100,13 +114,14 @@ export function ProfileForm() {
         <Section title="Choose and compose components">
           <ul>
             <li>
-              Use <code>Button</code> for text actions and <code>IconButton</code>
-              {" "}for familiar icon-only actions. Keep one primary action per view.
+              Use <code>Button</code> for text actions and{" "}
+              <code>IconButton</code> for familiar icon-only actions. Keep one
+              primary action per view.
             </li>
             <li>
-              Use <code>SelectableCard</code> for option cards, <code>Toggle</code>
-              {" "}for boolean settings, and <code>ToggleGroup</code> for one-of-many
-              segmented choices.
+              Use <code>SelectableCard</code> for option cards,{" "}
+              <code>Toggle</code> for boolean settings, and{" "}
+              <code>ToggleGroup</code> for one-of-many segmented choices.
             </li>
             <li>
               Prefer component props and variants over local style overrides.
@@ -115,9 +130,9 @@ export function ProfileForm() {
             </li>
             <li>
               <code>Toggle</code> and <code>ToggleGroup</code> are controlled:
-              provide their value and change handler. Update
-              {" "}<code>SelectableCard.selected</code> from your application state.
-              {" "}<code>Checkbox</code> and <code>Select</code> support both
+              provide their value and change handler. Update{" "}
+              <code>SelectableCard.selected</code> from your application state.{" "}
+              <code>Checkbox</code> and <code>Select</code> support both
               controlled and uncontrolled usage.
             </li>
           </ul>
@@ -129,10 +144,11 @@ export function ProfileForm() {
         >
           <ul>
             <li>
-              Wrap <code>Input</code>, <code>Textarea</code>, or <code>Select</code>
-              {" "}in <code>Field</code> to connect labels, hints, errors, and invalid
-              state. If you set <code>Field.htmlFor</code>, give the control the
-              same <code>id</code>.
+              Wrap <code>Input</code>, <code>Textarea</code>, or{" "}
+              <code>Select</code> in <code>Field</code> to connect labels,
+              hints, errors, and invalid state. If you set{" "}
+              <code>Field.htmlFor</code>, give the control the same{" "}
+              <code>id</code>.
             </li>
             <li>
               Give every <code>IconButton</code> an <code>aria-label</code>.
@@ -141,8 +157,8 @@ export function ProfileForm() {
             </li>
             <li>
               Preserve keyboard navigation, visible focus indicators, and Radix
-              focus management in menus and dialogs. Test the complete flow
-              with a keyboard, not just a pointer.
+              focus management in menus and dialogs. Test the complete flow with
+              a keyboard, not just a pointer.
             </li>
             <li>
               Keep essential instructions in visible hints rather than only in
@@ -155,9 +171,9 @@ export function ProfileForm() {
         <Section title="Customize with tokens">
           <p>
             Use CSS custom properties in authored styles, or matching Tailwind
-            utilities such as <code>bg-surface-soft</code> and <code>text-ink</code>.
-            Override tokens after the theme import rather than targeting
-            component internals.
+            utilities such as <code>bg-surface-soft</code> and{" "}
+            <code>text-ink</code>. Override tokens after the theme import rather
+            than targeting component internals.
           </p>
           <pre className="package-import">
             <code>{`@import "@jungvonmatt/ui/theme.css";
@@ -167,20 +183,21 @@ export function ProfileForm() {
 }`}</code>
           </pre>
           <p>
-            Use <code>text-display</code>, <code>text-headline</code>,
-            {" "}<code>text-title</code>, <code>text-body</code>, and
-            {" "}<code>text-small</code> for semantic typography. Carloschi is bundled;
-            no separate font installation is required.
+            Use <code>text-display</code>, <code>text-headline</code>,{" "}
+            <code>text-title</code>, <code>text-body</code>, and{" "}
+            <code>text-small</code> for semantic typography. Carloschi is
+            bundled; no separate font installation is required.
           </p>
         </Section>
 
         <Section title="React and Next.js">
           <p>
-            Use the same <code>@jungvonmatt/ui</code> import in React and Next.js
-            App Router applications. There is no separate server-only entry point.
-            Presentational components such as <code>Badge</code>, <code>Card</code>,
-            {" "}<code>Button</code>, and <code>Header</code> are server-compatible.
-            Interactive controls provide their own client boundaries.
+            Use the same <code>@jungvonmatt/ui</code> import in React and
+            Next.js App Router applications. There is no separate server-only
+            entry point. Presentational components such as <code>Badge</code>,{" "}
+            <code>Card</code>, <code>Button</code>, and <code>Header</code> are
+            server-compatible. Interactive controls provide their own client
+            boundaries.
           </p>
           <p>
             Pass serializable props from Server Components to Client Components.
@@ -193,20 +210,21 @@ export function ProfileForm() {
         <Section title="Reference and contribution">
           <ul>
             <li>
-              Component APIs and examples: <code>@jungvonmatt/ui/components.md</code>.
+              Component APIs and examples:{" "}
+              <code>@jungvonmatt/ui/components.md</code>.
             </li>
             <li>
-              Tokens, typography, fonts, and customization:
-              {" "}<code>@jungvonmatt/ui/styles.md</code>.
+              Tokens, typography, fonts, and customization:{" "}
+              <code>@jungvonmatt/ui/styles.md</code>.
             </li>
             <li>
-              AI-assisted integration guidance:
-              {" "}<code>node_modules/@jungvonmatt/ui/AGENTS.md</code>.
+              AI-assisted integration guidance:{" "}
+              <code>node_modules/@jungvonmatt/ui/AGENTS.md</code>.
             </li>
             <li>
-              Contributing to the library? Add stories alongside components,
-              run <code>pnpm typecheck</code>, <code>pnpm lint</code>,
-              {" "}<code>pnpm test</code>, and <code>pnpm build</code>, and add a
+              Contributing to the library? Add stories alongside components, run{" "}
+              <code>pnpm typecheck</code>, <code>pnpm lint</code>,{" "}
+              <code>pnpm test</code>, and <code>pnpm build</code>, and add a
               changeset for user-facing package changes.
             </li>
           </ul>
@@ -214,8 +232,8 @@ export function ProfileForm() {
             See the{" "}
             <a href="https://github.com/jungvonmatt/jvm-ui">
               GitHub repository
-            </a>
-            {" "}for source, release policies, and issue reporting.
+            </a>{" "}
+            for source, release policies, and issue reporting.
           </p>
         </Section>
       </div>

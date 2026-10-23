@@ -17,9 +17,10 @@
 }
 
 .overview-kicker {
+  color: #00eb73;
   display: block;
   margin-bottom: 0.25rem;
-  font-size: 0.75rem;
+  font-size: 1rem;
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -27,10 +28,11 @@
 .overview-header h1 {
   margin: 0;
   font-family: var(--font-headline);
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-size: clamp(2.25rem, 6vw, 5rem);
   font-weight: 900;
   line-height: 0.95;
   letter-spacing: 0;
+  text-transform: uppercase;
 }
 
 .overview-header p,
@@ -80,6 +82,9 @@
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.25;
+  border-bottom: solid 1px #00eb73;
+  padding-bottom: 0.5rem;
+  width: 100%;
 }
 
 .overview-guide > .overview-section {
