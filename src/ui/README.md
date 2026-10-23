@@ -14,12 +14,35 @@ HTML props are forwarded unless noted otherwise.
 ## React Server Components
 
 Import every component from `@jungvonmatt/ui`, including in Next.js App Router
-applications; no component subpath imports are required. `Badge`, `Card`,
+applications; no component subpath imports are required. `Badge`, `Card`, `Container`,
 `Logo`, `Button`, `IconButton`, and `Header` are server-compatible. Interactive controls
 have their own client boundaries, so pass only serializable props to them from
 Server Components.
 
 ## Application layout
+
+### Container
+
+A server-compatible content wrapper. Defaults to a `div` with
+`max-w-6xl mx-auto px-6 py-12`. `fullWidth` removes only the maximum width,
+keeping the padding and automatic margins.
+
+```tsx
+import { Container } from "@jungvonmatt/ui";
+
+<Container as="main" className="py-8">Page content</Container>
+<Container as="section" fullWidth>Full-width content</Container>
+```
+
+| Prop            | Type                              | Default |
+| --------------- | --------------------------------- | ------- |
+| `as`            | `ElementType`                     | `"div"` |
+| `fullWidth`     | `boolean`                         | `false` |
+| `className`     | `string`                          | -       |
+| remaining props | Native props for the selected tag | -       |
+
+Additional classes are merged with the defaults; conflicting utilities override
+them. Native props and the forwarded ref target the selected element.
 
 ### Header
 
@@ -70,8 +93,8 @@ import {
 | `brandLabel`      | `string`                                     | no       |
 | `navigation`      | `ReactNode`                                  | no       |
 | `userMenu`        | `ReactNode`                                  | no       |
-| `renderBrandLink` | `(props: HeaderBrandLinkProps) => ReactNode`  | no       |
-| remaining props   | Native `header` props, except `children`      | no       |
+| `renderBrandLink` | `(props: HeaderBrandLinkProps) => ReactNode` | no       |
+| remaining props   | Native `header` props, except `children`     | no       |
 
 The brand link defaults to a native anchor named `Jung von Matt — {productName}`.
 Set `brandLabel` to customize or translate its accessible name. The logo and
@@ -109,13 +132,13 @@ import { Navigation } from "@jungvonmatt/ui";
 />;
 ```
 
-| Prop            | Type                                      | Required |
-| --------------- | ----------------------------------------- | -------- |
-| `items`         | `readonly NavigationItem[]`                | yes      |
-| `pathname`      | `string`                                  | yes      |
-| `aria-label`    | `string`                                  | yes      |
+| Prop            | Type                                        | Required |
+| --------------- | ------------------------------------------- | -------- |
+| `items`         | `readonly NavigationItem[]`                 | yes      |
+| `pathname`      | `string`                                    | yes      |
+| `aria-label`    | `string`                                    | yes      |
 | `renderLink`    | `(props: NavigationLinkProps) => ReactNode` | no       |
-| remaining props | Native `nav` props, except `children`      | no       |
+| remaining props | Native `nav` props, except `children`       | no       |
 
 Each item contains a unique `href` and a `label: ReactNode`. Use route
 pathnames for `href`, without query strings or fragments. Matching is
@@ -448,7 +471,11 @@ display name and chevron visible from the `md` breakpoint. The menu opens
 end-aligned and shows the full name and email above your supplied items.
 
 ```tsx
-import { DropdownMenuItem, DropdownMenuSeparator, UserMenu } from "@jungvonmatt/ui";
+import {
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  UserMenu,
+} from "@jungvonmatt/ui";
 
 <UserMenu
   displayName="Alex Morgan"
@@ -465,13 +492,13 @@ import { DropdownMenuItem, DropdownMenuSeparator, UserMenu } from "@jungvonmatt/
 </UserMenu>;
 ```
 
-| Prop            | Type                                      | Required |
-| --------------- | ----------------------------------------- | -------- |
-| `displayName`   | `string`                                  | yes      |
-| `email`         | `string`                                  | yes      |
-| `aria-label`    | `string`                                  | yes      |
-| `children`      | `ReactNode` (dropdown items and separators) | yes     |
-| remaining props | Native button props, except `type`        | no       |
+| Prop            | Type                                        | Required |
+| --------------- | ------------------------------------------- | -------- |
+| `displayName`   | `string`                                    | yes      |
+| `email`         | `string`                                    | yes      |
+| `aria-label`    | `string`                                    | yes      |
+| `children`      | `ReactNode` (dropdown items and separators) | yes      |
+| remaining props | Native button props, except `type`          | no       |
 
 `className`, native button props, and the forwarded ref target the trigger.
 The trigger has a minimum 44px hit area. Menu content is constrained to the

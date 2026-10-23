@@ -3,6 +3,7 @@ export { IconButton, type IconButtonProps } from "./IconButton.js";
 export { Input, type InputProps } from "./Input.js";
 export { Textarea, type TextareaProps } from "./Textarea.js";
 export { Card, type CardProps } from "./Card.js";
+export { Container, type ContainerProps } from "./Container.js";
 export {
   Header,
   type HeaderBrandLinkProps,

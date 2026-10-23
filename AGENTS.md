@@ -27,7 +27,7 @@ Import `@jungvonmatt/ui/theme.css` once from the application root stylesheet:
 
 Named exports:
 
-- Application layout: `Header`, `Navigation`
+- Application layout: `Container`, `Header`, `Navigation`
 - Commands: `Button`, `IconButton`
 - Form controls: `Input`, `Textarea`, `Field`, `Select`, `SelectItem`,
   `Checkbox`, `Toggle`, `ToggleGroup`, `ColorField`
@@ -47,6 +47,10 @@ text commands and `IconButton` only for familiar icon-only commands. Use
 `ToggleGroup` for one-of-many segmented choices.
 
 ## Application layout
+
+Use `Container` for centered page content with `max-w-6xl mx-auto px-6 py-12`.
+Set `fullWidth` to remove the maximum width, use `as` for a different tag such
+as `main` or `section`, and use `className` to extend or override utilities.
 
 Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 
