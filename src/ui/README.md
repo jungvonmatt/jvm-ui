@@ -752,6 +752,87 @@ invoking the action. Closing through cancellation, confirmation, or Escape
 restores focus to the trigger. Its `LongContent` Storybook example demonstrates
 scrolling to a wrapping action row on small screens.
 
+## Notifications
+
+### Toast
+
+Composable Radix notifications with sharp corners, a canvas surface, a hairline
+border, and no decorative shadow. Render one viewport within a shared provider.
+Notification state belongs to your application; there is no imperative `toast()`
+API or managed queue.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import {
+  Button, Toast, ToastAction, ToastClose, ToastDescription,
+  ToastProvider, ToastTitle, ToastViewport,
+} from "@jungvonmatt/ui";
+
+export function ArchiveProject() {
+  const [open, setOpen] = useState(false);
+  const [archived, setArchived] = useState(false);
+
+  return (
+    <ToastProvider>
+      <Button onClick={() => { setArchived(true); setOpen(true); }}>
+        Archive project
+      </Button>
+      <p>{archived ? "Archived" : "Active"}</p>
+      <Toast open={open} onOpenChange={setOpen}>
+        <ToastTitle>Project archived</ToastTitle>
+        <ToastDescription>The project is hidden from active projects.</ToastDescription>
+        <div className="flex flex-wrap gap-2">
+          <ToastAction
+            altText="Restore the project from the archived projects page"
+            onClick={() => setArchived(false)}
+          >
+            Undo
+          </ToastAction>
+          <ToastClose>Dismiss</ToastClose>
+        </div>
+      </Toast>
+      <ToastViewport />
+    </ToastProvider>
+  );
+}
+```
+
+Exports: `ToastProvider`, `Toast`, `ToastViewport`, `ToastTitle`,
+`ToastDescription`, `ToastAction`, `ToastClose`, and `ToastProps`. All Radix
+props are preserved. Styled primitives forward refs, native props, and
+`className`; actions and close controls support `asChild` for composition with
+`Button` or an accessibly labelled `IconButton`.
+
+| Primitive | Key props and defaults |
+| --- | --- |
+| `ToastProvider` | `duration={5000}`, `swipeDirection="right"`, `swipeThreshold={50}`, `label="Notification"` |
+| `Toast` | Controlled `open` / `onOpenChange` or `defaultOpen`; per-toast `duration`; `type="foreground"` |
+| `ToastViewport` | `hotkey={["F8"]}`, `label="Notifications ({hotkey})"`; bottom-right, full width up to `max-w-sm` |
+| `ToastAction` | Required `altText` describing an alternative way to perform the action; clicking closes the toast |
+| `ToastClose` | Supply visible dismiss text or an accessible label for an icon-only control |
+
+The viewport stacks notifications, scrolls on short screens, and keeps 1rem
+padding on narrow screens. Override its placement or size with `className`.
+Each toast needs a concise title; descriptions and actions are optional.
+Radix announces foreground notifications assertively; use `type="background"`
+for polite, non-urgent updates. Localize provider and viewport labels in your
+application. Avoid duplicate providers for the same notification stack.
+
+Opening does not steal focus. F8 focuses notifications, Escape dismisses the
+focused toast, and pointer swipes dismiss in the provider's configured direction.
+Auto-dismiss pauses while the pointer or keyboard focus is within the viewport,
+or while the window is blurred. Set `duration={Infinity}` for persistent
+notifications with a reachable dismiss control. Keep actions non-essential and
+provide an alternative route described by `altText`; use `AlertDialog` when
+the user must respond. Manage state and event handlers in a Client Component.
+
+Toasts slide in from the provider's swipe direction and fade out on dismissal.
+Completed swipes animate out from the current drag position; cancelled swipes
+return smoothly to rest. Entrance and exit animations and the return transition
+are disabled when `prefers-reduced-motion: reduce` is enabled.
+
 ## Conventions
 
 - Prefer visible labels for form controls; use accessible labels when that is

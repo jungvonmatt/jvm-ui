@@ -6,6 +6,16 @@ import { describe, expect, it } from "vitest";
 
 const fixturePath = resolve(process.cwd(), "fixtures/css-reset/app.css");
 
+function expectToastAnimations(css: string) {
+  expect(css).toContain("@keyframes jvm-toast-enter");
+  expect(css).toContain("@keyframes jvm-toast-fade-out");
+  expect(css).toContain("@keyframes jvm-toast-swipe-out");
+  expect(css).toContain("--radix-toast-swipe-end-x");
+  expect(css).toContain("--radix-toast-swipe-end-y");
+  expect(css).toContain('@media (prefers-reduced-motion: reduce)');
+  expect(css).toMatch(/\.toast\[data-state\],\s*\.toast\[data-swipe\]\s*\{\s*animation: none;\s*transition: none;/);
+}
+
 describe("theme consumer fixture", () => {
   it("includes the documented global reset and Carloschi font faces", () => {
     const outputDirectory = mkdtempSync(join(tmpdir(), "jvm-ui-theme-"));
@@ -24,6 +34,10 @@ describe("theme consumer fixture", () => {
       expect(css).toMatch(/padding: 0;/);
       expect(css).toMatch(/border: 0 solid;/);
       expect(css).toContain(".gap-2");
+      expect(css).toContain("--radix-toast-swipe-move-x");
+      expect(css).toContain("--radix-toast-swipe-move-y");
+      expect(css).toContain(".max-h-dvh");
+      expectToastAnimations(css);
       expect(css).toMatch(/url\("\.\.\/fonts\/Carloschi-Light\.woff2"\)/);
       expect(css).toMatch(/url\("\.\.\/fonts\/Carloschi-Regular\.woff2"\)/);
       expect(css).toMatch(/url\("\.\.\/fonts\/Carloschi-Book\.woff2"\)/);
@@ -72,7 +86,12 @@ describe("theme consumer fixture", () => {
         { stdio: "pipe" },
       );
 
-      expect(readFileSync(outputPath, "utf8")).toContain(".gap-2");
+      const css = readFileSync(outputPath, "utf8");
+      expect(css).toContain(".gap-2");
+      expect(css).toContain("--radix-toast-swipe-move-x");
+      expect(css).toContain("--radix-toast-swipe-move-y");
+      expect(css).toContain(".max-h-dvh");
+      expectToastAnimations(css);
     } finally {
       rmSync(outputDirectory, { force: true, recursive: true });
     }

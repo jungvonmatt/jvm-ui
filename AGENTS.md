@@ -33,6 +33,8 @@ Named exports:
   `Checkbox`, `Toggle`, `ToggleGroup`, `ColorField`
 - Content: `Card`, `SelectableCard`, `Badge`
 - Contextual help: `HelpTooltip`, `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`
+- Notifications: `ToastProvider`, `Toast`, `ToastViewport`, `ToastTitle`,
+  `ToastDescription`, `ToastAction`, `ToastClose`
 - Menus: `UserMenu`, `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
   `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
   `DropdownMenuSeparator`
@@ -77,6 +79,9 @@ Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 - `SelectableCard` requires `selected`; update it from the consumer.
 - `ColorField` requires `id`, `label`, `value`, and `onChange`.
 - `Checkbox` and `Select` support controlled and uncontrolled modes.
+- Compose notifications within `ToastProvider` and render one `ToastViewport`.
+  `Toast` supports controlled `open` / `onOpenChange` or `defaultOpen`; no
+  imperative toast API is provided.
 
 ## Accessibility
 
@@ -95,6 +100,9 @@ Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
   other visible label names it.
 - Mark decorative icons with `aria-hidden`.
 - Preserve Radix focus management and keyboard behavior in compound controls.
+- Give `ToastAction` a meaningful `altText` describing an alternative way to
+  perform the action. Label icon-only `ToastClose` controls. Use `AlertDialog`
+  rather than a toast when a response is required.
 
 ## Styling
 

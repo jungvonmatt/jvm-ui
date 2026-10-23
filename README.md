@@ -160,7 +160,8 @@ versions, plus the pre-1.0 stability and migration policies, are documented in
 
 `Button`, `IconButton`, `Input`, `Textarea`, `Card`, `Badge`, `SelectableCard`,
 `Field`, `Select`, `ColorField`, `Checkbox`, `Toggle`, `ToggleGroup`,
-`DropdownMenu`, `UserMenu`, `Navigation`, `Header`.
+`DropdownMenu`, `UserMenu`, `Navigation`, `Header`, `ToastProvider`, `Toast`,
+`ToastViewport`, `ToastTitle`, `ToastDescription`, `ToastAction`, `ToastClose`.
 
 - [Component API and usage](src/ui/README.md)
 - [Styles, tokens, and typography](src/styles/README.md)
