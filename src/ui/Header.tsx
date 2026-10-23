@@ -20,6 +20,7 @@ export interface HeaderProps extends Omit<
   productName: string;
   homeHref: string;
   brandLabel?: string;
+  brand?: ReactNode;
   navigation?: ReactNode;
   userMenu?: ReactNode;
   renderBrandLink?: (props: HeaderBrandLinkProps) => ReactNode;
@@ -30,7 +31,10 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
     {
       productName,
       homeHref,
-      brandLabel = `Jung von Matt — ${productName}`,
+      brand,
+      brandLabel = brand === undefined
+        ? `Jung von Matt — ${productName}`
+        : productName,
       navigation,
       userMenu,
       renderBrandLink,
@@ -48,8 +52,14 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       ),
       children: (
         <>
-          <Logo aria-hidden className="h-5 w-auto shrink-0 fill-current" />
-          <span aria-hidden className="h-5 w-px shrink-0 bg-hairline" />
+          {brand !== null && (
+            <>
+              {brand === undefined
+                ? <Logo aria-hidden className="h-5 w-auto shrink-0 fill-current" />
+                : brand}
+              <span aria-hidden className="h-5 w-px shrink-0 bg-hairline" />
+            </>
+          )}
           <span className="truncate text-body font-black">{productName}</span>
         </>
       ),

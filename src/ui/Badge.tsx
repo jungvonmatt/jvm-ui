@@ -10,7 +10,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 const toneClass: Record<BadgeTone, string> = {
   soft: "bg-surface-soft text-ink",
   ink: "bg-ink text-canvas",
-  accent: "bg-accent text-ink",
+  accent: "bg-accent text-accent-foreground",
   canvas: "bg-canvas text-ink",
 };
 

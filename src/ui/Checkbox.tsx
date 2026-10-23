@@ -51,7 +51,7 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
         {...props}
       >
         <RCheckbox.Indicator>
-          <Check className="h-3.5 w-3.5 text-ink" strokeWidth={2.5} aria-hidden />
+          <Check className="h-3.5 w-3.5 text-accent-foreground" strokeWidth={2.5} aria-hidden />
         </RCheckbox.Indicator>
       </RCheckbox.Root>
     );

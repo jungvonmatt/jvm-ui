@@ -31,6 +31,8 @@
     "AGENTS.md",
     "src/fonts",
     "src/styles/theme.css",
+    "src/styles/whitelabel.css",
+    "src/styles/base.css",
     "src/ui/README.md",
     "src/styles/README.md"
   ],
@@ -46,6 +48,7 @@
       }
     },
     "./theme.css": "./src/styles/theme.css",
+    "./whitelabel.css": "./src/styles/whitelabel.css",
     "./AGENTS.md": "./AGENTS.md",
     "./components.md": "./src/ui/README.md",
     "./styles.md": "./src/styles/README.md",
@@ -70,7 +73,7 @@
     "test:rsc": "node scripts/verify-next-rsc.mjs",
     "changeset": "changeset",
     "version": "changeset version",
-    "check": "publint && attw --pack --exclude-entrypoints theme.css AGENTS.md components.md styles.md",
+    "check": "publint && attw --pack --exclude-entrypoints theme.css whitelabel.css AGENTS.md components.md styles.md",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },

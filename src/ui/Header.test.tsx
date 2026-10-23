@@ -99,6 +99,49 @@ describe("Header", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
+  it("supports custom branding without the JvM logo or accessible name", () => {
+    render(
+      <Header
+        productName="Workspace"
+        homeHref="/"
+        brand={<span aria-hidden data-testid="custom-brand">Acme</span>}
+        renderBrandLink={(props) => <a {...props} data-router-link />}
+      />,
+    );
+
+    const brand = screen.getByRole("link", { name: "Workspace" });
+    expect(brand).toHaveAttribute("data-router-link");
+    expect(brand).toContainElement(screen.getByTestId("custom-brand"));
+    expect(brand.querySelector("svg")).not.toBeInTheDocument();
+    expect(brand).not.toHaveAttribute("brand");
+  });
+
+  it("supports product-only branding without a logo or divider", async () => {
+    const { container } = render(
+      <Header productName="Workspace" homeHref="/" brand={null} />,
+    );
+
+    const brand = screen.getByRole("link", { name: "Workspace" });
+    expect(brand).toHaveTextContent("Workspace");
+    expect(brand.children).toHaveLength(1);
+    expect(brand.querySelector("svg")).not.toBeInTheDocument();
+    expect((await axe(container)).violations).toEqual([]);
+  });
+
+  it("allows an explicit accessible name with custom branding", () => {
+    render(
+      <Header
+        productName="Workspace"
+        homeHref="/"
+        brand={null}
+        brandLabel="Acme home"
+      />,
+    );
+
+    expect(screen.getByRole("link", { name: "Acme home" }))
+      .toHaveTextContent("Workspace");
+  });
+
   it("has no detectable accessibility violations", async () => {
     const { container } = render(
       <Header

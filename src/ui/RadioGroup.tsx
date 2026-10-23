@@ -34,7 +34,7 @@ export const RadioGroupItem = forwardRef<
     {...props}
   >
     <RRadioGroup.Indicator className="flex items-center justify-center">
-      <span aria-hidden className="h-2 w-2 rounded-full bg-ink" />
+      <span aria-hidden className="h-2 w-2 rounded-full bg-accent-foreground" />
     </RRadioGroup.Indicator>
   </RRadioGroup.Item>
 ));

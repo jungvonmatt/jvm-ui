@@ -71,3 +71,14 @@ export const CustomBrandLink: Story = {
     renderBrandLink: (props) => <a {...props} data-custom-brand-link />,
   },
 };
+
+export const CustomBrand: Story = {
+  args: {
+    productName: "Workspace",
+    brand: <span aria-hidden className="text-title">Acme</span>,
+  },
+};
+
+export const ProductOnly: Story = {
+  args: { productName: "Workspace", brand: null },
+};

@@ -8,6 +8,9 @@ Tailwind stylesheet:
 @import "@jungvonmatt/ui/theme.css";
 ```
 
+Use `@jungvonmatt/ui/whitelabel.css` instead for neutral colors and system
+fonts. Import only one theme; the React API is identical.
+
 All components accept `className` where the underlying API supports it. Native
 HTML props are forwarded unless noted otherwise.
 
@@ -91,15 +94,37 @@ import {
 | `productName`     | `string`                                     | yes      |
 | `homeHref`        | `string`                                     | yes      |
 | `brandLabel`      | `string`                                     | no       |
+| `brand`           | `ReactNode` (use `null` to omit the logo)     | no       |
 | `navigation`      | `ReactNode`                                  | no       |
 | `userMenu`        | `ReactNode`                                  | no       |
 | `renderBrandLink` | `(props: HeaderBrandLinkProps) => ReactNode` | no       |
 | remaining props   | Native `header` props, except `children`     | no       |
 
 The brand link defaults to a native anchor named `Jung von Matt — {productName}`.
-Set `brandLabel` to customize or translate its accessible name. The logo and
+Omitting `brand` keeps the JvM logo. Supply your own decorative logo with
+`brand`, or use `brand={null}` to omit both the logo and divider. When `brand`
+is supplied, the default accessible name is just `productName`.
+Set `brandLabel` to customize or translate its accessible name. The default logo and
 divider are decorative. `className`, native header props, and the forwarded ref
 target the outer `header`. Omitted slots do not render empty wrappers.
+
+CSS theme selection does not automatically change the header's content.
+For example, pair the whitelabel stylesheet with a product-only header:
+
+```tsx
+<Header productName="Workspace" homeHref="/" brand={null} />
+```
+
+Or provide your own brand mark:
+
+```tsx
+<Header
+  productName="Workspace"
+  homeHref="/"
+  brand={<img src="/acme-logo.svg" alt="" className="h-5 w-auto" />}
+  brandLabel="Acme Workspace home"
+/>
+```
 
 For Next.js links, supply `renderBrandLink={(props) => <Link {...props} />}`.
 Forward all supplied props to preserve the branding, link label, and styles.
