@@ -1,8 +1,19 @@
 import type { Preview } from "@storybook/react-vite";
-import "./fonts.css";
-import "../src/styles/theme.css";
+import brandedStyles from "../src/styles/theme.css?inline";
+import whitelabelStyles from "../src/styles/whitelabel.css?inline";
 
 const preview: Preview = {
+  decorators: [
+    (Story, context) => (
+      <>
+        <style>{context.parameters.theme === "whitelabel"
+          ? whitelabelStyles
+          : brandedStyles}</style>
+        <style>{"body, #storybook-root { font-family: var(--font-body); }"}</style>
+        <Story />
+      </>
+    ),
+  ],
   parameters: {
     options: {
       storySort: {
@@ -16,6 +27,8 @@ const preview: Preview = {
           ["Overview", "*"],
           "Form Example",
           "*",
+          "White-Label",
+          ["Overview"],
         ],
       },
     },

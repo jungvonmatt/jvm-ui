@@ -18,6 +18,17 @@ Import the package's Tailwind theme from your application stylesheet:
 @import "@jungvonmatt/ui/theme.css";
 ```
 
+For a neutral, unbranded appearance, use this instead:
+
+```css
+@import "@jungvonmatt/ui/whitelabel.css";
+```
+
+Import exactly one theme. Both support the same React components and tokens.
+The whitelabel theme uses blue accents, neutral surfaces, system fonts, and sentence-case
+headings without declaring or loading Carloschi fonts. Semantic status colors
+(such as success green and error red) remain available.
+
 ```tsx
 import { Button, Input, Card } from "@jungvonmatt/ui";
 
@@ -29,6 +40,16 @@ export function Example() {
     </Card>
   );
 }
+```
+
+For a whitelabel application header, pass `brand={null}` to show only the product
+name, or supply your own decorative logo through `brand`. Omitting the prop
+preserves the JvM logo regardless of the selected CSS theme:
+
+```tsx
+import { Header } from "@jungvonmatt/ui";
+
+<Header productName="Workspace" homeHref="/" brand={null} />;
 ```
 
 ### React Server Components
@@ -51,6 +72,9 @@ available as CSS custom properties and matching Tailwind color utilities:
 box sizing, margins, padding, borders, form controls, and typography defaults.
 Import it once from the application root stylesheet and account for this global
 style contract when integrating it into an existing application.
+
+The same Tailwind v4, component scanning, and global reset contract applies to
+`@jungvonmatt/ui/whitelabel.css`. The values below describe the JvM theme.
 
 | Token                   | Value     |
 | ----------------------- | --------- |
@@ -102,6 +126,10 @@ The package bundles Carloschi body and headline WOFF2 files. Importing
 `@jungvonmatt/ui/theme.css` loads them automatically with `font-display: swap`;
 no consumer font setup is required.
 
+The whitelabel stylesheet uses system fonts and contains no font-face
+declarations. The npm package still includes the JvM font files for consumers
+of the standard theme, but the whitelabel stylesheet does not reference them.
+
 Override the font tokens after importing the package stylesheet when an
 application needs another family:
 
@@ -128,6 +156,10 @@ Add a `*.stories.tsx` next to each component to develop it in isolation.
 Storybook starts with **Design System**, followed by **Foundations** with
 **Colors** and **Typography** pages.
 **Primitives** starts with an **Overview** of the component examples.
+**White-Label / Overview** explains the neutral theme setup and shows the same
+interactive primitives, typography, and a product-only header using the actual
+whitelabel stylesheet. Theme styles are isolated per story, including portalled
+menus; switching back to other stories restores the standard JvM theme.
 The **Design System** page covers setup, navigation, component conventions,
 accessibility, token customization, React Server Components, and references.
 It sits in the **Design System** group as **Overview**. The **Form Example**

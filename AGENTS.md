@@ -23,6 +23,11 @@ Import `@jungvonmatt/ui/theme.css` once from the application root stylesheet:
 
 `theme.css` is Tailwind CSS v4 source and includes the Tailwind import.
 
+For unbranded applications, import `@jungvonmatt/ui/whitelabel.css` instead.
+Import exactly one theme. Whitelabel provides the same components, reset, and
+tokens, with neutral colors, system fonts, and sentence-case headlines; it
+does not declare or load Carloschi fonts. Semantic status colors are retained.
+
 ## Components
 
 Named exports:
@@ -73,6 +78,9 @@ Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 - `Header` remains server-compatible. Its optional `renderBrandLink` supports
   router links; define the renderer where the header is rendered, not across a
   server-to-client boundary. Use `brandLabel` to customize the home-link label.
+  For whitelabel applications, pass `brand={null}` for product-only branding
+  or a decorative custom logo through `brand`. Supplying `brand` changes the
+  default home-link label to `productName`; omitting it preserves JvM branding.
 
 ## State requirements
 
@@ -137,6 +145,8 @@ for decoration or recreate existing variants in application CSS.
 The package bundles Carloschi body and headline WOFF2 files. Importing
 `@jungvonmatt/ui/theme.css` loads them automatically. Override `--font-body`
 and `--font-headline` only when an application requires different fonts.
+The whitelabel stylesheet uses system fonts and does not reference bundled font
+assets. Both themes support font-token overrides.
 
 ## Detailed references
 
