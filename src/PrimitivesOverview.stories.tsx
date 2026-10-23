@@ -30,6 +30,14 @@ import {
   Select,
   SelectableCard,
   SelectItem,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
   Textarea,
   Toggle,
   ToggleGroup,
@@ -229,6 +237,36 @@ function PrimitivesOverview() {
               />
             </Field>
           </div>
+        </Section>
+
+        <Section
+          title="Table"
+          description="Native table semantics, clear headers, and hairline row separators. Scroll horizontally on narrow screens."
+        >
+          <TableContainer aria-label="Project overview">
+            <Table className="min-w-[32rem]">
+              <TableCaption>Current projects and their owners.</TableCaption>
+              <TableHeader>
+                <TableRow>
+                  <TableHead scope="col">Project</TableHead>
+                  <TableHead scope="col">Owner</TableHead>
+                  <TableHead scope="col">Status</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow>
+                  <TableHead scope="row">Brand platform</TableHead>
+                  <TableCell>Ada Lovelace</TableCell>
+                  <TableCell><Badge tone="accent">Active</Badge></TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableHead scope="row">Website launch</TableHead>
+                  <TableCell>Alex Morgan</TableCell>
+                  <TableCell><Badge>Planned</Badge></TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </TableContainer>
         </Section>
 
         <Section title="Cards">

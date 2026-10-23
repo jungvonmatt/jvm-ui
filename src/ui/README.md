@@ -15,7 +15,7 @@ HTML props are forwarded unless noted otherwise.
 
 Import every component from `@jungvonmatt/ui`, including in Next.js App Router
 applications; no component subpath imports are required. `Badge`, `Card`, `Container`,
-`Logo`, `Button`, `IconButton`, and `Header` are server-compatible. Interactive controls
+`Logo`, `Button`, `IconButton`, `Header`, and the native table components are server-compatible. Interactive controls
 have their own client boundaries, so pass only serializable props to them from
 Server Components.
 
@@ -509,6 +509,61 @@ import { ColorField, Field } from "@jungvonmatt/ui";
 `disabled` and `className`.
 
 ## Content
+
+### Table
+
+Styled native HTML table elements, with no client boundary or data-management
+dependency. Sorting, filtering, selection, and pagination are not included.
+Every component forwards its ref, `className`, and native element props.
+
+```tsx
+import {
+  TableContainer, Table, TableCaption, TableHeader, TableBody,
+  TableRow, TableHead, TableCell,
+} from "@jungvonmatt/ui";
+
+<TableContainer aria-label="Recent invoices">
+  <Table className="min-w-[32rem]">
+    <TableCaption>Recent invoices. Amounts in EUR.</TableCaption>
+    <TableHeader>
+      <TableRow>
+        <TableHead scope="col">Invoice</TableHead>
+        <TableHead scope="col" className="text-right">Amount</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      <TableRow>
+        <TableHead scope="row">INV-001</TableHead>
+        <TableCell className="text-right tabular-nums">250.00</TableCell>
+      </TableRow>
+    </TableBody>
+  </Table>
+</TableContainer>;
+```
+
+| Component | Native element | Purpose |
+| --------- | -------------- | ------- |
+| `TableContainer` | `div` | Optional horizontal scroll region; requires `aria-label` |
+| `Table` | `table` | Full-width table with small body typography |
+| `TableCaption` | `caption` | Visible description below the table |
+| `TableHeader` | `thead` | Column header group with a soft surface |
+| `TableBody` | `tbody` | Data rows |
+| `TableFooter` | `tfoot` | Optional summary rows with a soft surface |
+| `TableRow` | `tr` | Row with a hairline separator |
+| `TableHead` | `th` | Column or row header |
+| `TableCell` | `td` | Data cell |
+
+Set `scope="col"` for column headers and `scope="row"` for row headers.
+Name a table using `TableCaption`, `aria-label`, or `aria-labelledby`.
+Use native `colSpan` and `rowSpan` where needed. For an empty table, keep
+the column headers and render a message in a `TableCell` spanning the columns.
+
+`TableContainer` is separate so `Table` always renders directly as a `table`.
+The container defaults to `role="region"` and `tabIndex={0}` so keyboard users
+can focus it and scroll horizontally. Give it a descriptive `aria-label` and
+constrain the available width; use a minimum width on `Table` when its columns
+need more room. Omit the container when horizontal scrolling is unnecessary.
+`className` and refs target each component's own native element.
 
 ### Card
 

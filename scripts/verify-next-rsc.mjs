@@ -47,7 +47,7 @@ async function assertRscBoundaries() {
     "The package root must not be a client boundary",
   );
 
-  for (const component of ["Badge", "Button", "Card", "Header", "IconButton", "Logo"]) {
+  for (const component of ["Badge", "Button", "Card", "Header", "IconButton", "Logo", "Table"]) {
     const module = readFileSync(
       join(rootDirectory, "dist/ui", `${component}.js`),
       "utf8",
@@ -96,6 +96,15 @@ async function assertRscBoundaries() {
     "Logo",
     "Navigation",
     "Select",
+    "Table",
+    "TableContainer",
+    "TableHeader",
+    "TableBody",
+    "TableFooter",
+    "TableRow",
+    "TableHead",
+    "TableCell",
+    "TableCaption",
     "UserMenu",
   ]) {
     assert.ok(component in esmExports, `${component} must resolve from ESM`);
