@@ -27,6 +27,8 @@ import {
   Field,
   IconButton,
   Input,
+  RadioGroup,
+  RadioGroupItem,
   Select,
   SelectableCard,
   SelectItem,
@@ -137,6 +139,16 @@ function PrimitivesOverview() {
               <Checkbox checked={checked} onCheckedChange={setChecked} />I agree
               to the terms
             </label>
+            <RadioGroup aria-label="Visibility" defaultValue="private">
+              <label className="checkbox-label">
+                <RadioGroupItem value="private" />
+                Private
+              </label>
+              <label className="checkbox-label">
+                <RadioGroupItem value="public" />
+                Public
+              </label>
+            </RadioGroup>
           </div>
         </Section>
 

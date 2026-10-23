@@ -65,6 +65,7 @@ async function assertRscBoundaries() {
     "Select",
     "ColorField",
     "Checkbox",
+    "RadioGroup",
     "Toggle",
     "ToggleGroup",
     "DropdownMenu",
@@ -96,6 +97,8 @@ async function assertRscBoundaries() {
     "Logo",
     "Navigation",
     "Select",
+    "RadioGroup",
+    "RadioGroupItem",
     "UserMenu",
   ]) {
     assert.ok(component in esmExports, `${component} must resolve from ESM`);

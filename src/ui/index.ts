@@ -45,6 +45,12 @@ export {
 } from "./Select.js";
 export { ColorField, type ColorFieldProps } from "./ColorField.js";
 export { Checkbox, type CheckboxProps } from "./Checkbox.js";
+export {
+  RadioGroup,
+  RadioGroupItem,
+  type RadioGroupProps,
+  type RadioGroupItemProps,
+} from "./RadioGroup.js";
 export { Toggle, type ToggleProps } from "./Toggle.js";
 export {
   ToggleGroup,
