@@ -21,20 +21,21 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 );
 RadioGroup.displayName = "RadioGroup";
 
-export const RadioGroupItem = forwardRef<HTMLButtonElement, RadioGroupItemProps>(
-  ({ className, ...props }, ref) => (
-    <RRadioGroup.Item
-      ref={ref}
-      className={cn(
-        "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border bg-surface-soft text-ink data-[state=checked]:border-ink data-[state=checked]:bg-accent focus-visible:outline-2 focus-visible:outline-focus outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed",
-        className,
-      )}
-      {...props}
-    >
-      <RRadioGroup.Indicator className="flex items-center justify-center">
-        <span aria-hidden className="h-2 w-2 rounded-full bg-ink" />
-      </RRadioGroup.Indicator>
-    </RRadioGroup.Item>
-  ),
-);
+export const RadioGroupItem = forwardRef<
+  HTMLButtonElement,
+  RadioGroupItemProps
+>(({ className, ...props }, ref) => (
+  <RRadioGroup.Item
+    ref={ref}
+    className={cn(
+      "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink bg-surface-soft text-ink data-[state=checked]:border-ink data-[state=checked]:bg-accent focus-visible:outline-2 focus-visible:outline-focus outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed",
+      className,
+    )}
+    {...props}
+  >
+    <RRadioGroup.Indicator className="flex items-center justify-center">
+      <span aria-hidden className="h-2 w-2 rounded-full bg-ink" />
+    </RRadioGroup.Indicator>
+  </RRadioGroup.Item>
+));
 RadioGroupItem.displayName = "RadioGroupItem";
