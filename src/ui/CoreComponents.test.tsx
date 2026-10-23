@@ -226,7 +226,7 @@ describe("ToggleGroup", () => {
     );
 
     expect(screen.getByRole("radiogroup", { name: "View" })).toHaveClass(
-      "h-[2.375rem]",
+      "h-9.5",
     );
     expect(screen.getByRole("radio", { name: "Text" })).toHaveClass(
       "h-full",

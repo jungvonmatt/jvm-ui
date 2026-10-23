@@ -151,7 +151,7 @@ uploads that directory for diagnosis. To inspect a trace, run
 ## Releases and support
 
 User-facing changes use [Changesets](https://github.com/changesets/changesets):
-run `pnpm changeset` with the change, then `pnpm version` when preparing a
+run `pnpm changeset` with the change, then `pnpm run version` when preparing a
 release. Supported Node.js, React, TypeScript, Tailwind, browser, and framework
 versions, plus the pre-1.0 stability and migration policies, are documented in
 [docs/release-policy.md](docs/release-policy.md).
