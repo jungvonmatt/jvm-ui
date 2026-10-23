@@ -1,42 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
-import {
-  Building2,
-  Check,
-  CircleMinus,
-  Layers3,
-  Pencil,
-  Plus,
-  Settings,
-  Share2,
-  Trash2,
-} from "lucide-react";
-import {
-  Badge,
-  Button,
-  Card,
-  Checkbox,
-  ColorField,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-  Field,
-  IconButton,
-  Input,
-  Select,
-  SelectableCard,
-  SelectItem,
-  Textarea,
-  Toggle,
-  ToggleGroup,
-} from "./ui";
+import { Section } from "./Foundations";
 import "./styles/overview.css";
 
 const meta = {
-  title: "Design System",
+  title: "Design System/Overview",
   parameters: {
     layout: "fullscreen",
     controls: { disable: true },
@@ -46,86 +13,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const palette = [
-  {
-    name: "Ink",
-    token: "--color-ink",
-    utility: "bg-ink / text-ink",
-    value: "#0a342d",
-  },
-  {
-    name: "Accent",
-    token: "--color-accent",
-    utility: "bg-accent / text-accent",
-    value: "#00eb73",
-  },
-  {
-    name: "Accent strong",
-    token: "--color-accent-strong",
-    utility: "bg-accent-strong",
-    value: "#00cf65",
-  },
-  {
-    name: "Canvas",
-    token: "--color-canvas",
-    utility: "bg-canvas / text-canvas",
-    value: "#ffffff",
-  },
-  {
-    name: "Surface soft",
-    token: "--color-surface-soft",
-    utility: "bg-surface-soft",
-    value: "#f8f8f8",
-  },
-  {
-    name: "Surface mute",
-    token: "--color-surface-mute",
-    utility: "bg-surface-mute",
-    value: "#e8e8e8",
-  },
-  {
-    name: "Soft",
-    token: "--color-soft",
-    utility: "bg-soft",
-    value: "#f0f0f0",
-  },
-] as const;
-
-const statuses = [
-  { name: "Error", token: "error" },
-  { name: "Warning", token: "warning" },
-  { name: "Success", token: "success" },
-  { name: "Info", token: "info" },
-] as const;
-
-function Section({
-  title,
-  description,
-  children,
-}: React.PropsWithChildren<{ title: string; description?: string }>) {
-  return (
-    <section className="overview-section">
-      <div className="overview-section__heading">
-        <h2>{title}</h2>
-        {description ? <p>{description}</p> : null}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function DesignSystemOverview() {
-  const [checked, setChecked] = useState(true);
-  const [toggle, setToggle] = useState(false);
-  const [notifications, setNotifications] = useState(true);
-  const [view, setView] = useState("all");
-  const [magenta, setMagenta] = useState("#0a342d");
-  const [accent, setAccent] = useState("#00eb73");
-  const [selectedCard, setSelectedCard] = useState("client");
-
-  return (
+export const Overview: Story = {
+  render: () => (
     <main className="overview-page">
-      <div className="overview-shell">
+      <div className="overview-shell overview-guide">
         <header className="overview-header">
           <span className="overview-kicker">DESIGN SYSTEM</span>
           <h1>@jungvonmatt/ui</h1>
@@ -141,328 +32,193 @@ function DesignSystemOverview() {
         </header>
 
         <Section
-          title="Colors"
-          description="Use the CSS custom property in authored CSS, or the matching utility when consuming the Tailwind theme."
+          title="Get started"
+          description="Use React 18 or later and Tailwind CSS v4. Install the package in your application."
         >
-          <div
-            className="palette"
-            role="list"
-            aria-label="Jung von Matt color palette"
-          >
-            {palette.map((color) => (
-              <div className="palette-item" role="listitem" key={color.name}>
-                <div
-                  className="palette-swatch"
-                  style={{ background: color.value }}
-                  aria-label={`${color.name}: ${color.value}`}
-                />
-                <strong>{color.name}</strong>
-                <code>{color.token}</code>
-                <code>{color.utility}</code>
-                <span>{color.value}</span>
-              </div>
-            ))}
-          </div>
+          <pre className="package-import">
+            <code>pnpm add @jungvonmatt/ui</code>
+          </pre>
+          <p>
+            Import the theme once from your root stylesheet, as shown above.
+            It includes design tokens, component styles, the Carloschi fonts,
+            and Tailwind Preflight. Preflight is a global reset, so review its
+            effect on existing application styles.
+          </p>
+          <p>
+            Import components from the single public package entry point:
+          </p>
+          <pre className="package-import">
+            <code>{`import { Button, Field, Input } from "@jungvonmatt/ui";
+
+export function ProfileForm() {
+  return (
+    <form>
+      <Field label="Display name" hint="Shown to your team.">
+        <Input name="displayName" autoComplete="name" required />
+      </Field>
+      <Button type="submit" variant="primary">Save changes</Button>
+    </form>
+  );
+}`}</code>
+          </pre>
+          <p>
+            Your application owns validation, submission, routing, authentication,
+            and translated labels. The library provides the UI building blocks.
+          </p>
         </Section>
 
         <Section
-          title="Semantic states"
-          description="Pair each status foreground with its surface. Both tokens can be overridden without changing component internals."
+          title="Find your way around"
+          description="Start with the foundations, then choose an existing component before creating a local alternative."
         >
-          <div className="status-grid" role="list" aria-label="Semantic states">
-            {statuses.map((status) => (
-              <div
-                className="status-swatch"
-                role="listitem"
-                key={status.name}
-                style={{
-                  color: `var(--color-${status.token}-foreground)`,
-                  background: `var(--color-${status.token}-surface)`,
-                }}
+          <ul>
+            <li>
+              <a href="./?path=/story/foundations-colors--colors" target="_top">
+                Foundations / Colors
+              </a>
+              {" "}covers the brand palette and semantic status pairs.
+            </li>
+            <li>
+              <a
+                href="./?path=/story/foundations-typography--typography"
+                target="_top"
               >
-                <strong>{status.name}</strong>
-                <code>{`--color-${status.token}-foreground`}</code>
-                <code>{`--color-${status.token}-surface`}</code>
-              </div>
-            ))}
-          </div>
+                Foundations / Typography
+              </a>
+              {" "}shows the semantic type scale and font usage.
+            </li>
+            <li>
+              <a href="./?path=/story/primitives-overview--overview" target="_top">
+                Primitives / Overview
+              </a>
+              {" "}brings the component examples together. Open individual
+              component stories for focused variants and interaction states.
+            </li>
+          </ul>
+        </Section>
+
+        <Section title="Choose and compose components">
+          <ul>
+            <li>
+              Use <code>Button</code> for text actions and <code>IconButton</code>
+              {" "}for familiar icon-only actions. Keep one primary action per view.
+            </li>
+            <li>
+              Use <code>SelectableCard</code> for option cards, <code>Toggle</code>
+              {" "}for boolean settings, and <code>ToggleGroup</code> for one-of-many
+              segmented choices.
+            </li>
+            <li>
+              Prefer component props and variants over local style overrides.
+              Keep corners sharp, surfaces restrained, and action labels in
+              sentence case. Avoid decorative shadows and nested cards.
+            </li>
+            <li>
+              <code>Toggle</code> and <code>ToggleGroup</code> are controlled:
+              provide their value and change handler. Update
+              {" "}<code>SelectableCard.selected</code> from your application state.
+              {" "}<code>Checkbox</code> and <code>Select</code> support both
+              controlled and uncontrolled usage.
+            </li>
+          </ul>
         </Section>
 
         <Section
-          title="Typography"
-          description="Semantic classes ship in theme.css and use the overridable --font-size-*, --font-body, and --font-headline tokens."
+          title="Build accessible interfaces"
+          description="The primitives provide accessible behavior; their labels, content, and composition still need care."
         >
-          <div className="type-specimen">
-            <div className="type-specimen__row">
-              <p className="text-display">Display 56</p>
-              <code>.text-display</code>
-            </div>
-            <div className="type-specimen__row">
-              <p className="text-headline">Headline 32</p>
-              <code>.text-headline</code>
-            </div>
-            <div className="type-specimen__row">
-              <p className="text-title">Title 20</p>
-              <code>.text-title</code>
-            </div>
-            <div className="type-specimen__row">
-              <p className="text-body">
-                Body 16 — the quick brown fox jumps over the lazy dog.
-              </p>
-              <code>.text-body</code>
-            </div>
-            <div className="type-specimen__row">
-              <p className="text-small">
-                Small 14 — secondary copy, hints, captions.
-              </p>
-              <code>.text-small</code>
-            </div>
-            <p className="type-note">
-              One typeface (Carloschi), three weights max: 400 / 600 / 700.
-              Headlines are uppercase.
-            </p>
-          </div>
+          <ul>
+            <li>
+              Wrap <code>Input</code>, <code>Textarea</code>, or <code>Select</code>
+              {" "}in <code>Field</code> to connect labels, hints, errors, and invalid
+              state. If you set <code>Field.htmlFor</code>, give the control the
+              same <code>id</code>.
+            </li>
+            <li>
+              Give every <code>IconButton</code> an <code>aria-label</code>.
+              Label toggles, checkboxes, and selects when there is no visible
+              label, and mark decorative icons with <code>aria-hidden</code>.
+            </li>
+            <li>
+              Preserve keyboard navigation, visible focus indicators, and Radix
+              focus management in menus and dialogs. Test the complete flow
+              with a keyboard, not just a pointer.
+            </li>
+            <li>
+              Keep essential instructions in visible hints rather than only in
+              tooltips. Pair semantic foreground and surface tokens and preserve
+              at least 4.5:1 contrast for normal text.
+            </li>
+          </ul>
         </Section>
 
-        <Section
-          title="Buttons"
-          description="Sentence case. No uppercase. No borders. Sharp corners. One primary per view."
-        >
-          <div className="component-row">
-            <Button variant="primary">Save changes</Button>
-            <Button variant="secondary">Cancel</Button>
-            <Button variant="ghost">Open settings</Button>
-            <Button variant="danger">Delete</Button>
-            <Button variant="primary" disabled>
-              Disabled
-            </Button>
-            <Button variant="primary">
-              <Plus aria-hidden />
-              With icon
-            </Button>
-          </div>
+        <Section title="Customize with tokens">
+          <p>
+            Use CSS custom properties in authored styles, or matching Tailwind
+            utilities such as <code>bg-surface-soft</code> and <code>text-ink</code>.
+            Override tokens after the theme import rather than targeting
+            component internals.
+          </p>
+          <pre className="package-import">
+            <code>{`@import "@jungvonmatt/ui/theme.css";
+
+:root {
+  --font-size-title: 1.375rem;
+}`}</code>
+          </pre>
+          <p>
+            Use <code>text-display</code>, <code>text-headline</code>,
+            {" "}<code>text-title</code>, <code>text-body</code>, and
+            {" "}<code>text-small</code> for semantic typography. Carloschi is bundled;
+            no separate font installation is required.
+          </p>
         </Section>
 
-        <Section
-          title="Icon buttons"
-          description="Square hit-area. Always require an aria-label."
-        >
-          <div className="component-row">
-            <IconButton variant="primary" aria-label="Remove">
-              <CircleMinus aria-hidden />
-            </IconButton>
-            <IconButton variant="secondary" aria-label="Edit">
-              <Pencil aria-hidden />
-            </IconButton>
-            <IconButton variant="ghost" aria-label="Settings">
-              <Settings aria-hidden />
-            </IconButton>
-            <IconButton variant="danger" aria-label="Delete">
-              <Trash2 aria-hidden />
-            </IconButton>
-            <IconButton variant="ghost" aria-label="Share">
-              <Share2 aria-hidden />
-            </IconButton>
-          </div>
+        <Section title="React and Next.js">
+          <p>
+            Use the same <code>@jungvonmatt/ui</code> import in React and Next.js
+            App Router applications. There is no separate server-only entry point.
+            Presentational components such as <code>Badge</code>, <code>Card</code>,
+            {" "}<code>Button</code>, and <code>Header</code> are server-compatible.
+            Interactive controls provide their own client boundaries.
+          </p>
+          <p>
+            Pass serializable props from Server Components to Client Components.
+            Define state, event handlers, and router-link renderers in the
+            appropriate Client Component rather than passing functions across
+            that boundary.
+          </p>
         </Section>
 
-        <Section title="Form fields">
-          <div className="form-grid">
-            <Field label="Display name" hint="Shown on cards and exports.">
-              <Input defaultValue="Ada Lovelace" />
-            </Field>
-            <Field label="Email" error="Required">
-              <Input type="email" placeholder="you@example.com" />
-            </Field>
-            <Field label="Notes" className="form-grid__wide">
-              <Textarea placeholder="Anything to add..." rows={4} />
-            </Field>
-          </div>
-        </Section>
-
-        <Section title="Selection">
-          <div className="selection-grid">
-            <Field label="Favorite color">
-              <Select defaultValue="green">
-                <SelectItem value="green">Green</SelectItem>
-                <SelectItem value="ink">Ink</SelectItem>
-                <SelectItem value="white">White</SelectItem>
-              </Select>
-            </Field>
-            <label className="checkbox-label">
-              <Checkbox checked={checked} onCheckedChange={setChecked} />I agree
-              to the terms
-            </label>
-          </div>
-        </Section>
-
-        <Section
-          title="Boolean toggle"
-          description="Use for binary preferences. Sharp track, round thumb."
-        >
-          <div className="toggle-list">
-            <label>
-              <span>Make visible in list</span>
-              <Toggle checked={toggle} onCheckedChange={setToggle} />
-            </label>
-            <label>
-              <span>Email notifications</span>
-              <Toggle
-                checked={notifications}
-                onCheckedChange={setNotifications}
-              />
-            </label>
-            <label>
-              <span>Disabled</span>
-              <Toggle
-                checked={false}
-                onCheckedChange={() => undefined}
-                disabled
-              />
-            </label>
-          </div>
-        </Section>
-
-        <Section
-          title="Segmented toggles"
-          description="Single select that stays active. Selection is the divider; the active state is always strong."
-        >
-          <ToggleGroup
-            aria-label="Content filter"
-            value={view}
-            onValueChange={setView}
-            items={[
-              { value: "all", label: "All" },
-              { value: "mine", label: "Mine" },
-              { value: "shared", label: "Shared with me" },
-            ]}
-          />
-        </Section>
-
-        <Section
-          title="Dropdown menu"
-          description="Use for grouped, contextual actions. Sharp corners, hairline border, surface item highlight."
-        >
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="secondary">Actions</Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuLabel>Manage</DropdownMenuLabel>
-              <DropdownMenuItem>
-                <Pencil aria-hidden />
-                Edit
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Share2 aria-hidden />
-                Share
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem>
-                <Trash2 aria-hidden />
-                Delete
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </Section>
-
-        <Section title="Color picker">
-          <div className="color-fields">
-            <Field label="Magenta" htmlFor="magenta">
-              <ColorField
-                id="magenta"
-                label="Magenta"
-                value={magenta}
-                onChange={setMagenta}
-              />
-            </Field>
-            <Field label="Accent" htmlFor="accent">
-              <ColorField
-                id="accent"
-                label="Accent"
-                value={accent}
-                onChange={setAccent}
-              />
-            </Field>
-          </div>
-        </Section>
-
-        <Section title="Cards">
-          <div className="cards-grid">
-            <Card>
-              <h3>Soft surface</h3>
-              <p>
-                Default. Used on canvas pages to separate content without
-                borders.
-              </p>
-            </Card>
-            <div className="card-stage">
-              <Card surface="canvas">
-                <h3>Canvas surface</h3>
-                <p>Use within a soft parent area.</p>
-              </Card>
-            </div>
-            <Card surface="hairline">
-              <h3>Hairline</h3>
-              <p>Transparent fill with a subtle structural edge.</p>
-            </Card>
-          </div>
-        </Section>
-
-        <Section
-          title="Selectable cards"
-          description="Tap to select options in single- or multi-pick lists. Selected state uses the strongest contrast."
-        >
-          <div className="selectable-list">
-            <SelectableCard
-              selected={selectedCard === "client"}
-              onClick={() => setSelectedCard("client")}
-              icon={<Building2 aria-hidden />}
-              label="Client / project-based"
-              description="Work that is an external client or specific brief."
-            />
-            <SelectableCard
-              selected={selectedCard === "internal"}
-              onClick={() => setSelectedCard("internal")}
-              icon={<Layers3 aria-hidden />}
-              label="Internal organisation"
-              description="An internal initiative or capability build."
-            />
-          </div>
-        </Section>
-
-        <Section
-          title="Badges"
-          description="Small, fully rounded pills for status, metadata, or role labels. Sentence case."
-        >
-          <div className="badge-rows">
-            <div>
-              <Badge>Default</Badge>
-              <Badge tone="ink">Ink</Badge>
-              <Badge tone="accent">Accent</Badge>
-              <Badge tone="canvas">Canvas</Badge>
-            </div>
-            <div>
-              <Badge>
-                <Check aria-hidden />
-                Admin
-              </Badge>
-              <Badge tone="ink">
-                <Check aria-hidden />
-                Member
-              </Badge>
-              <Badge tone="accent">
-                <Check aria-hidden />
-                Active
-              </Badge>
-            </div>
-          </div>
+        <Section title="Reference and contribution">
+          <ul>
+            <li>
+              Component APIs and examples: <code>@jungvonmatt/ui/components.md</code>.
+            </li>
+            <li>
+              Tokens, typography, fonts, and customization:
+              {" "}<code>@jungvonmatt/ui/styles.md</code>.
+            </li>
+            <li>
+              AI-assisted integration guidance:
+              {" "}<code>node_modules/@jungvonmatt/ui/AGENTS.md</code>.
+            </li>
+            <li>
+              Contributing to the library? Add stories alongside components,
+              run <code>pnpm typecheck</code>, <code>pnpm lint</code>,
+              {" "}<code>pnpm test</code>, and <code>pnpm build</code>, and add a
+              changeset for user-facing package changes.
+            </li>
+          </ul>
+          <p>
+            See the{" "}
+            <a href="https://github.com/jungvonmatt/jvm-ui">
+              GitHub repository
+            </a>
+            {" "}for source, release policies, and issue reporting.
+          </p>
         </Section>
       </div>
     </main>
-  );
-}
-
-export const Overview: Story = {
-  render: () => <DesignSystemOverview />,
+  ),
 };

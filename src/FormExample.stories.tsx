@@ -14,7 +14,7 @@ import {
 } from "./ui";
 
 const meta = {
-  title: "Form",
+  title: "Form Example/Project settings",
   parameters: {
     layout: "fullscreen",
     controls: { disable: true },
@@ -151,5 +151,6 @@ function SettingsFormExample() {
 }
 
 export const Example: Story = {
+  name: "Project settings",
   render: () => <SettingsFormExample />,
 };
