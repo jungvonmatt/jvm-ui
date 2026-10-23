@@ -43,7 +43,7 @@ export function ToggleGroup({
         // Soft track holds the segments. Sharp corners, no border — depth comes
         // from surface contrast, matching inputs/cards. The uniform gap doubles
         // as the segment divider so no hairlines are needed.
-        "inline-flex h-[2.375rem] items-center gap-0.5 bg-surface-soft p-0.5",
+        "inline-flex h-9.5 items-center gap-0.5 bg-surface-soft p-0.5",
         className,
       )}
     >
@@ -53,13 +53,13 @@ export function ToggleGroup({
           value={item.value}
           aria-label={item.icon ? item.label : undefined}
           className={cn(
-            "flex h-full items-center justify-center text-sm font-semibold leading-none transition-colors cursor-pointer select-none",
+            "flex h-full items-center justify-center text-sm font-normal leading-none transition-colors cursor-pointer select-none",
             item.icon ? "aspect-square" : "px-3.5",
             "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
             // Selected: ink fill + canvas text — the system's strongest contrast,
             // matching SelectableCard. Off: transparent (shows track), mute on hover.
             "data-[state=on]:bg-ink data-[state=on]:text-canvas",
-            "data-[state=off]:text-muted-foreground data-[state=off]:font-normal data-[state=off]:hover:bg-surface-mute",
+            "data-[state=off]:text-muted-foreground data-[state=off]:hover:bg-surface-mute",
           )}
         >
           {item.icon ?? item.label}
