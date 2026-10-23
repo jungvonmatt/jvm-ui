@@ -30,7 +30,7 @@ Named exports:
 - Application layout: `Container`, `Header`, `Navigation`
 - Commands: `Button`, `IconButton`
 - Form controls: `Input`, `Textarea`, `Field`, `Select`, `SelectItem`,
-  `Checkbox`, `Toggle`, `ToggleGroup`, `ColorField`
+  `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`, `ToggleGroup`, `ColorField`
 - Content: `Card`, `SelectableCard`, `Badge`
 - Tables: `TableContainer`, `Table`, `TableHeader`, `TableBody`, `TableFooter`,
   `TableRow`, `TableHead`, `TableCell`, `TableCaption`
@@ -80,7 +80,7 @@ Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 - `ToggleGroup` is controlled: provide `value`, `onValueChange`, and `items`.
 - `SelectableCard` requires `selected`; update it from the consumer.
 - `ColorField` requires `id`, `label`, `value`, and `onChange`.
-- `Checkbox` and `Select` support controlled and uncontrolled modes.
+- `Checkbox`, `Select`, and `RadioGroup` support controlled and uncontrolled modes.
 - Compose notifications within `ToastProvider` and render one `ToastViewport`.
   `Toast` supports controlled `open` / `onOpenChange` or `defaultOpen`; no
   imperative toast API is provided.
@@ -94,6 +94,9 @@ Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
   provides a keyboard-focusable horizontal scroll region.
 - Give `Toggle` an `aria-label` when no visible label wraps it.
 - Give `Checkbox` and `Select` accessible labels when no visible label exists.
+- Name `RadioGroup` with `aria-labelledby` or `aria-label` and label each
+  `RadioGroupItem` with a native label or `aria-label`. Use a fieldset and legend
+  for visible group labels rather than wrapping the group in `Field`.
 - Wrap `Input`, `Textarea`, `Select`, or a single `Checkbox` in `Field` to
   connect its label, hint, error, and invalid state automatically.
 - Use `Field.labelAccessory` for a tooltip help button beside a label. Wrap

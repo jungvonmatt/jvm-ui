@@ -396,6 +396,60 @@ consumers can focus it after validation. Each `SelectItem` requires a `value`.
 Supply `aria-label` when no visible label names the trigger. The legacy
 `ariaLabel` prop remains available but is deprecated.
 
+### RadioGroup and RadioGroupItem
+
+A Radix-based single-choice radio group with controlled and uncontrolled state.
+Compose items with native labels; the circular control and dot intentionally
+preserve the familiar radio-button shape.
+
+```tsx
+import { RadioGroup, RadioGroupItem } from "@jungvonmatt/ui";
+
+<fieldset>
+  <legend id="visibility-label">Visibility</legend>
+  <p id="visibility-hint">Choose who can view this project.</p>
+  <RadioGroup
+    name="visibility"
+    defaultValue="private"
+    required
+    aria-labelledby="visibility-label"
+    aria-describedby="visibility-hint"
+  >
+    <label className="flex items-center gap-2">
+      <RadioGroupItem value="private" />
+      Private
+    </label>
+    <label className="flex items-center gap-2">
+      <RadioGroupItem value="public" />
+      Public
+    </label>
+  </RadioGroup>
+</fieldset>;
+```
+
+`RadioGroup` accepts Radix root props, including `value` / `onValueChange`,
+`defaultValue`, `name`, `required`, `disabled`, `orientation`, `dir`, `loop`,
+standard `aria-*` attributes, and `className`. Its forwarded ref targets the
+group's `div`. It defaults to a vertical grid; for a horizontal layout, set
+`orientation="horizontal"` and `className="flex gap-4"`.
+
+`RadioGroupItem` requires a unique `value` and accepts Radix item props, including
+`id`, `disabled`, `required`, standard `aria-*` attributes, and
+`className`; its indicator is supplied internally instead of accepting children.
+Its forwarded ref targets the radio button. Use a wrapping label, a label with
+matching `htmlFor` / `id`, or `aria-label` for each item.
+
+Use `value` and `onValueChange` for controlled state or `defaultValue` for
+uncontrolled state. Radix preserves arrow-key navigation, roving tab focus,
+Space selection, and native form inputs. Only the selected, enabled item is
+submitted under the group's `name`. Disable the group or individual items as
+needed.
+
+Name the group with `aria-labelledby` or `aria-label`. Use a fieldset and legend
+for a visible group label rather than `Field`, which labels a single control.
+Connect hint and error text using `aria-describedby`, and set `aria-invalid`
+on the group when validation fails.
+
 ### Checkbox
 
 A Radix checkbox supporting controlled or uncontrolled state.
