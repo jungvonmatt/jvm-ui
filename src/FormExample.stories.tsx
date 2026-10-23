@@ -14,7 +14,7 @@ import {
 } from "./ui";
 
 const meta = {
-  title: "Form",
+  title: "Form Example/Project settings",
   parameters: {
     layout: "fullscreen",
     controls: { disable: true },
@@ -41,6 +41,11 @@ function SettingsFormExample() {
         }}
       >
         <h1 className="text-headline">Project settings</h1>
+        <p className="text-body">
+          There is no library Form component: use a native <code>&lt;form&gt;</code>
+          {" "}with your preferred form provider. The library handles accessible
+          fields; your app owns form state, validation, and submission.
+        </p>
         <Field
           label="Project name"
           hint="Required. Use the name your team recognises."
@@ -151,5 +156,6 @@ function SettingsFormExample() {
 }
 
 export const Example: Story = {
+  name: "Project settings",
   render: () => <SettingsFormExample />,
 };

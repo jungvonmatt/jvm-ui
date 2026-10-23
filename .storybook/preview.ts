@@ -6,7 +6,16 @@ const preview: Preview = {
   parameters: {
     options: {
       storySort: {
-        order: ["Design System", "Primitives", "Form", "*"],
+        order: [
+          "Design System",
+          ["Overview"],
+          "Foundations",
+          ["Colors", "Typography"],
+          "Primitives",
+          ["Overview", "*"],
+          "Form Example",
+          "*",
+        ],
       },
     },
     controls: {

@@ -125,6 +125,14 @@ pnpm typecheck
 
 Add a `*.stories.tsx` next to each component to develop it in isolation.
 
+Storybook starts with **Design System**, followed by **Foundations** with
+**Colors** and **Typography** pages.
+**Primitives** starts with an **Overview** of the component examples.
+The **Design System** page covers setup, navigation, component conventions,
+accessibility, token customization, React Server Components, and references.
+It sits in the **Design System** group as **Overview**. The **Form Example**
+group follows **Primitives** and contains the **Project settings** form.
+
 ### Packed consumer checks
 
 Run the complete Next.js integration check with Node.js 22 or later:
