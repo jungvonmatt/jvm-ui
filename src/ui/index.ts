@@ -19,6 +19,14 @@ export { UserMenu, type UserMenuProps } from "./UserMenu.js";
 export { Badge, type BadgeProps, type BadgeTone } from "./Badge.js";
 export { SelectableCard, type SelectableCardProps } from "./SelectableCard.js";
 export { Field, type FieldProps } from "./Field.js";
+export { HelpTooltip, type HelpTooltipProps } from "./HelpTooltip.js";
+export {
+  TooltipProvider,
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+  type TooltipContentProps,
+} from "./Tooltip.js";
 export {
   Select,
   SelectItem,

@@ -4,6 +4,11 @@ import "../src/styles/theme.css";
 
 const preview: Preview = {
   parameters: {
+    options: {
+      storySort: {
+        order: ["Design System", "Primitives", "Form", "*"],
+      },
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,

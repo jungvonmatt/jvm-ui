@@ -250,18 +250,125 @@ import { Field, Input } from "@jungvonmatt/ui";
 </Field>;
 ```
 
-| Prop       | Type        | Required |
-| ---------- | ----------- | -------- |
-| `label`    | `string`    | yes      |
-| `htmlFor`  | `string`    | no       |
-| `children` | `ReactNode` | yes      |
-| `hint`     | `string`    | no       |
-| `error`    | `string`    | no       |
+| Prop             | Type        | Required |
+| ---------------- | ----------- | -------- |
+| `label`          | `string`    | yes      |
+| `labelAccessory` | `ReactNode` | no       |
+| `htmlFor`        | `string`    | no       |
+| `children`       | `ReactNode` | yes      |
+| `hint`           | `string`    | no       |
+| `error`          | `string`    | no       |
 
 `Field` generates its associations by default. Set `htmlFor` when a control
 needs a specific ID, and pass the same value as the control's `id`. Explicit
 `aria-describedby` values on a control are appended to Field's supporting-text
 IDs, while an explicit `aria-invalid` value takes precedence.
+
+Use `labelAccessory` for a tooltip help button beside the label. The accessory
+is outside the `label`, so it does not become part of the control's accessible
+name or interfere with clicking the label to focus the control.
+
+### HelpTooltip
+
+A reusable help button with a consistent info icon, compact trigger sizing,
+and tooltip content. Use it in `Field.labelAccessory` rather than defining a
+local help component. Wrap the form in one shared `TooltipProvider`.
+
+`label` is the button's complete accessible name, such as `"About visibility"`;
+the package does not add an English prefix. `children` is the non-interactive
+tooltip content. `className` and the forwarded ref target the button.
+`contentProps` forwards tooltip content options such as `side`, `align`, and
+`className`. Other button props, including `disabled`, are forwarded; its type
+is always `"button"` so it cannot accidentally submit a form.
+
+```tsx
+import { Field, Input, HelpTooltip, TooltipProvider } from "@jungvonmatt/ui";
+
+<TooltipProvider delayDuration={200}>
+  <Field
+    label="Project name"
+    labelAccessory={
+      <HelpTooltip label="About project names">
+        Use the name your team recognises.
+      </HelpTooltip>
+    }
+  >
+    <Input name="projectName" />
+  </Field>
+</TooltipProvider>;
+```
+
+Edit `HelpTooltip` in the library to change the default help-button appearance
+consistently across consumers. The lower-level tooltip primitives below remain
+available for custom triggers.
+
+### Tooltip
+
+Radix-based contextual help. Wrap a form or application in one `TooltipProvider`
+to share hover delays, then compose `Tooltip`, `TooltipTrigger`, and
+`TooltipContent`. The content supports rich, non-interactive React children,
+renders in a portal, and includes an arrow. It uses ink/canvas tokens, sharp
+corners, a 6px side offset, and viewport-constrained dimensions.
+
+```tsx
+import { Info } from "lucide-react";
+import {
+  Field,
+  IconButton,
+  Select,
+  SelectItem,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@jungvonmatt/ui";
+
+<TooltipProvider delayDuration={200}>
+  <Field
+    label="Visibility"
+    hint="Controls who can view this project."
+    labelAccessory={
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <IconButton aria-label="About visibility" className="size-7">
+            <Info aria-hidden className="size-3.5" />
+          </IconButton>
+        </TooltipTrigger>
+        <TooltipContent>
+          Private projects are visible only to you. Restricted projects are
+          visible to assigned team members.
+        </TooltipContent>
+      </Tooltip>
+    }
+  >
+    <Select name="visibility" defaultValue="restricted">
+      <SelectItem value="private">Private</SelectItem>
+      <SelectItem value="restricted">Restricted</SelectItem>
+      <SelectItem value="public">Public</SelectItem>
+    </Select>
+  </Field>
+</TooltipProvider>;
+```
+
+| Component         | Props                                                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| `TooltipProvider` | Radix provider props, including `delayDuration`, `skipDelayDuration`, and `disableHoverableContent` |
+| `Tooltip`         | Radix root props, including `open`, `defaultOpen`, and `onOpenChange`                               |
+| `TooltipTrigger`  | Radix trigger props, including `asChild` and native button props                                    |
+| `TooltipContent`  | Radix content props, including `side`, `align`, `sideOffset`, `className`, and forwarded ref        |
+
+Tooltips appear on hover or keyboard focus and dismiss with Escape. Use a
+focusable, accessibly named trigger; `IconButton` defaults to `type="button"`
+so help does not submit a form. With `asChild`, custom triggers must forward
+their props and ref. Keep the default hoverable-content behavior so users can
+move the pointer onto the tooltip. Keep links, buttons, and other interactive
+content out of tooltips. Put essential instructions in `Field.hint` instead of
+relying on hover-only help, particularly on touch devices.
+
+In Storybook, **Form / Example** demonstrates a complete
+responsive form with text inputs, selects, rich tooltips, a textarea, a toggle,
+a checkbox, native required-field validation, and a local submit confirmation.
+The application remains responsible for persistence and server-side validation.
 
 ### Select and SelectItem
 

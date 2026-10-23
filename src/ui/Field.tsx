@@ -11,6 +11,7 @@ import { cn } from "../lib/utils.js";
 
 export interface FieldProps {
   label: string;
+  labelAccessory?: ReactNode;
   htmlFor?: string;
   hint?: string;
   error?: string;
@@ -50,6 +51,7 @@ export function useFieldControlProps({
 
 export function Field({
   label,
+  labelAccessory,
   htmlFor,
   hint,
   error,
@@ -67,9 +69,15 @@ export function Field({
       value={{ controlId, describedBy, invalid: Boolean(error) }}
     >
       <div className={cn("flex flex-col gap-1.5", className)}>
-        <label htmlFor={controlId} className="text-sm font-medium text-ink">
-          {label}
-        </label>
+        <div className="flex items-center gap-1.5">
+          <label
+            htmlFor={controlId}
+            className="uppercase opacity-60 text-xs text-ink font-medium tracking-[0.2em]"
+          >
+            {label}
+          </label>
+          {labelAccessory}
+        </div>
         {children}
         {hint ? (
           <p id={hintId} className="text-xs text-muted-foreground">

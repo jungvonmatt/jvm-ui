@@ -32,6 +32,7 @@ Named exports:
 - Form controls: `Input`, `Textarea`, `Field`, `Select`, `SelectItem`,
   `Checkbox`, `Toggle`, `ToggleGroup`, `ColorField`
 - Content: `Card`, `SelectableCard`, `Badge`
+- Contextual help: `HelpTooltip`, `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`
 - Menus: `UserMenu`, `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
   `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
   `DropdownMenuSeparator`
@@ -84,6 +85,11 @@ Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 - Give `Checkbox` and `Select` accessible labels when no visible label exists.
 - Wrap `Input`, `Textarea`, `Select`, or a single `Checkbox` in `Field` to
   connect its label, hint, error, and invalid state automatically.
+- Use `Field.labelAccessory` for a tooltip help button beside a label. Wrap
+  the form in one `TooltipProvider` and use `HelpTooltip` with a complete
+  accessible `label` (such as `"About visibility"`) and non-interactive children.
+  Use the lower-level tooltip primitives only for custom triggers. Keep essential
+  instructions in `Field.hint`; tooltips must not be the only source of them.
 - When setting `Field.htmlFor` explicitly, give the child control the same `id`.
 - Use standard `aria-*` props on `Select`; use `aria-label` when no `Field` or
   other visible label names it.
