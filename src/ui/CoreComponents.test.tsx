@@ -17,6 +17,7 @@ import {
 } from "./DropdownMenu";
 import { IconButton } from "./IconButton";
 import { Input } from "./Input";
+import { PageHeader } from "../index";
 import { SelectableCard } from "./SelectableCard";
 import { Textarea } from "./Textarea";
 import { Toggle } from "./Toggle";
@@ -72,6 +73,52 @@ describe("Container", () => {
     );
     expect(container).not.toHaveClass("px-6");
     expect(ref.current).toBe(container);
+  });
+});
+
+describe("PageHeader", () => {
+  it("renders the page title, supporting text, and action children", () => {
+    render(
+      <PageHeader
+        title="Your Clippers"
+        eyebrow="Dashboard"
+        description="14 Clippers visible."
+      >
+        <Button>New</Button>
+      </PageHeader>,
+    );
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Your Clippers" }),
+    ).toHaveClass("text-headline");
+    expect(screen.getByText("Dashboard")).toBeInTheDocument();
+    expect(screen.getByText("14 Clippers visible.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "New" })).toBeInTheDocument();
+  });
+
+  it("omits optional content and forwards native props, className, and ref", async () => {
+    const ref = createRef<HTMLElement>();
+    render(
+      <main>
+        <PageHeader
+          ref={ref}
+          title="Projects"
+          id="page-header"
+          className="gap-4"
+        />
+      </main>,
+    );
+
+    const header = screen
+      .getByRole("heading", { name: "Projects" })
+      .closest("header")!;
+    expect(ref.current).toBe(header);
+    expect(header).toHaveAttribute("id", "page-header");
+    expect(header).toHaveClass("gap-4");
+    expect(header).not.toHaveClass("gap-6");
+    expect(header.children).toHaveLength(1);
+    expect(header.querySelector("p")).toBeNull();
+    expect((await axe(header)).violations).toEqual([]);
   });
 });
 

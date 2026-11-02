@@ -34,12 +34,14 @@
 :root {
   --font-body: system-ui, -apple-system, sans-serif;
   --font-headline: system-ui, -apple-system, sans-serif;
+  --font-size-hero: 6rem;
   --font-size-display: 3.5rem;
   --font-size-headline: 2rem;
   --font-size-title: 1.25rem;
   --font-size-body: 1rem;
   --font-size-small: 0.875rem;
   --font-weight-headline: 700;
+  --line-height-hero: 1;
   --line-height-display: 1.1;
   --line-height-headline: 1.2;
   --text-transform-headline: none;
@@ -57,8 +59,14 @@
     color: var(--color-ink);
   }
 
-  .text-display {
+  .text-hero {
     font-family: var(--font-headline);
+    font-weight: var(--font-weight-headline);
+    font-size: var(--font-size-hero);
+    line-height: var(--line-height-hero);
+    text-transform: var(--text-transform-headline);
+  }
+  .text-display {
     font-weight: var(--font-weight-headline);
     font-size: var(--font-size-display);
     line-height: var(--line-height-display);
@@ -66,7 +74,6 @@
   }
 
   .text-headline {
-    font-family: var(--font-headline);
     font-weight: var(--font-weight-headline);
     font-size: var(--font-size-headline);
     line-height: var(--line-height-headline);
@@ -89,6 +96,20 @@
     font-weight: 400;
     font-size: var(--font-size-small);
     line-height: 1.5;
+  }
+
+  .text-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  .font-hero {
+    font-family: var(--font-hero);
+    font-weight: var(--font-weight-hero);
+    text-transform: uppercase;
   }
 
   /* ---- Buttons: no borders, no uppercase, sharp corners ---- */

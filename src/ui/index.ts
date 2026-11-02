@@ -16,6 +16,7 @@ export {
   type TableContainerProps,
 } from "./Table.js";
 export { Container, type ContainerProps } from "./Container.js";
+export { PageHeader, type PageHeaderProps } from "./PageHeader.js";
 export {
   Header,
   type HeaderBrandLinkProps,

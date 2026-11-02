@@ -151,6 +151,10 @@ export function TypographyContent() {
     >
       <div className="type-specimen">
         <div className="type-specimen__row">
+          <p className="text-hero">Hero 96</p>
+          <code>.text-hero</code>
+        </div>
+        <div className="type-specimen__row">
           <p className="text-display">Display 56</p>
           <code>.text-display</code>
         </div>
@@ -174,9 +178,13 @@ export function TypographyContent() {
           </p>
           <code>.text-small</code>
         </div>
+        <div className="type-specimen__row">
+          <p className="text-eyebrow">Eyebrow 11 — Eyebrows, labels.</p>
+          <code>.text-eyebrow</code>
+        </div>
         <p className="type-note">
-          Carloschi body uses weights 400 / 600. Display and headline styles
-          use Carloschi Headline at weight 900 and are uppercase.
+          Carloschi body uses weights 400 / 600. Hero uses Carloschi Headline at
+          weight 900 and is fixed uppercase.
         </p>
       </div>
     </Section>
