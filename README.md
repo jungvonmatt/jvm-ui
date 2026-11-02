@@ -178,7 +178,7 @@ This builds and packs the library, installs it into a temporary clean Next.js
 App Router application, and production-builds the app with Tailwind CSS v4.
 Chromium checks the theme, reset, bundled font loading, hydration, form
 validation and submission, and header and dialog usability on narrow and short
-viewports. The server-rendered Header composes client Navigation and UserMenu
+viewports. The server-rendered Header composes client Navigation, AppSwitcher, and UserMenu
 controls, with Next.js link navigation, active-route updates, account actions,
 and keyboard focus restoration verified against the packed package.
 Browser errors and failed asset requests fail the check.
@@ -200,7 +200,7 @@ versions, plus the pre-1.0 stability and migration policies, are documented in
 
 `Button`, `IconButton`, `Input`, `Textarea`, `Card`, `Badge`, `SelectableCard`,
 `Field`, `Select`, `ColorField`, `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`, `ToggleGroup`,
-`DropdownMenu`, `UserMenu`, `Navigation`, `Header`, `ToastProvider`, `Toast`,
+`DropdownMenu`, `AppSwitcher`, `UserMenu`, `Navigation`, `Header`, `ToastProvider`, `Toast`,
 `ToastViewport`, `ToastTitle`, `ToastDescription`, `ToastAction`, `ToastClose`.
 
 - [Component API and usage](src/ui/README.md)

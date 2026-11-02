@@ -4,6 +4,7 @@ import {
   type ReactNode,
 } from "react";
 import { cn } from "../lib/utils.js";
+import { AppSwitcher, type AppSwitcherProps } from "./AppSwitcher.js";
 import { Logo } from "./Logo.js";
 
 export interface HeaderBrandLinkProps {
@@ -22,6 +23,7 @@ export interface HeaderProps extends Omit<
   brandLabel?: string;
   brand?: ReactNode;
   navigation?: ReactNode;
+  appSwitcher?: AppSwitcherProps;
   userMenu?: ReactNode;
   renderBrandLink?: (props: HeaderBrandLinkProps) => ReactNode;
 }
@@ -36,6 +38,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
         ? `Jung von Matt — ${productName}`
         : productName,
       navigation,
+      appSwitcher,
       userMenu,
       renderBrandLink,
       className,
@@ -43,6 +46,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
     },
     ref,
   ) => {
+    const hasAppSwitcher = appSwitcher !== undefined && appSwitcher.items.length > 0;
     const brandLinkProps: HeaderBrandLinkProps = {
       href: homeHref,
       "aria-label": brandLabel,
@@ -71,7 +75,10 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
         className={cn("border-b border-hairline bg-canvas text-ink", className)}
         {...props}
       >
-        <div className="flex min-h-16 flex-wrap items-center gap-x-8 px-4">
+        <div className={cn(
+          "flex min-h-16 flex-wrap items-center gap-x-8 px-4",
+          hasAppSwitcher && "gap-x-3 sm:gap-x-8",
+        )}>
           {renderBrandLink
             ? renderBrandLink(brandLinkProps)
             : <a {...brandLinkProps} />}
@@ -80,8 +87,11 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
               {navigation}
             </div>
           )}
-          {userMenu && (
-            <div className="ml-auto flex h-16 items-center">{userMenu}</div>
+          {(hasAppSwitcher || userMenu) && (
+            <div className="ml-auto flex h-16 items-center gap-2">
+              {hasAppSwitcher && <AppSwitcher {...appSwitcher} />}
+              {userMenu}
+            </div>
           )}
         </div>
       </header>

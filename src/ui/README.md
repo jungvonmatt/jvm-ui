@@ -50,7 +50,7 @@ them. Native props and the forwarded ref target the selected element.
 ### Header
 
 A server-compatible application header with the JvM logo, product-name home
-link, and slots for navigation and an account menu. It uses a canvas surface
+link, an optional app switcher, and slots for navigation and an account menu. It uses a canvas surface
 with a hairline bottom border and a minimum 64px main row. Below `sm`,
 navigation moves to a full-width row beneath the branding and account menu.
 
@@ -96,6 +96,7 @@ import {
 | `brandLabel`      | `string`                                     | no       |
 | `brand`           | `ReactNode` (use `null` to omit the logo)    | no       |
 | `navigation`      | `ReactNode`                                  | no       |
+| `appSwitcher`     | `AppSwitcherProps`                            | no       |
 | `userMenu`        | `ReactNode`                                  | no       |
 | `renderBrandLink` | `(props: HeaderBrandLinkProps) => ReactNode` | no       |
 | remaining props   | Native `header` props, except `children`     | no       |
@@ -107,6 +108,32 @@ is supplied, the default accessible name is just `productName`.
 Set `brandLabel` to customize or translate its accessible name. The default logo and
 divider are decorative. `className`, native header props, and the forwarded ref
 target the outer `header`. Omitted slots do not render empty wrappers.
+
+Set `appSwitcher` to show a nine-dot app launcher immediately before the account
+menu (or on its own when there is no account menu):
+
+```tsx
+<Header
+  productName="Offers"
+  homeHref="/"
+  appSwitcher={{
+    "aria-label": "Switch apps",
+    items: [
+      { href: "https://offers.example.com", label: "Offers" },
+      { href: "https://assets.example.com", label: "Assets" },
+      {
+        href: "https://people.example.com",
+        label: "People",
+        icon: <img src="/people.svg" alt="" />,
+      },
+    ],
+  }}
+/>
+```
+
+The app list is supplied by the consuming application; fetching, permissions,
+and filtering remain in the application. An empty list hides the switcher.
+See `AppSwitcher` below for item details and keyboard behavior.
 
 CSS theme selection does not automatically change the header's content.
 For example, pair the whitelabel stylesheet with a product-only header:
@@ -747,6 +774,45 @@ import { Badge } from "@jungvonmatt/ui";
 Badges are intentionally fully rounded; other surfaces retain sharp corners.
 
 ## Menus
+
+### AppSwitcher
+
+A client component with a nine-dot trigger and a three-column menu of app links.
+Use it through `Header.appSwitcher` or import `AppSwitcher` for standalone use:
+
+```tsx
+import { AppSwitcher } from "@jungvonmatt/ui";
+
+<AppSwitcher
+  aria-label="Switch apps"
+  items={[
+    { href: "https://offers.example.com", label: "Offers" },
+    { href: "https://assets.example.com", label: "Assets" },
+  ]}
+/>;
+```
+
+| Prop | Type | Required / default |
+| ---- | ---- | ------------------ |
+| `items` | `readonly AppSwitcherItem[]` | required |
+| `aria-label` | `string` | required; names the trigger and menu |
+| `newTabLabel` | `string` | `"Opens in a new tab"`; screen-reader text appended to each app name |
+| remaining props | Native button props, except `children` and `type` | optional |
+
+Each item has a unique `href`, a `label`, and an optional `icon: ReactNode`.
+Icons are decorative; labels name the links. Without an icon, the first
+character of the label is displayed. Supply non-interactive icons and non-empty
+labels. All app links open in a new tab with `rel="noopener noreferrer"`.
+Translate `aria-label`, app labels, and `newTabLabel` in the consuming application.
+
+The trigger supports Enter, Space, and ArrowDown. The visual grid retains standard
+menu keyboard behavior: Up/Down move through apps in source order, Home/End jump
+to the first/last item, and typing searches by label. Escape or clicking outside
+dismisses the menu; Escape and app selection return focus to the trigger.
+The panel is viewport-constrained and scrolls for long lists. An empty list
+renders nothing. `className`, native button props, and the forwarded ref target
+the trigger. From Server Components, pass serializable item data or
+server-rendered icon elements, not icon component functions or event handlers.
 
 ### UserMenu
 

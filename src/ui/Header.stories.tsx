@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { LogOut, User } from "lucide-react";
+import { FileText, Folder, LogOut, Users, User } from "lucide-react";
 import { DropdownMenuItem, DropdownMenuSeparator } from "./DropdownMenu";
 import { Header } from "./Header";
 import { Navigation } from "./Navigation";
@@ -60,6 +60,24 @@ export const WithoutNavigation: Story = {
 
 export const WithoutUserMenu: Story = {
   args: { userMenu: null },
+};
+
+export const WithAppSwitcher: Story = {
+  args: {
+    appSwitcher: {
+      "aria-label": "Switch apps",
+      items: [
+        { href: "https://offers.example.com", label: "Offers", icon: <FileText /> },
+        { href: "https://assets.example.com", label: "Assets", icon: <Folder /> },
+        { href: "https://people.example.com", label: "People", icon: <Users /> },
+        { href: "https://projects.example.com", label: "Projects" },
+      ],
+    },
+  },
+};
+
+export const AppSwitcherWithoutUserMenu: Story = {
+  args: { ...WithAppSwitcher.args, userMenu: null },
 };
 
 export const LongProductName: Story = {

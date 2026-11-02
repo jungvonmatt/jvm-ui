@@ -67,6 +67,7 @@ async function assertRscBoundaries() {
   }
 
   for (const component of [
+    "AppSwitcher",
     "Field",
     "Input",
     "Textarea",
@@ -98,6 +99,7 @@ async function assertRscBoundaries() {
     join(rootDirectory, "dist/index.cjs"),
   );
   for (const component of [
+    "AppSwitcher",
     "Badge",
     "Button",
     "Card",
