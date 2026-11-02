@@ -11,7 +11,7 @@ Import React components from `@jungvonmatt/ui`.
 
 Use this single import path in React 18 and Next.js App Router applications.
 Do not create or use separate server-only imports. `Badge`, `Card`, `Logo`,
-`Button`, `IconButton`, and `Header` are server-compatible. Interactive controls have
+`Button`, `IconButton`, `Header`, and `PageHeader` are server-compatible. Interactive controls have
 their own React Server Component client boundaries; pass serializable data to
 them from Server Components.
 
@@ -32,7 +32,7 @@ does not declare or load Carloschi fonts. Semantic status colors are retained.
 
 Named exports:
 
-- Application layout: `Container`, `Header`, `Navigation`
+- Application layout: `Container`, `Header`, `PageHeader`, `Navigation`
 - Commands: `Button`, `IconButton`
 - Form controls: `Input`, `Textarea`, `Field`, `Select`, `SelectItem`,
   `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`, `ToggleGroup`, `ColorField`
@@ -64,6 +64,9 @@ as `main` or `section`, and use `className` to extend or override utilities.
 
 Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 
+- `PageHeader` requires `title` and renders the page's `h1`. Supply optional
+  `eyebrow` and `description` strings, and pass actions as `children`. Actions
+  sit on the right at `sm` and above, and stack below the text on smaller screens.
 - `Header` requires `productName` and `homeHref`. Supply `Navigation` and
   `UserMenu` through its optional `navigation` and `userMenu` slots. It owns the
   logo, product-name link, and responsive layout.

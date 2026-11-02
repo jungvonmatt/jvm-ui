@@ -18,7 +18,7 @@ HTML props are forwarded unless noted otherwise.
 
 Import every component from `@jungvonmatt/ui`, including in Next.js App Router
 applications; no component subpath imports are required. `Badge`, `Card`, `Container`,
-`Logo`, `Button`, `IconButton`, `Header`, and the native table components are server-compatible. Interactive controls
+`Logo`, `Button`, `IconButton`, `Header`, `PageHeader`, and the native table components are server-compatible. Interactive controls
 have their own client boundaries, so pass only serializable props to them from
 Server Components.
 
@@ -94,7 +94,7 @@ import {
 | `productName`     | `string`                                     | yes      |
 | `homeHref`        | `string`                                     | yes      |
 | `brandLabel`      | `string`                                     | no       |
-| `brand`           | `ReactNode` (use `null` to omit the logo)     | no       |
+| `brand`           | `ReactNode` (use `null` to omit the logo)    | no       |
 | `navigation`      | `ReactNode`                                  | no       |
 | `userMenu`        | `ReactNode`                                  | no       |
 | `renderBrandLink` | `(props: HeaderBrandLinkProps) => ReactNode` | no       |
@@ -136,6 +136,42 @@ define it on the side where the header is rendered.
 Use it at application level for a banner landmark. Within an `article` or
 `section`, it follows native HTML header semantics instead.
 This composed API replaces the initial unstyled, children-only scaffold.
+
+### PageHeader
+
+A server-compatible page heading with optional supporting text and action
+children. It renders an `h1`; use one per page inside your main content.
+Actions align to the bottom right at `sm` and above, and stack beneath the
+text on smaller screens. The component adds no surface, border, or outer padding.
+
+```tsx
+import { Button, PageHeader } from "@jungvonmatt/ui";
+import { Plus } from "lucide-react";
+
+<PageHeader
+  eyebrow="Dashboard"
+  title="Your Clippers"
+  description="Hi Alastair - 14 Clippers visible."
+>
+  <Button>
+    <Plus aria-hidden className="size-4" />
+    New
+  </Button>
+</PageHeader>;
+```
+
+| Prop            | Type                  | Required |
+| --------------- | --------------------- | -------- |
+| `title`         | `string`              | yes      |
+| `eyebrow`       | `string`              | no       |
+| `description`   | `string`              | no       |
+| `children`      | `ReactNode` (actions) | no       |
+| remaining props | Native `header` props | no       |
+
+`className`, native props, and the forwarded ref target the outer `header`.
+The title combines `text-headline` with `font-headline`; optional content
+does not render empty wrappers. Place interactive action handlers in a Client
+Component when using React Server Components.
 
 ### Navigation
 
@@ -597,8 +633,14 @@ Every component forwards its ref, `className`, and native element props.
 
 ```tsx
 import {
-  TableContainer, Table, TableCaption, TableHeader, TableBody,
-  TableRow, TableHead, TableCell,
+  TableContainer,
+  Table,
+  TableCaption,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
 } from "@jungvonmatt/ui";
 
 <TableContainer aria-label="Recent invoices">
@@ -607,7 +649,9 @@ import {
     <TableHeader>
       <TableRow>
         <TableHead scope="col">Invoice</TableHead>
-        <TableHead scope="col" className="text-right">Amount</TableHead>
+        <TableHead scope="col" className="text-right">
+          Amount
+        </TableHead>
       </TableRow>
     </TableHeader>
     <TableBody>
@@ -620,17 +664,17 @@ import {
 </TableContainer>;
 ```
 
-| Component | Native element | Purpose |
-| --------- | -------------- | ------- |
-| `TableContainer` | `div` | Optional horizontal scroll region; requires `aria-label` |
-| `Table` | `table` | Full-width table with small body typography |
-| `TableCaption` | `caption` | Visible description below the table |
-| `TableHeader` | `thead` | Column header group with a soft surface |
-| `TableBody` | `tbody` | Data rows |
-| `TableFooter` | `tfoot` | Optional summary rows with a soft surface |
-| `TableRow` | `tr` | Row with a hairline separator |
-| `TableHead` | `th` | Column or row header |
-| `TableCell` | `td` | Data cell |
+| Component        | Native element | Purpose                                                  |
+| ---------------- | -------------- | -------------------------------------------------------- |
+| `TableContainer` | `div`          | Optional horizontal scroll region; requires `aria-label` |
+| `Table`          | `table`        | Full-width table with small body typography              |
+| `TableCaption`   | `caption`      | Visible description below the table                      |
+| `TableHeader`    | `thead`        | Column header group with a soft surface                  |
+| `TableBody`      | `tbody`        | Data rows                                                |
+| `TableFooter`    | `tfoot`        | Optional summary rows with a soft surface                |
+| `TableRow`       | `tr`           | Row with a hairline separator                            |
+| `TableHead`      | `th`           | Column or row header                                     |
+| `TableCell`      | `td`           | Data cell                                                |
 
 Set `scope="col"` for column headers and `scope="row"` for row headers.
 Name a table using `TableCaption`, `aria-label`, or `aria-labelledby`.
@@ -900,8 +944,14 @@ API or managed queue.
 
 import { useState } from "react";
 import {
-  Button, Toast, ToastAction, ToastClose, ToastDescription,
-  ToastProvider, ToastTitle, ToastViewport,
+  Button,
+  Toast,
+  ToastAction,
+  ToastClose,
+  ToastDescription,
+  ToastProvider,
+  ToastTitle,
+  ToastViewport,
 } from "@jungvonmatt/ui";
 
 export function ArchiveProject() {
@@ -910,13 +960,20 @@ export function ArchiveProject() {
 
   return (
     <ToastProvider>
-      <Button onClick={() => { setArchived(true); setOpen(true); }}>
+      <Button
+        onClick={() => {
+          setArchived(true);
+          setOpen(true);
+        }}
+      >
         Archive project
       </Button>
       <p>{archived ? "Archived" : "Active"}</p>
       <Toast open={open} onOpenChange={setOpen}>
         <ToastTitle>Project archived</ToastTitle>
-        <ToastDescription>The project is hidden from active projects.</ToastDescription>
+        <ToastDescription>
+          The project is hidden from active projects.
+        </ToastDescription>
         <div className="flex flex-wrap gap-2">
           <ToastAction
             altText="Restore the project from the archived projects page"
@@ -939,13 +996,13 @@ props are preserved. Styled primitives forward refs, native props, and
 `className`; actions and close controls support `asChild` for composition with
 `Button` or an accessibly labelled `IconButton`.
 
-| Primitive | Key props and defaults |
-| --- | --- |
-| `ToastProvider` | `duration={5000}`, `swipeDirection="right"`, `swipeThreshold={50}`, `label="Notification"` |
-| `Toast` | Controlled `open` / `onOpenChange` or `defaultOpen`; per-toast `duration`; `type="foreground"` |
-| `ToastViewport` | `hotkey={["F8"]}`, `label="Notifications ({hotkey})"`; bottom-right, full width up to `max-w-sm` |
-| `ToastAction` | Required `altText` describing an alternative way to perform the action; clicking closes the toast |
-| `ToastClose` | Supply visible dismiss text or an accessible label for an icon-only control |
+| Primitive       | Key props and defaults                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------- |
+| `ToastProvider` | `duration={5000}`, `swipeDirection="right"`, `swipeThreshold={50}`, `label="Notification"`        |
+| `Toast`         | Controlled `open` / `onOpenChange` or `defaultOpen`; per-toast `duration`; `type="foreground"`    |
+| `ToastViewport` | `hotkey={["F8"]}`, `label="Notifications ({hotkey})"`; bottom-right, full width up to `max-w-sm`  |
+| `ToastAction`   | Required `altText` describing an alternative way to perform the action; clicking closes the toast |
+| `ToastClose`    | Supply visible dismiss text or an accessible label for an icon-only control                       |
 
 The viewport stacks notifications, scrolls on short screens, and keeps 1rem
 padding on narrow screens. Override its placement or size with `className`.
