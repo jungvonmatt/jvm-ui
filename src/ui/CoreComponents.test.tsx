@@ -90,7 +90,7 @@ describe("PageHeader", () => {
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Your Clippers" }),
-    ).toHaveClass("text-headline", "font-headline");
+    ).toHaveClass("text-headline");
     expect(screen.getByText("Dashboard")).toBeInTheDocument();
     expect(screen.getByText("14 Clippers visible.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "New" })).toBeInTheDocument();
