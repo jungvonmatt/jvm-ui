@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.5.0
+
+### Minor Changes
+
+- a04d1de: Add a server-compatible PageHeader with a required title, optional eyebrow and description, and responsive action children.
+
+  Update typography with a new `.text-hero` style and overridable hero size and line-height tokens, plus `.text-eyebrow` styling.
+
+  Breaking: `.text-display` and `.text-headline` now use `--font-body` rather than `--font-headline`. Consumers that need the previous headline font must set the font family explicitly.
+- af21dd3: Add an optional app switcher to Header and export AppSwitcher for standalone use.
+  The nine-dot trigger opens an accessible grid of supplied app icons and names,
+  with links opening in new tabs.
+- 6efc986: Add server-compatible native table primitives: Table, TableHeader, TableBody,
+  TableFooter, TableRow, TableHead, TableCell, and TableCaption. Include token-based
+  styling and an optional TableContainer with a named, keyboard-focusable horizontal
+  scroll region.
+
+  Add component documentation, Storybook examples for default, overflowing, and
+  empty tables, and accessibility and packed Next.js integration coverage. No new
+  dependencies or built-in sorting, filtering, or pagination are introduced.
+- c3c7f0a: Add the opt-in `@jungvonmatt/ui/whitelabel.css` theme with blue accents, neutral surfaces,
+  system fonts, and sentence-case headlines. Share component CSS and Tailwind
+  scanning between both themes while preserving the existing JvM entry point.
+  The whitelabel stylesheet does not declare or reference Carloschi fonts.
+
+  Add an `accent-foreground` token for readable text and control indicators on
+  accent surfaces, preserving ink-on-green in the standard JvM theme.
+
+  Add an optional `Header.brand` slot for custom logos, or `null` for a
+  product-only header. Custom branding defaults the accessible home-link label
+  to the product name; existing JvM branding remains unchanged when omitted.
+- aac11e4: Add Radix-backed RadioGroup and RadioGroupItem primitives with controlled and
+  uncontrolled state, keyboard navigation, native form integration, and token-based
+  styling. Include public prop types, documentation, and Storybook examples.
+
 ## 0.4.0
 
 ### Minor Changes
