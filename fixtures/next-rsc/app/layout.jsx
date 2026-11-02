@@ -17,6 +17,16 @@ export default function RootLayout({ children }) {
           homeHref="/"
           renderBrandLink={(props) => <Link {...props} prefetch={false} />}
           navigation={<AppNavigation />}
+          appSwitcher={{
+            "aria-label": "Switch apps",
+            items: [
+              { href: "/ui", label: "UI", icon: <span>UI</span> },
+              ...Array.from({ length: 20 }, (_, index) => ({
+                href: `/profile?app=${index + 1}`,
+                label: `Application ${index + 1}`,
+              })),
+            ],
+          }}
           userMenu={
             <AppUserMenu
               displayName="Alexandra Morgan-Smith with a longer display name"

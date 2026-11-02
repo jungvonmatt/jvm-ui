@@ -301,6 +301,9 @@ for (const viewport of [
       navigation.getByRole("link", { name: "UI", exact: true }),
     ).toBeFocused();
     await page.keyboard.press("Tab");
+    const switcher = header.getByRole("button", { name: "Switch apps" });
+    await expect(switcher).toBeFocused();
+    await page.keyboard.press("Tab");
     await expect(account).toBeFocused();
     await page.keyboard.press("ArrowDown");
     const menu = page.getByRole("menu", { name: "Account menu" });
@@ -344,6 +347,56 @@ for (const viewport of [
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
     await expect(account).toBeFocused();
+  });
+}
+
+for (const viewport of [
+  { width: 1280, height: 800 },
+  { width: 320, height: 480 },
+  { width: 667, height: 240 },
+]) {
+  test(`opens the server-configured app switcher at ${viewport.width}x${viewport.height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    const trigger = page.getByRole("button", { name: "Switch apps" });
+    await trigger.focus();
+    await page.keyboard.press("ArrowDown");
+    const menu = page.getByRole("menu", { name: "Switch apps" });
+    await expect(menu).toBeVisible();
+    await expect(menu).toHaveCSS("display", "grid");
+    await expect(menu).toHaveCSS("overflow-y", "auto");
+    await expect(menu).toHaveClass(/shadow-none/);
+    const first = menu.getByRole("menuitem", { name: "UI Opens in a new tab", exact: true });
+    await expect(first).toBeFocused();
+    const columns = await menu.evaluate((element) =>
+      globalThis.getComputedStyle(element).gridTemplateColumns.split(" ").length,
+    );
+    expect(columns).toBe(3);
+    const bounds = await menu.boundingBox();
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.y).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width);
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
+    expect(await menu.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+    await page.keyboard.press("End");
+    await expect(menu.getByRole("menuitem").last()).toBeFocused();
+    await expect(menu.getByRole("menuitem").last()).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await expect(first).toHaveAttribute("target", "_blank");
+    await expect(first).toHaveAttribute("rel", "noopener noreferrer");
+    const popupPromise = page.waitForEvent("popup");
+    await first.click();
+    const popup = await popupPromise;
+    await expect(popup).toHaveURL(/\/ui$/);
+    expect(await popup.evaluate(() => globalThis.opener)).toBeNull();
+    await expect(menu).toBeHidden();
+    await expect(page).toHaveURL(/\/$/);
+    await popup.close();
   });
 }
 

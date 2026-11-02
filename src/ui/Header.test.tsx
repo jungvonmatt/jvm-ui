@@ -90,6 +90,39 @@ describe("Header", () => {
     expect(brand.querySelector("svg")).toBeInTheDocument();
   });
 
+  it.each([false, true])("renders a working app switcher with user menu present: %s", async (withUserMenu) => {
+    const user = userEvent.setup();
+    render(
+      <Header
+        productName="Offers"
+        homeHref="/"
+        appSwitcher={{
+          "aria-label": "Switch apps",
+          items: [{ href: "https://assets.example.com", label: "Assets" }],
+        }}
+        userMenu={withUserMenu ? <button>Account menu</button> : undefined}
+      />,
+    );
+    const trigger = screen.getByRole("button", { name: "Switch apps" });
+    expect(trigger.parentElement).toHaveClass("ml-auto");
+    if (withUserMenu) {
+      expect(trigger.nextElementSibling).toBe(screen.getByRole("button", { name: "Account menu" }));
+    }
+    await user.click(trigger);
+    expect(await screen.findByRole("menuitem", { name: /Assets/ }))
+      .toHaveAttribute("target", "_blank");
+  });
+
+  it("omits the action wrapper and stray text for an empty app list", () => {
+    render(
+      <Header productName="Offers" homeHref="/" appSwitcher={{ items: [], "aria-label": "Switch apps" }} />,
+    );
+    const header = screen.getByRole("banner");
+    expect(header.firstElementChild?.children).toHaveLength(1);
+    expect(header).toHaveTextContent(/^Offers$/);
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
   it("omits empty slot wrappers", () => {
     render(<Header productName="Offers" homeHref="/dashboard" />);
 

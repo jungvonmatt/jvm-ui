@@ -29,6 +29,11 @@ export {
   type NavigationProps,
 } from "./Navigation.js";
 export { UserMenu, type UserMenuProps } from "./UserMenu.js";
+export {
+  AppSwitcher,
+  type AppSwitcherItem,
+  type AppSwitcherProps,
+} from "./AppSwitcher.js";
 export { Badge, type BadgeProps, type BadgeTone } from "./Badge.js";
 export { SelectableCard, type SelectableCardProps } from "./SelectableCard.js";
 export { Field, type FieldProps } from "./Field.js";

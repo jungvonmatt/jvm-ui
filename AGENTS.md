@@ -42,7 +42,7 @@ Named exports:
 - Contextual help: `HelpTooltip`, `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`
 - Notifications: `ToastProvider`, `Toast`, `ToastViewport`, `ToastTitle`,
   `ToastDescription`, `ToastAction`, `ToastClose`
-- Menus: `UserMenu`, `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
+- Menus: `AppSwitcher`, `UserMenu`, `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
   `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
   `DropdownMenuSeparator`
 - Dialogs: `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
@@ -70,6 +70,11 @@ Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 - `Header` requires `productName` and `homeHref`. Supply `Navigation` and
   `UserMenu` through its optional `navigation` and `userMenu` slots. It owns the
   logo, product-name link, and responsive layout.
+- Set `Header.appSwitcher` to an object with `items` and an `aria-label` to show
+  a nine-dot app launcher beside the account menu. Each item has `href`, `label`,
+  and an optional decorative `icon`. App links open in new tabs. Supply only apps
+  available to the user; the library does not fetch or authorize the list.
+  `AppSwitcher` is also exported as a standalone client component.
 - `Navigation` is a client component. Provide `items` containing `href` and
   `label`, the current `pathname`, and an `aria-label`. Use `renderLink` for
   router links and forward all supplied link props.
