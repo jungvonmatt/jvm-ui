@@ -199,7 +199,7 @@ versions, plus the pre-1.0 stability and migration policies, are documented in
 ## Components (v1)
 
 `Button`, `IconButton`, `Input`, `Textarea`, `Card`, `Badge`, `SelectableCard`,
-`Field`, `Select`, `ColorField`, `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`, `ToggleGroup`,
+`Field`, `Select`, `Combobox`, `Command`, `ColorField`, `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`, `ToggleGroup`,
 `DropdownMenu`, `AppSwitcher`, `UserMenu`, `Navigation`, `Header`, `ToastProvider`, `Toast`,
 `ToastViewport`, `ToastTitle`, `ToastDescription`, `ToastAction`, `ToastClose`.
 

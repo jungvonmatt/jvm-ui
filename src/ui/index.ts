@@ -65,6 +65,22 @@ export {
   type SelectItemProps,
 } from "./Select.js";
 export { ColorField, type ColorFieldProps } from "./ColorField.js";
+export {
+  Combobox,
+  type ComboboxOption,
+  type ComboboxProps,
+} from "./Combobox.js";
+export {
+  Command,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandGroup,
+  CommandItem,
+  CommandSeparator,
+  type CommandProps,
+  type CommandInputProps,
+} from "./Command.js";
 export { Checkbox, type CheckboxProps } from "./Checkbox.js";
 export {
   RadioGroup,
