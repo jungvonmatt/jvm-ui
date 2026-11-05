@@ -96,7 +96,7 @@ import {
 | `brandLabel`      | `string`                                     | no       |
 | `brand`           | `ReactNode` (use `null` to omit the logo)    | no       |
 | `navigation`      | `ReactNode`                                  | no       |
-| `appSwitcher`     | `AppSwitcherProps`                            | no       |
+| `appSwitcher`     | `AppSwitcherProps`                           | no       |
 | `userMenu`        | `ReactNode`                                  | no       |
 | `renderBrandLink` | `(props: HeaderBrandLinkProps) => ReactNode` | no       |
 | remaining props   | Native `header` props, except `children`     | no       |
@@ -771,7 +771,7 @@ import { FilterChip } from "@jungvonmatt/ui";
   label="Client"
   value="Example GmbH"
   onRemove={() => removeClientFilter()}
-/>
+/>;
 ```
 
 The chip is 28px tall with a sharp, soft-surface treatment. `className` and the
@@ -813,12 +813,12 @@ import { AppSwitcher } from "@jungvonmatt/ui";
 />;
 ```
 
-| Prop | Type | Required / default |
-| ---- | ---- | ------------------ |
-| `items` | `readonly AppSwitcherItem[]` | required |
-| `aria-label` | `string` | required; names the trigger and menu |
-| `newTabLabel` | `string` | `"Opens in a new tab"`; screen-reader text appended to each app name |
-| remaining props | Native button props, except `children` and `type` | optional |
+| Prop            | Type                                              | Required / default                                                   |
+| --------------- | ------------------------------------------------- | -------------------------------------------------------------------- |
+| `items`         | `readonly AppSwitcherItem[]`                      | required                                                             |
+| `aria-label`    | `string`                                          | required; names the trigger and menu                                 |
+| `newTabLabel`   | `string`                                          | `"Opens in a new tab"`; screen-reader text appended to each app name |
+| remaining props | Native button props, except `children` and `type` | optional                                                             |
 
 Each item has a unique `href`, a `label`, and an optional `icon: ReactNode`.
 Icons are decorative; labels name the links. Without an icon, the first
