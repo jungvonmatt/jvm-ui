@@ -36,6 +36,7 @@ export {
   type AppSwitcherProps,
 } from "./AppSwitcher.js";
 export { Badge, type BadgeProps, type BadgeTone } from "./Badge.js";
+export { FilterChip, type FilterChipProps } from "./FilterChip.js";
 export { SelectableCard, type SelectableCardProps } from "./SelectableCard.js";
 export { Field, type FieldProps } from "./Field.js";
 export { HelpTooltip, type HelpTooltipProps } from "./HelpTooltip.js";
@@ -98,10 +99,20 @@ export {
   DropdownMenuTrigger,
   DropdownMenuPortal,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuCheckboxItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   type DropdownMenuContentProps,
+  type DropdownMenuItemProps,
+  type DropdownMenuLabelProps,
+  type DropdownMenuSubTriggerProps,
 } from "./DropdownMenu.js";
 export {
   Dialog,

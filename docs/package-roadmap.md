@@ -31,11 +31,13 @@ It provides:
 - Commands: `Button`, `IconButton`
 - Forms: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`, `SelectItem`, `Combobox`, `ColorField`,
   `Checkbox`, `Toggle`, `ToggleGroup`
-- Content: `Card`, `SelectableCard`, `Badge`
+- Content: `Card`, `FilterChip`, `SelectableCard`, `Badge`
 - Menus: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
-  `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
-  `DropdownMenuSeparator`, `Command`, `CommandInput`, `CommandList`,
-  `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandSeparator`
+  `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem`,
+  `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`,
+  `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`,
+  `DropdownMenuLabel`, `DropdownMenuSeparator`, `Command`, `CommandInput`,
+  `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandSeparator`
 - Dialogs: `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
   `DialogOverlay`, `DialogContent`, `DialogTitle`, `DialogDescription`,
   `AlertDialog`, `AlertDialogTrigger`, `AlertDialogPortal`,

@@ -34,19 +34,31 @@ Named exports:
 
 - Application layout: `Container`, `Header`, `PageHeader`, `Navigation`
 - Commands: `Button`, `IconButton`
+  <<<<<<< HEAD
 - Form controls: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`,
   `SelectItem`, `Combobox`, `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`,
   `ToggleGroup`, `ColorField`
-- Content: `Card`, `SelectableCard`, `Badge`
+- # Content: `Card`, `SelectableCard`, `Badge`
+- Form controls: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`, `SelectItem`,
+  `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`, `ToggleGroup`, `ColorField`
+- Content: `Card`, `FilterChip`, `SelectableCard`, `Badge`
+  > > > > > > > main
 - Tables: `TableContainer`, `Table`, `TableHeader`, `TableBody`, `TableFooter`,
   `TableRow`, `TableHead`, `TableCell`, `TableCaption`
 - Contextual help: `HelpTooltip`, `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`
 - Notifications: `ToastProvider`, `Toast`, `ToastViewport`, `ToastTitle`,
   `ToastDescription`, `ToastAction`, `ToastClose`
 - Menus: `AppSwitcher`, `UserMenu`, `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
+  <<<<<<< HEAD
   `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
   `DropdownMenuSeparator`, `Command`, `CommandInput`, `CommandList`,
   `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandSeparator`
+  =======
+  `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem`,
+  `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`,
+  `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`,
+  `DropdownMenuLabel`, `DropdownMenuSeparator`
+  > > > > > > > main
 - Dialogs: `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
   `DialogOverlay`, `DialogContent`, `DialogTitle`, `DialogDescription`,
   `AlertDialog`, `AlertDialogTrigger`, `AlertDialogPortal`,
@@ -59,6 +71,9 @@ text commands and `IconButton` only for familiar icon-only commands. Use
 `ToggleGroup` for one-of-many segmented choices. Use `Combobox` instead of
 `Select` when users need to search a long option list, and compose `Command`
 primitives for searchable menus such as filters inside `DropdownMenuContent`.
+In menus, use `DropdownMenuRadioItem` or `DropdownMenuCheckboxItem` for
+selectable options rather than toggling a check icon on `DropdownMenuItem`; set
+`inset` on plain items and labels to align them with selection items.
 
 ## Application layout
 
