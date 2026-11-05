@@ -34,7 +34,7 @@ Named exports:
 
 - Application layout: `Container`, `Header`, `PageHeader`, `Navigation`
 - Commands: `Button`, `IconButton`
-- Form controls: `Input`, `Textarea`, `Field`, `Select`, `SelectItem`,
+- Form controls: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`, `SelectItem`,
   `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`, `ToggleGroup`, `ColorField`
 - Content: `Card`, `FilterChip`, `SelectableCard`, `Badge`
 - Tables: `TableContainer`, `Table`, `TableHeader`, `TableBody`, `TableFooter`,

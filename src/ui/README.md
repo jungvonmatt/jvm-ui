@@ -323,6 +323,40 @@ import { Input, Textarea } from "@jungvonmatt/ui";
 <Textarea id="notes" rows={4} placeholder="Notes" />
 ```
 
+### SearchInput
+
+A controlled search field with a leading search icon, optional shortcut hint,
+debounced callback, and clear button. It forwards native input attributes such
+as `name`, so a named field can still submit through a regular GET form.
+
+```tsx
+import { SearchInput } from "@jungvonmatt/ui";
+
+<SearchInput
+  aria-label="Search offers"
+  name="q"
+  value={query}
+  onValueChange={setQuery}
+  onDebouncedChange={applyQuery}
+  shortcut="/"
+  clearable
+  placeholder="PSP number, Project, Client"
+/>;
+```
+
+`value` and `onValueChange` are required. `onValueChange` runs immediately;
+`onDebouncedChange` runs after `debounceMs` (250 ms by default) when the value
+changes. `Escape` clears a non-empty value. Set `clearable` to show a separate
+clear button, and `clearLabel` to localize its accessible name. `shortcut`
+shows a keyboard hint and focuses the field when pressed outside inputs,
+textareas, selects, and editable content; modifier-key combinations are ignored.
+The shortcut defaults to no key. When not wrapped in `Field`, provide either
+`aria-label` or `label`; `label` renders a visually hidden native label.
+`SearchInput` also works inside `Field`.
+
+The forwarded ref targets the native search input. `id`, `name`, `disabled`,
+placeholder, and other native input attributes are forwarded.
+
 ### Field
 
 Associates a visible label and optional supporting text with a form control.

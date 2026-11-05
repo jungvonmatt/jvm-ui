@@ -29,7 +29,7 @@ It provides:
 ### Exported components
 
 - Commands: `Button`, `IconButton`
-- Forms: `Input`, `Textarea`, `Field`, `Select`, `SelectItem`, `ColorField`,
+- Forms: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`, `SelectItem`, `ColorField`,
   `Checkbox`, `Toggle`, `ToggleGroup`
 - Content: `Card`, `FilterChip`, `SelectableCard`, `Badge`
 - Menus: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,

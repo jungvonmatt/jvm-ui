@@ -218,6 +218,9 @@
   .textarea::placeholder {
     color: var(--color-muted-foreground);
   }
+  .search-input::-webkit-search-cancel-button {
+    display: none;
+  }
   .input:disabled,
   .select:disabled,
   .textarea:disabled {
