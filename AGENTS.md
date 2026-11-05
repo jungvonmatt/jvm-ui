@@ -43,8 +43,10 @@ Named exports:
 - Notifications: `ToastProvider`, `Toast`, `ToastViewport`, `ToastTitle`,
   `ToastDescription`, `ToastAction`, `ToastClose`
 - Menus: `AppSwitcher`, `UserMenu`, `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
-  `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
-  `DropdownMenuSeparator`
+  `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem`,
+  `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`,
+  `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`,
+  `DropdownMenuLabel`, `DropdownMenuSeparator`
 - Dialogs: `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
   `DialogOverlay`, `DialogContent`, `DialogTitle`, `DialogDescription`,
   `AlertDialog`, `AlertDialogTrigger`, `AlertDialogPortal`,
@@ -54,7 +56,10 @@ Named exports:
 Use component props and variants before adding local styles. Use `Button` for
 text commands and `IconButton` only for familiar icon-only commands. Use
 `SelectableCard` for option cards, `Toggle` for boolean settings, and
-`ToggleGroup` for one-of-many segmented choices.
+`ToggleGroup` for one-of-many segmented choices. In menus, use
+`DropdownMenuRadioItem` or `DropdownMenuCheckboxItem` for selectable options
+rather than toggling a check icon on `DropdownMenuItem`; set `inset` on plain
+items and labels to align them with selection items.
 
 ## Application layout
 
