@@ -32,7 +32,7 @@ does not declare or load Carloschi fonts. Semantic status colors are retained.
 
 Named exports:
 
-- Application layout: `Container`, `Header`, `PageHeader`, `Navigation`
+- Application layout: `Container`, `FilterBar`, `Header`, `PageHeader`, `Navigation`
 - Commands: `Button`, `IconButton`
 - Form controls: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`, `SelectItem`,
   `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`, `ToggleGroup`, `ColorField`
@@ -66,6 +66,9 @@ items and labels to align them with selection items.
 Use `Container` for centered page content with `max-w-6xl mx-auto px-6 py-12`.
 Set `fullWidth` to remove the maximum width, use `as` for a different tag such
 as `main` or `section`, and use `className` to extend or override utilities.
+
+Use `FilterBar` to lay out start and end filter controls with an optional
+secondary row for active filter chips.
 
 Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 
