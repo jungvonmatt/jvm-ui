@@ -29,12 +29,13 @@ It provides:
 ### Exported components
 
 - Commands: `Button`, `IconButton`
-- Forms: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`, `SelectItem`, `ColorField`,
+- Forms: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`, `SelectItem`, `Combobox`, `ColorField`,
   `Checkbox`, `Toggle`, `ToggleGroup`
 - Content: `Card`, `SelectableCard`, `Badge`
 - Menus: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
   `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
-  `DropdownMenuSeparator`
+  `DropdownMenuSeparator`, `Command`, `CommandInput`, `CommandList`,
+  `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandSeparator`
 - Dialogs: `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
   `DialogOverlay`, `DialogContent`, `DialogTitle`, `DialogDescription`,
   `AlertDialog`, `AlertDialogTrigger`, `AlertDialogPortal`,
@@ -208,10 +209,10 @@ the component count.
 
 ### Combobox and autocomplete
 
-- [ ] Support searchable options and keyboard navigation.
+- [x] Support searchable options and keyboard navigation.
 - [ ] Define loading, empty, disabled, and no-result states.
-- [ ] Decide whether multi-select and free-form creation belong in the first
-      version or a later extension.
+- [x] Decide whether multi-select and free-form creation belong in the first
+      version or a later extension. Deferred: `Combobox` v1 is single-select.
 - [ ] Test large and asynchronously loaded option sets.
 
 ### Feedback and asynchronous states

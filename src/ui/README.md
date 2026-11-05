@@ -518,6 +518,106 @@ consumers can focus it after validation. Each `SelectItem` requires a `value`.
 Supply `aria-label` when no visible label names the trigger. The legacy
 `ariaLabel` prop remains available but is deprecated.
 
+### Combobox
+
+A searchable single-choice select for long option lists. Typing filters options
+by label and optional `keywords`, arrow keys move the highlight, and Enter
+selects. Options that share a `group` render under one section heading.
+
+```tsx
+import { Combobox, Field } from "@jungvonmatt/ui";
+
+<Field label="Client">
+  <Combobox
+    name="client"
+    value={client}
+    onValueChange={setClient}
+    options={[
+      { value: "acme", label: "Acme GmbH", group: "Recent" },
+      { value: "globex", label: "Globex", group: "All clients" },
+      { value: "initech", label: "Initech", group: "All clients", disabled: true },
+    ]}
+    placeholder="Choose client"
+    searchPlaceholder="Search clients"
+    emptyMessage="No clients found."
+  />
+</Field>;
+```
+
+`Combobox` accepts `options`, `value`, `defaultValue`, `onValueChange`,
+`placeholder`, `searchPlaceholder`, `searchLabel`, `emptyMessage`, `disabled`,
+`name`, `id`, standard `aria-*` attributes, `className`, and `contentClassName`.
+Each option has `value` and `label`, with optional `group`, `disabled`, and
+`keywords`. Search matches labels and keywords, not option values. The
+forwarded ref points to the trigger button. Supply `aria-label` when no visible
+label names the trigger. `searchLabel` names the popover and its search input
+and defaults to `searchPlaceholder`, then `"Search"`. A named `Combobox` submits
+its value through a hidden input; native `required` validation is not provided.
+Selecting the current option keeps it selected. Multi-select and free-form
+creation are not supported.
+
+### Command
+
+Styled building blocks, backed by [cmdk](https://cmdk.paco.me), for
+searchable menus that `Combobox` does not cover, such as a filter menu inside
+`DropdownMenuContent`. `Command` filters and sorts its items as the user types
+into `CommandInput`.
+
+```tsx
+import {
+  Button,
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@jungvonmatt/ui";
+
+<DropdownMenu open={open} onOpenChange={setOpen}>
+  <DropdownMenuTrigger asChild>
+    <Button>Filter</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent className="py-0">
+    <Command label="Filter by client">
+      <CommandInput placeholder="Client…" autoFocus />
+      <CommandList>
+        <CommandEmpty>No clients found.</CommandEmpty>
+        <CommandGroup heading="Clients">
+          {clients.map((client) => (
+            <CommandItem
+              key={client.id}
+              value={client.name}
+              onSelect={() => {
+                applyClient(client.id);
+                setOpen(false);
+              }}
+            >
+              {client.name}
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  </DropdownMenuContent>
+</DropdownMenu>;
+```
+
+Exports are `Command`, `CommandInput`, `CommandList`, `CommandEmpty`,
+`CommandGroup`, `CommandItem`, and `CommandSeparator`. Name the search input
+with `Command label`; `cmdk` replaces an `aria-label` set on `CommandInput`.
+`CommandItem` filters by its `value` (its text content by default) and
+`keywords`, and calls `onSelect(value)` on click or Enter. Command items are not
+menu items, so close a surrounding `DropdownMenu` from `onSelect`. Inside
+`DropdownMenuContent`, set `autoFocus` on `CommandInput` so typing reaches the
+search field when the menu opens. For
+server-side search, set `shouldFilter={false}` on `Command` and render the
+results yourself. `Command` exposes the remaining `cmdk` props, including
+`filter`, `loop`, `value`, and `onValueChange`.
+
 ### RadioGroup and RadioGroupItem
 
 A Radix-based single-choice radio group with controlled and uncontrolled state.
