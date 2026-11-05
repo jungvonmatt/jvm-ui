@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1
+
+### Patch Changes
+
+- Add a `referrerPolicy` prop to `Avatar`, forwarded to its image, so consumers
+  can set `"no-referrer"` for external photo hosts.
+
 ## 0.6.0
 
 ### Minor Changes
