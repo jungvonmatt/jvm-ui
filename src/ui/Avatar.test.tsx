@@ -47,4 +47,25 @@ describe("Avatar", () => {
         .querySelector("img"),
     ).toHaveAttribute("src", "/another-photo.png");
   });
+
+  it("forwards referrerPolicy to the image", () => {
+    const { rerender } = render(
+      <Avatar name="Grace Hopper" src="https://photos.example/grace.png" />,
+    );
+    const getImage = () =>
+      screen.getByRole("img", { name: "Grace Hopper" }).querySelector("img");
+    expect(getImage()).not.toHaveAttribute("referrerpolicy");
+
+    rerender(
+      <Avatar
+        name="Grace Hopper"
+        src="https://photos.example/grace.png"
+        referrerPolicy="no-referrer"
+      />,
+    );
+    expect(getImage()).toHaveAttribute("referrerpolicy", "no-referrer");
+    expect(
+      screen.getByRole("img", { name: "Grace Hopper" }),
+    ).not.toHaveAttribute("referrerpolicy");
+  });
 });
