@@ -757,6 +757,27 @@ import { SelectableCard } from "@jungvonmatt/ui";
 `density` defaults to `"default"`. Use `"compact"` for tighter option lists;
 it reduces the card height, padding, icon size, and description type size.
 
+### FilterChip
+
+A compact filter label and value with a keyboard-focusable removal control.
+Use `onRemove` for button-based removal, or `removeHref` for link-based removal.
+These props are mutually exclusive. The remove control is named automatically
+as `Remove filter: {label} {value}`; provide `removeLabel` to customize it.
+
+```tsx
+import { FilterChip } from "@jungvonmatt/ui";
+
+<FilterChip
+  label="Client"
+  value="Example GmbH"
+  onRemove={() => removeClientFilter()}
+/>
+```
+
+The chip is 28px tall with a sharp, soft-surface treatment. `className` and the
+forwarded ref target its root `span`. Pair it with a separate text action when
+the filter row also needs a "Clear filters" command.
+
 ### Badge
 
 A compact status, metadata, or role label.
