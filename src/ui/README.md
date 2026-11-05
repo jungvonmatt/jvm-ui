@@ -18,10 +18,10 @@ HTML props are forwarded unless noted otherwise.
 
 Import every component from `@jungvonmatt/ui`, including in Next.js App Router
 applications; no component subpath imports are required. `Badge`, `Card`,
-`Container`, `Logo`, `Button`, `IconButton`, `Header`, `PageHeader`, and the
-native table components are server-compatible. `Avatar` and interactive controls
-have their own client boundaries, so pass only serializable props to them from
-Server Components.
+`Container`, `FilterBar`, `Logo`, `Button`, `IconButton`, `Header`, `PageHeader`,
+and the native table components are server-compatible. `Avatar` and interactive
+controls have their own client boundaries, so pass only serializable props to
+them from Server Components.
 
 ## Application layout
 
@@ -47,6 +47,53 @@ import { Container } from "@jungvonmatt/ui";
 
 Additional classes are merged with the defaults; conflicting utilities override
 them. Native props and the forwarded ref target the selected element.
+
+### FilterBar
+
+A server-compatible layout for filter controls, secondary actions, and active
+filter chips. Use `start` and `end` for the main row; `end` aligns to the far
+edge. Supply `filters` to render a wrapping secondary row beneath a divider.
+
+```tsx
+import { useState } from "react";
+import { Button, FilterBar, FilterChip, SearchInput } from "@jungvonmatt/ui";
+
+function OffersToolbar() {
+  const [query, setQuery] = useState("");
+
+  return (
+    <FilterBar
+      start={
+        <SearchInput
+          aria-label="Search offers"
+          placeholder="Search offers"
+          value={query}
+          onValueChange={setQuery}
+        />
+      }
+      end={<Button variant="secondary">Sort</Button>}
+      filters={
+        <FilterChip
+          label="Client"
+          value="Example GmbH"
+          onRemove={() => removeClientFilter()}
+        />
+      }
+    />
+  );
+}
+```
+
+| Prop            | Type                                   | Default |
+| --------------- | -------------------------------------- | ------- |
+| `start`         | `ReactNode`                            | -       |
+| `end`           | `ReactNode`                            | -       |
+| `filters`       | `ReactNode`                            | -       |
+| `className`     | `string`                               | -       |
+| remaining props | Native `div` props except `children`   | -       |
+
+`filters` is omitted when not supplied. Native props and the forwarded ref
+target the root `div`.
 
 ### Header
 
