@@ -1,6 +1,11 @@
 "use client";
 
-import { forwardRef, useState, type HTMLAttributes } from "react";
+import {
+  forwardRef,
+  useState,
+  type HTMLAttributes,
+  type ImgHTMLAttributes,
+} from "react";
 import { cn } from "../lib/utils.js";
 
 export interface AvatarProps extends Omit<
@@ -9,6 +14,7 @@ export interface AvatarProps extends Omit<
 > {
   name: string;
   src?: string;
+  referrerPolicy?: ImgHTMLAttributes<HTMLImageElement>["referrerPolicy"];
   size?: "default" | "small";
 }
 
@@ -23,7 +29,10 @@ function getInitials(name: string) {
 }
 
 export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
-  ({ name, src, size = "default", className, ...props }, ref) => {
+  (
+    { name, src, referrerPolicy, size = "default", className, ...props },
+    ref,
+  ) => {
     const [failedSrc, setFailedSrc] = useState<string>();
     const showImage = Boolean(src) && failedSrc !== src;
 
@@ -44,6 +53,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
             src={src}
             alt=""
             aria-hidden="true"
+            referrerPolicy={referrerPolicy}
             className="size-full object-cover"
             onError={() => {
               if (src) setFailedSrc(src);

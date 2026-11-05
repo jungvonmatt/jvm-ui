@@ -839,22 +839,30 @@ import { ColorField, Field } from "@jungvonmatt/ui";
 A circular profile image with an initials fallback. `name` provides the
 accessible name and fallback initials; `src` is optional and a failed image
 load also falls back to initials. `size` defaults to `"default"`; use
-`"small"` for compact contexts such as table rows.
+`"small"` for compact contexts such as table rows. `referrerPolicy` is passed
+to the image; set `"no-referrer"` for external photo hosts that must not
+receive the referring page address.
 
 ```tsx
 import { Avatar } from "@jungvonmatt/ui";
 
 <Avatar name="Ada Lovelace" src="/people/ada.jpg" />
+<Avatar
+  name="Ada Lovelace"
+  src="https://photos.example.com/ada.jpg"
+  referrerPolicy="no-referrer"
+/>
 <Avatar name="Grace Hopper" size="small" />
 ```
 
-| Prop            | Type                  | Default     |
-| --------------- | --------------------- | ----------- |
-| `name`          | `string`              | required    |
-| `src`           | `string`              | -           |
-| `size`          | `"default" \| "small"` | `"default"` |
-| `className`     | `string`              | -           |
-| remaining props | Native `span` props   | -           |
+| Prop             | Type                                | Default         |
+| ---------------- | ----------------------------------- | --------------- |
+| `name`           | `string`                            | required        |
+| `src`            | `string`                            | -               |
+| `referrerPolicy` | Native `img` `referrerPolicy` value | Browser default |
+| `size`           | `"default" \| "small"`              | `"default"`     |
+| `className`      | `string`                            | -               |
+| remaining props  | Native `span` props                 | -               |
 
 `Avatar` is a client component to replace failed images with initials.
 `className`, native props, and the forwarded ref target the root `span`.
