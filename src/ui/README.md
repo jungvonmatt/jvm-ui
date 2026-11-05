@@ -96,7 +96,7 @@ import {
 | `brandLabel`      | `string`                                     | no       |
 | `brand`           | `ReactNode` (use `null` to omit the logo)    | no       |
 | `navigation`      | `ReactNode`                                  | no       |
-| `appSwitcher`     | `AppSwitcherProps`                            | no       |
+| `appSwitcher`     | `AppSwitcherProps`                           | no       |
 | `userMenu`        | `ReactNode`                                  | no       |
 | `renderBrandLink` | `(props: HeaderBrandLinkProps) => ReactNode` | no       |
 | remaining props   | Native `header` props, except `children`     | no       |
@@ -322,6 +322,40 @@ import { Input, Textarea } from "@jungvonmatt/ui";
 <Input id="name" placeholder="Name" />
 <Textarea id="notes" rows={4} placeholder="Notes" />
 ```
+
+### SearchInput
+
+A controlled search field with a leading search icon, optional shortcut hint,
+debounced callback, and clear button. It forwards native input attributes such
+as `name`, so a named field can still submit through a regular GET form.
+
+```tsx
+import { SearchInput } from "@jungvonmatt/ui";
+
+<SearchInput
+  aria-label="Search offers"
+  name="q"
+  value={query}
+  onValueChange={setQuery}
+  onDebouncedChange={applyQuery}
+  shortcut="/"
+  clearable
+  placeholder="PSP number, Project, Client"
+/>;
+```
+
+`value` and `onValueChange` are required. `onValueChange` runs immediately;
+`onDebouncedChange` runs after `debounceMs` (250 ms by default) when the value
+changes. `Escape` clears a non-empty value. Set `clearable` to show a separate
+clear button, and `clearLabel` to localize its accessible name. `shortcut`
+shows a keyboard hint and focuses the field when pressed outside inputs,
+textareas, selects, and editable content; modifier-key combinations are ignored.
+The shortcut defaults to no key. When not wrapped in `Field`, provide either
+`aria-label` or `label`; `label` renders a visually hidden native label.
+`SearchInput` also works inside `Field`.
+
+The forwarded ref targets the native search input. `id`, `name`, `disabled`,
+placeholder, and other native input attributes are forwarded.
 
 ### Field
 
@@ -792,12 +826,12 @@ import { AppSwitcher } from "@jungvonmatt/ui";
 />;
 ```
 
-| Prop | Type | Required / default |
-| ---- | ---- | ------------------ |
-| `items` | `readonly AppSwitcherItem[]` | required |
-| `aria-label` | `string` | required; names the trigger and menu |
-| `newTabLabel` | `string` | `"Opens in a new tab"`; screen-reader text appended to each app name |
-| remaining props | Native button props, except `children` and `type` | optional |
+| Prop            | Type                                              | Required / default                                                   |
+| --------------- | ------------------------------------------------- | -------------------------------------------------------------------- |
+| `items`         | `readonly AppSwitcherItem[]`                      | required                                                             |
+| `aria-label`    | `string`                                          | required; names the trigger and menu                                 |
+| `newTabLabel`   | `string`                                          | `"Opens in a new tab"`; screen-reader text appended to each app name |
+| remaining props | Native button props, except `children` and `type` | optional                                                             |
 
 Each item has a unique `href`, a `label`, and an optional `icon: ReactNode`.
 Icons are decorative; labels name the links. Without an icon, the first

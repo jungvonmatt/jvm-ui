@@ -1,6 +1,7 @@
 export { Button, type ButtonProps, type ButtonVariant } from "./Button.js";
 export { IconButton, type IconButtonProps } from "./IconButton.js";
 export { Input, type InputProps } from "./Input.js";
+export { SearchInput, type SearchInputProps } from "./SearchInput.js";
 export { Textarea, type TextareaProps } from "./Textarea.js";
 export { Card, type CardProps } from "./Card.js";
 export {
