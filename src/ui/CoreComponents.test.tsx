@@ -273,7 +273,7 @@ describe("ToggleGroup", () => {
     );
 
     expect(screen.getByRole("radiogroup", { name: "View" })).toHaveClass(
-      "h-9.5",
+      "h-(--control-height)",
     );
     expect(screen.getByRole("radio", { name: "Text" })).toHaveClass(
       "h-full",

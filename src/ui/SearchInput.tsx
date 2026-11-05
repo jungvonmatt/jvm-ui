@@ -144,7 +144,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
           onChange={(event) => onValueChange(event.currentTarget.value)}
           onKeyDown={handleKeyDown}
           className={cn(
-            "input search-input h-9.5 pl-9",
+            "input search-input pl-9",
             shortcut && clearable ? "pr-16" : "pr-10",
             className,
           )}

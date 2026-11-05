@@ -45,6 +45,8 @@
   --line-height-display: 1.1;
   --line-height-headline: 1.2;
   --text-transform-headline: none;
+  /* Shared height for single-line controls so they align side by side. */
+  --control-height: 2.625rem;
 }
 
 /* ---- Typography utilities ---- */
@@ -123,6 +125,7 @@
     font-size: 0.9375rem;
     letter-spacing: 0;
     text-transform: none;
+    height: var(--control-height);
     padding: 0.625rem 1.125rem;
     border: 0;
     border-radius: 0;
@@ -213,6 +216,10 @@
     transition:
       outline-color 120ms ease,
       background-color 120ms ease;
+  }
+  .input,
+  .select {
+    height: var(--control-height);
   }
   .input::placeholder,
   .textarea::placeholder {
