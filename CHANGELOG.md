@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.6.0
+
+### Minor Changes
+
+- 5c4858a: Add an Avatar primitive with image and initials fallbacks.
+- 92f5a78: Add DropdownMenu selection and submenu primitives: DropdownMenuGroup,
+  DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuCheckboxItem,
+  DropdownMenuSub, DropdownMenuSubTrigger, and DropdownMenuSubContent. Radio and
+  checkbox items expose `aria-checked` and share a check indicator in a reserved
+  left column. DropdownMenuItem, DropdownMenuLabel, and DropdownMenuSubTrigger
+  accept `inset` to align with selection items.
+- 53a69e3: Add an accessible FilterChip with button- and link-based removal.
+- 05c7a93: Add an accessible SearchInput with optional debouncing, a keyboard shortcut, and clear controls.
+- fe5f4d0: Add a searchable `Combobox` and composable `Command` menu primitives with filtering, keyboard navigation, grouping, and empty states.
+- 2e9b5b0: Add a responsive FilterBar layout for filter controls and active filter chips.
+
+### Patch Changes
+
+- Add a `--control-height` token (default `2.625rem`) shared by Button, Input,
+  Select, SearchInput, and ToggleGroup so single-line controls align in a row.
+
 ## 0.5.0
 
 ### Minor Changes
