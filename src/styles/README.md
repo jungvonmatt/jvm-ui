@@ -218,6 +218,10 @@ component props rather than applying these classes directly.
 | Form controls | `.input`, `.select`, `.textarea`, `.color-swatch`                                  |
 | Cards         | `.card`, `.card-canvas`, `.card-hairline`                                          |
 
+`--control-height` (default `2.625rem`) sets one shared height for `Button`,
+`Input`, `Select`, `SearchInput`, and `ToggleGroup` so they align in a row.
+`IconButton` and `Textarea` keep their own sizes.
+
 Utility classes passed through a component's `className` can make local layout
 adjustments. Avoid overriding interaction states or recreating variants in
 application code.

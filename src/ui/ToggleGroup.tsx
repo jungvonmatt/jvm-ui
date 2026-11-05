@@ -43,7 +43,7 @@ export function ToggleGroup({
         // Soft track holds the segments. Sharp corners, no border — depth comes
         // from surface contrast, matching inputs/cards. The uniform gap doubles
         // as the segment divider so no hairlines are needed.
-        "inline-flex h-9.5 items-center gap-0.5 bg-surface-soft p-0.5",
+        "inline-flex h-(--control-height) items-center gap-0.5 bg-surface-soft p-0.5",
         className,
       )}
     >
