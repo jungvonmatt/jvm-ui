@@ -34,19 +34,31 @@ Named exports:
 
 - Application layout: `Container`, `Header`, `PageHeader`, `Navigation`
 - Commands: `Button`, `IconButton`
+  <<<<<<< HEAD
+- Form controls: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`,
+  `SelectItem`, `Combobox`, `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`,
+  `ToggleGroup`, `ColorField`
+- # Content: `Card`, `SelectableCard`, `Badge`
 - Form controls: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`, `SelectItem`,
   `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`, `ToggleGroup`, `ColorField`
 - Content: `Card`, `FilterChip`, `SelectableCard`, `Badge`
+  > > > > > > > main
 - Tables: `TableContainer`, `Table`, `TableHeader`, `TableBody`, `TableFooter`,
   `TableRow`, `TableHead`, `TableCell`, `TableCaption`
 - Contextual help: `HelpTooltip`, `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`
 - Notifications: `ToastProvider`, `Toast`, `ToastViewport`, `ToastTitle`,
   `ToastDescription`, `ToastAction`, `ToastClose`
 - Menus: `AppSwitcher`, `UserMenu`, `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
+  <<<<<<< HEAD
+  `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
+  `DropdownMenuSeparator`, `Command`, `CommandInput`, `CommandList`,
+  `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandSeparator`
+  =======
   `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem`,
   `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`,
   `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`,
   `DropdownMenuLabel`, `DropdownMenuSeparator`
+  > > > > > > > main
 - Dialogs: `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
   `DialogOverlay`, `DialogContent`, `DialogTitle`, `DialogDescription`,
   `AlertDialog`, `AlertDialogTrigger`, `AlertDialogPortal`,
@@ -56,10 +68,12 @@ Named exports:
 Use component props and variants before adding local styles. Use `Button` for
 text commands and `IconButton` only for familiar icon-only commands. Use
 `SelectableCard` for option cards, `Toggle` for boolean settings, and
-`ToggleGroup` for one-of-many segmented choices. In menus, use
-`DropdownMenuRadioItem` or `DropdownMenuCheckboxItem` for selectable options
-rather than toggling a check icon on `DropdownMenuItem`; set `inset` on plain
-items and labels to align them with selection items.
+`ToggleGroup` for one-of-many segmented choices. Use `Combobox` instead of
+`Select` when users need to search a long option list, and compose `Command`
+primitives for searchable menus such as filters inside `DropdownMenuContent`.
+In menus, use `DropdownMenuRadioItem` or `DropdownMenuCheckboxItem` for
+selectable options rather than toggling a check icon on `DropdownMenuItem`; set
+`inset` on plain items and labels to align them with selection items.
 
 ## Application layout
 
@@ -101,7 +115,12 @@ Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 - `ToggleGroup` is controlled: provide `value`, `onValueChange`, and `items`.
 - `SelectableCard` requires `selected`; update it from the consumer.
 - `ColorField` requires `id`, `label`, `value`, and `onChange`.
-- `Checkbox`, `Select`, and `RadioGroup` support controlled and uncontrolled modes.
+- `Checkbox`, `Select`, `Combobox`, and `RadioGroup` support controlled and uncontrolled modes.
+- `Combobox` requires `options` (`value`, `label`, optional `group`,
+  `disabled`, `keywords`). It is single-select only.
+- `CommandItem` is not a menu item; close a surrounding `DropdownMenu` from
+  its `onSelect`. In `DropdownMenuContent`, set `autoFocus` on
+  `CommandInput`.
 - Compose notifications within `ToastProvider` and render one `ToastViewport`.
   `Toast` supports controlled `open` / `onOpenChange` or `defaultOpen`; no
   imperative toast API is provided.
@@ -109,6 +128,8 @@ Prefer the shared `Header`, `Navigation`, and `UserMenu` over local equivalents.
 ## Accessibility
 
 - Give every `IconButton` an `aria-label`.
+- Give `Combobox` an `aria-label` when no `Field` or visible label names it.
+  Name a `CommandInput` through `Command label`, not `aria-label`.
 - Table components are server-compatible native elements. Use `scope="col"`
   or `scope="row"` on `TableHead` and name tables with `TableCaption` or ARIA.
   For wide tables, use `TableContainer` with its required `aria-label`; it
