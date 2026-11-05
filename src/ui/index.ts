@@ -37,6 +37,7 @@ export {
   type AppSwitcherProps,
 } from "./AppSwitcher.js";
 export { Badge, type BadgeProps, type BadgeTone } from "./Badge.js";
+export { Avatar, type AvatarProps } from "./Avatar.js";
 export { FilterChip, type FilterChipProps } from "./FilterChip.js";
 export { SelectableCard, type SelectableCardProps } from "./SelectableCard.js";
 export { Field, type FieldProps } from "./Field.js";
