@@ -33,8 +33,10 @@ It provides:
   `Checkbox`, `Toggle`, `ToggleGroup`
 - Content: `Card`, `FilterChip`, `SelectableCard`, `Badge`
 - Menus: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
-  `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
-  `DropdownMenuSeparator`
+  `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem`,
+  `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`,
+  `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`,
+  `DropdownMenuLabel`, `DropdownMenuSeparator`
 - Dialogs: `Dialog`, `DialogTrigger`, `DialogPortal`, `DialogClose`,
   `DialogOverlay`, `DialogContent`, `DialogTitle`, `DialogDescription`,
   `AlertDialog`, `AlertDialogTrigger`, `AlertDialogPortal`,

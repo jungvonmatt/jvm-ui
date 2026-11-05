@@ -947,9 +947,65 @@ import {
 ```
 
 Exports include `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
-`DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`, and
-`DropdownMenuSeparator`. Content defaults to `align="start"` and
-`sideOffset={6}`. Radix provides keyboard navigation and focus management.
+`DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuItem`,
+`DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`,
+`DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`,
+`DropdownMenuLabel`, and `DropdownMenuSeparator`. Content defaults to
+`align="start"` and `sideOffset={6}`. Radix provides keyboard navigation and
+focus management.
+
+#### Selection items
+
+Use `DropdownMenuRadioGroup` with `DropdownMenuRadioItem` for one-of-many
+choices such as sort order, and `DropdownMenuCheckboxItem` for independent
+toggles such as visible columns. They expose `menuitemradio` /
+`menuitemcheckbox` roles with `aria-checked`; do not toggle a decorative check
+icon on a plain `DropdownMenuItem`. Both are controlled or uncontrolled through
+Radix props (`value` / `onValueChange`, `checked` / `onCheckedChange`).
+
+Selection items reserve a left indicator column for a consistent check mark.
+Set `inset` on `DropdownMenuItem`, `DropdownMenuLabel`, or
+`DropdownMenuSubTrigger` to align their text with selection items in the same
+menu.
+
+```tsx
+const [sort, setSort] = useState("updated");
+
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="secondary">Sort</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuLabel inset>Sort by</DropdownMenuLabel>
+    <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
+      <DropdownMenuRadioItem value="updated">Last updated</DropdownMenuRadioItem>
+      <DropdownMenuRadioItem value="title">Title</DropdownMenuRadioItem>
+    </DropdownMenuRadioGroup>
+  </DropdownMenuContent>
+</DropdownMenu>;
+```
+
+Selecting an item closes the menu. To keep it open for several checkbox
+changes, call `event.preventDefault()` in the item's `onSelect`.
+
+#### Submenus
+
+Compose `DropdownMenuSub`, `DropdownMenuSubTrigger`, and
+`DropdownMenuSubContent` for nested flows such as Filter → field → value. The
+sub-trigger shows a decorative chevron; Arrow Right opens and Arrow Left closes
+the submenu.
+
+```tsx
+<DropdownMenuSub>
+  <DropdownMenuSubTrigger>Client</DropdownMenuSubTrigger>
+  <DropdownMenuSubContent>
+    <DropdownMenuRadioGroup value={client} onValueChange={setClient}>
+      <DropdownMenuRadioItem value="acme">Acme</DropdownMenuRadioItem>
+      <DropdownMenuRadioItem value="globex">Globex</DropdownMenuRadioItem>
+    </DropdownMenuRadioGroup>
+  </DropdownMenuSubContent>
+</DropdownMenuSub>
+```
 
 ## Dialogs
 
