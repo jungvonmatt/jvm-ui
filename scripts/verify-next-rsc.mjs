@@ -68,6 +68,7 @@ async function assertRscBoundaries() {
 
   for (const component of [
     "AppSwitcher",
+    "Avatar",
     "Field",
     "Input",
     "Textarea",
@@ -102,6 +103,7 @@ async function assertRscBoundaries() {
   );
   for (const component of [
     "AppSwitcher",
+    "Avatar",
     "Badge",
     "Button",
     "Card",
