@@ -34,10 +34,9 @@ Named exports:
 
 - Application layout: `Container`, `Header`, `PageHeader`, `Navigation`
 - Commands: `Button`, `IconButton`
-- Form controls: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`,
-  `SelectItem`, `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`,
-  `ToggleGroup`, `ColorField`
-- Content: `Card`, `SelectableCard`, `Badge`
+- Form controls: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`, `SelectItem`,
+  `Checkbox`, `RadioGroup`, `RadioGroupItem`, `Toggle`, `ToggleGroup`, `ColorField`
+- Content: `Card`, `FilterChip`, `SelectableCard`, `Badge`
 - Tables: `TableContainer`, `Table`, `TableHeader`, `TableBody`, `TableFooter`,
   `TableRow`, `TableHead`, `TableCell`, `TableCaption`
 - Contextual help: `HelpTooltip`, `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`

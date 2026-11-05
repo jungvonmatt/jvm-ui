@@ -31,7 +31,7 @@ It provides:
 - Commands: `Button`, `IconButton`
 - Forms: `Input`, `SearchInput`, `Textarea`, `Field`, `Select`, `SelectItem`, `ColorField`,
   `Checkbox`, `Toggle`, `ToggleGroup`
-- Content: `Card`, `SelectableCard`, `Badge`
+- Content: `Card`, `FilterChip`, `SelectableCard`, `Badge`
 - Menus: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuPortal`,
   `DropdownMenuContent`, `DropdownMenuItem`, `DropdownMenuLabel`,
   `DropdownMenuSeparator`
