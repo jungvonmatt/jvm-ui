@@ -28,6 +28,10 @@ Import exactly one theme. Both support the same React components and tokens.
 The whitelabel theme uses blue accents, neutral surfaces, system fonts, and sentence-case
 headings without declaring or loading Carloschi fonts. Semantic status colors
 (such as success green and error red) remain available.
+The standard `theme.css` follows the operating system's light or dark preference
+by default. Set `data-theme="light"` or `data-theme="dark"` on the document's
+`<html>` element to let an application control the mode; omit it to use the
+system preference.
 
 ```tsx
 import { Button, Input, Card } from "@jungvonmatt/ui";
@@ -67,6 +71,18 @@ The package supports Tailwind CSS v4. Import `@jungvonmatt/ui/theme.css` from
 your Tailwind entry stylesheet. It includes the JvM design tokens, component
 layer, and source scan for the packaged component utilities. Colors are
 available as CSS custom properties and matching Tailwind color utilities:
+
+The standard theme follows the user's system light or dark preference
+automatically. To let an application control the mode, set `data-theme` on the
+document root. A frontend theme control can update this attribute; no theme
+provider or toggle component is included.
+
+```html
+<html data-theme="dark">
+```
+
+Use `data-theme="light"` to force light mode. Remove the attribute to follow the
+system preference again.
 
 `@jungvonmatt/ui/theme.css` also imports Tailwind Preflight. It globally resets
 box sizing, margins, padding, borders, form controls, and typography defaults.

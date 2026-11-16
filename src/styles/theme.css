@@ -63,10 +63,77 @@
 }
 
 :root {
+  color-scheme: light dark;
+  --color-accent-foreground: #0a342d;
+  --color-disabled-foreground: #52615c;
   --font-body: "Carloschi", system-ui, -apple-system, sans-serif;
   --font-headline: "Carloschi Headline", "Carloschi", system-ui, sans-serif;
   --font-weight-headline: 900;
   --line-height-display: 0.95;
   --line-height-headline: 1;
   --text-transform-headline: uppercase;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Explicit dark mode overrides the system preference. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #e8f0ec;
+  --color-canvas: #121815;
+  --color-surface-soft: #1a221e;
+  --color-surface-mute: #28332d;
+  --color-soft: #202a24;
+  --color-hairline: rgba(232, 240, 236, 0.12);
+  --color-hairline-dark: rgba(232, 240, 236, 0.4);
+  --color-error-foreground: #fca5a5;
+  --color-error-surface: #3b1d1d;
+  --color-warning-foreground: #fde68a;
+  --color-warning-surface: #3a2d12;
+  --color-success-foreground: #86efac;
+  --color-success-surface: #173322;
+  --color-info-foreground: #93c5fd;
+  --color-info-surface: #172b42;
+  --color-disabled-foreground: #aab8b0;
+  --color-muted-foreground: rgba(232, 240, 236, 0.68);
+  --color-border: rgba(232, 240, 236, 0.18);
+  --color-focus: #00eb73;
+}
+
+/* Keep this palette aligned with the explicit dark-mode override above. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-ink: #e8f0ec;
+    --color-canvas: #121815;
+    --color-surface-soft: #1a221e;
+    --color-surface-mute: #28332d;
+    --color-soft: #202a24;
+    --color-hairline: rgba(232, 240, 236, 0.12);
+    --color-hairline-dark: rgba(232, 240, 236, 0.4);
+    --color-error-foreground: #fca5a5;
+    --color-error-surface: #3b1d1d;
+    --color-warning-foreground: #fde68a;
+    --color-warning-surface: #3a2d12;
+    --color-success-foreground: #86efac;
+    --color-success-surface: #173322;
+    --color-info-foreground: #93c5fd;
+    --color-info-surface: #172b42;
+    --color-disabled-foreground: #aab8b0;
+    --color-muted-foreground: rgba(232, 240, 236, 0.68);
+    --color-border: rgba(232, 240, 236, 0.18);
+    --color-focus: #00eb73;
+  }
+}
+
+@layer components {
+  .btn:disabled {
+    opacity: 1;
+  }
+
+  .btn-primary:disabled {
+    background: var(--color-surface-mute);
+  }
 }
