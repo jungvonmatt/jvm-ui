@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0
+
+### Minor Changes
+
+- Add automatic system light and dark mode to the standard theme, with
+  `data-theme` overrides.
+
 ## 0.6.1
 
 ### Patch Changes
@@ -37,6 +44,7 @@
   Update typography with a new `.text-hero` style and overridable hero size and line-height tokens, plus `.text-eyebrow` styling.
 
   Breaking: `.text-display` and `.text-headline` now use `--font-body` rather than `--font-headline`. Consumers that need the previous headline font must set the font family explicitly.
+
 - af21dd3: Add an optional app switcher to Header and export AppSwitcher for standalone use.
   The nine-dot trigger opens an accessible grid of supplied app icons and names,
   with links opening in new tabs.
@@ -48,6 +56,7 @@
   Add component documentation, Storybook examples for default, overflowing, and
   empty tables, and accessibility and packed Next.js integration coverage. No new
   dependencies or built-in sorting, filtering, or pagination are introduced.
+
 - c3c7f0a: Add the opt-in `@jungvonmatt/ui/whitelabel.css` theme with blue accents, neutral surfaces,
   system fonts, and sentence-case headlines. Share component CSS and Tailwind
   scanning between both themes while preserving the existing JvM entry point.
@@ -59,6 +68,7 @@
   Add an optional `Header.brand` slot for custom logos, or `null` for a
   product-only header. Custom branding defaults the accessible home-link label
   to the product name; existing JvM branding remains unchanged when omitted.
+
 - aac11e4: Add Radix-backed RadioGroup and RadioGroupItem primitives with controlled and
   uncontrolled state, keyboard navigation, native form integration, and token-based
   styling. Include public prop types, documentation, and Storybook examples.
@@ -98,9 +108,9 @@
 
   Connect Checkbox to Field so labels, supporting text, and invalid state are
   associated automatically while preserving explicit IDs and ARIA overrides.
+
 - bbddae3: Refresh the default surface palette with coordinated blue-gray shades and
   stronger separation between background layers:
-
   - Change `--color-surface-soft` from `#f1f4f3` to `#f0f4f9`.
   - Change `--color-soft` from `#f1f4f3` to `#e4ebf4`, making it a distinct, deeper
     shade rather than an alias for `surface-soft`.
@@ -109,8 +119,8 @@
   These changes affect components and utilities using the default tokens.
   Applications can override the tokens to retain their previous surface colors.
   Update the token documentation and Storybook palette to match.
-- b5a01ed: Add shared application-layout components exported from the package root:
 
+- b5a01ed: Add shared application-layout components exported from the package root:
   - Header provides JvM branding, a product-name home link, responsive navigation
     and account-menu slots, and an optional custom brand-link renderer. It remains
     compatible with React Server Components.
