@@ -79,6 +79,28 @@ export function ProfileForm() {
         </Section>
 
         <Section
+          title="Light and dark mode"
+          description="The standard theme follows the system preference by default."
+        >
+          <p>
+            Set <code>data-theme</code> on the document root to override the
+            system mode. A frontend theme control can update this attribute;
+            the library does not include a theme provider or toggle component.
+          </p>
+          <pre className="package-import">
+            <code>{`<html data-theme="dark">`}</code>
+          </pre>
+          <p>
+            Use <code>data-theme="light"</code> to force light mode. Remove the
+            attribute to resume following the system preference.
+          </p>
+          <pre className="package-import">
+            <code>{`document.documentElement.dataset.theme = "dark"; // or "light"
+delete document.documentElement.dataset.theme; // follow system preference`}</code>
+          </pre>
+        </Section>
+
+        <Section
           title="Find your way around"
           description="Start with the foundations, then choose an existing component before creating a local alternative."
         >

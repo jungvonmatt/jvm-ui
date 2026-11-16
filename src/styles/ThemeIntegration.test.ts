@@ -26,6 +26,19 @@ function expectBrandedTheme(css: string) {
   expect(css).toContain("--color-ink: #0a342d;");
   expect(css).toContain("--color-accent: #00eb73;");
   expect(css).toContain("--color-accent-foreground: var(--color-ink);");
+  expect(css).toContain("color-scheme: light dark;");
+  expect(css).toContain("--color-ink: #e8f0ec;");
+  expect(css).toContain("--color-canvas: #121815;");
+  expect(css).toContain("--color-error-foreground: #fca5a5;");
+  expect(css).toContain("@media (prefers-color-scheme: dark)");
+  expect(css).toContain(':root[data-theme="light"]');
+  expect(css).toContain(':root[data-theme="dark"]');
+  expect(css).toContain("--color-disabled-foreground: #52615c;");
+  expect(css).toContain("--color-disabled-foreground: #aab8b0;");
+  expect(css).toMatch(/\.btn:disabled\s*\{[^}]*opacity:\s*1;/s);
+  expect(css).toMatch(
+    /\.btn-primary:disabled\s*\{[^}]*background:\s*var\(--color-surface-mute\)/s,
+  );
   expect(css).toContain('--font-body: "Carloschi", system-ui, -apple-system, sans-serif;');
   expect(css).toContain("--font-weight-headline: 900;");
   expect(css).toContain("--line-height-display: 0.95;");

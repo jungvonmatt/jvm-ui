@@ -26,6 +26,19 @@ headlines with a 700 weight and more relaxed line heights. Status colors remain
 semantic: success is still green, errors red, warnings yellow, and information blue.
 No separate React imports or runtime theme provider are needed.
 
+The standard `theme.css` automatically follows the operating system's light or
+dark preference. To let an application control the mode, set `data-theme` on
+the document root:
+
+```html
+<html data-theme="dark">
+```
+
+Use `data-theme="light"` to force light mode. Omit the attribute to follow the
+system preference. A frontend theme control can update this attribute on
+`document.documentElement`; the package does not provide a theme provider or
+toggle component.
+
 Each theme contains the `@theme` definitions, component layer, and a source scan
 for the packaged components. Add application source paths with `@source` when
 the application uses JvM utilities in its own code.
